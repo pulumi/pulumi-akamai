@@ -22,6 +22,7 @@ namespace Pulumi.Akamai.Inputs
         /// Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
         /// </summary>
         [Input("cloneDnsNames")]
+        [Obsolete(@"Use EnableForAllSans instead.")]
         public Input<bool>? CloneDnsNames { get; set; }
 
         [Input("disallowedTlsVersions")]
