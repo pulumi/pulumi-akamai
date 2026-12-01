@@ -24,6 +24,7 @@ namespace Pulumi.Akamai.Outputs
         /// <summary>
         /// Deployment status for the RSA and ECDSA certificates created with Cloud Certificate Manager (CCM).
         /// </summary>
+        [Obsolete(@"Will be replaced by ccm_cert_statuses.")]
         public readonly ImmutableArray<Outputs.PropertyHostnameCcmCertStatus> CcmCertStatus;
         /// <summary>
         /// The deployment statuses of the Cloud Certificate Manager (CCM) certificate lineage bound to the hostname, organized by key type and network.
@@ -32,6 +33,7 @@ namespace Pulumi.Akamai.Outputs
         /// <summary>
         /// Certificate identifiers and links for the CCM-managed certificates.
         /// </summary>
+        [Obsolete(@"Use CcmCertId instead.")]
         public readonly Outputs.PropertyHostnameCcmCertificates? CcmCertificates;
         public readonly string CertProvisioningType;
         public readonly ImmutableArray<Outputs.PropertyHostnameCertStatus> CertStatuses;
@@ -78,9 +80,13 @@ namespace Pulumi.Akamai.Outputs
         {
             CcmCertId = ccmCertId;
             CcmCertLink = ccmCertLink;
+#pragma warning disable CS0618
             CcmCertStatus = ccmCertStatus;
+#pragma warning restore CS0618
             CcmCertStatuses = ccmCertStatuses;
+#pragma warning disable CS0618
             CcmCertificates = ccmCertificates;
+#pragma warning restore CS0618
             CertProvisioningType = certProvisioningType;
             CertStatuses = certStatuses;
             CnameFrom = cnameFrom;

@@ -53,6 +53,7 @@ namespace Pulumi.Akamai.Inputs
         /// Certificate identifiers and links for the CCM-managed certificates.
         /// </summary>
         [Input("ccmCertificates")]
+        [Obsolete(@"Use CcmCertId instead.")]
         public Input<Inputs.PropertyHostnameCcmCertificatesArgs>? CcmCertificates { get; set; }
 
         [Input("certProvisioningType", required: true)]
