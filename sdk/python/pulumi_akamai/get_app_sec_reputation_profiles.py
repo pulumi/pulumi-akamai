@@ -104,7 +104,7 @@ def get_app_sec_reputation_profiles(config_id: Optional[_builtins.int] = None,
         output_text=pulumi.get(__ret__, 'output_text'),
         reputation_profile_id=pulumi.get(__ret__, 'reputation_profile_id'))
 def get_app_sec_reputation_profiles_output(config_id: pulumi.Input[Optional[_builtins.int]] = None,
-                                           reputation_profile_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                           reputation_profile_id: pulumi.Input[Optional[_builtins.int]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppSecReputationProfilesResult]:
     """
     Use this data source to access information about an existing resource.

@@ -116,7 +116,7 @@ def get_app_sec_export_configuration(config_id: Optional[_builtins.int] = None,
         searches=pulumi.get(__ret__, 'searches'),
         version=pulumi.get(__ret__, 'version'))
 def get_app_sec_export_configuration_output(config_id: pulumi.Input[Optional[_builtins.int]] = None,
-                                            searches: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                            searches: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                             version: pulumi.Input[Optional[_builtins.int]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppSecExportConfigurationResult]:
     """

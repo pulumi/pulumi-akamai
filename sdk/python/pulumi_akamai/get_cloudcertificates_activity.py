@@ -81,7 +81,7 @@ def get_cloudcertificates_activity(limit: Optional[_builtins.int] = None,
         activities=pulumi.get(__ret__, 'activities'),
         limit=pulumi.get(__ret__, 'limit'),
         lineage_id=pulumi.get(__ret__, 'lineage_id'))
-def get_cloudcertificates_activity_output(limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_cloudcertificates_activity_output(limit: pulumi.Input[Optional[_builtins.int]] = None,
                                           lineage_id: pulumi.Input[Optional[_builtins.int]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudcertificatesActivityResult]:
     """

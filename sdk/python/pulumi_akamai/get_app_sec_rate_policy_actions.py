@@ -106,7 +106,7 @@ def get_app_sec_rate_policy_actions(config_id: Optional[_builtins.int] = None,
         rate_policy_id=pulumi.get(__ret__, 'rate_policy_id'),
         security_policy_id=pulumi.get(__ret__, 'security_policy_id'))
 def get_app_sec_rate_policy_actions_output(config_id: pulumi.Input[Optional[_builtins.int]] = None,
-                                           rate_policy_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                           rate_policy_id: pulumi.Input[Optional[_builtins.int]] = None,
                                            security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppSecRatePolicyActionsResult]:
     """

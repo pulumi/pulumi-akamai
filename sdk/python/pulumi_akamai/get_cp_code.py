@@ -128,8 +128,8 @@ def get_cp_code(contract_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         product_ids=pulumi.get(__ret__, 'product_ids'))
 def get_cp_code_output(contract_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       cp_code_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       cp_code_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       cp_code_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       cp_code_name: pulumi.Input[Optional[_builtins.str]] = None,
                        group_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCpCodeResult]:
     """

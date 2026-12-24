@@ -118,7 +118,7 @@ def get_edge_hostname(contract_id: Optional[_builtins.str] = None,
 def get_edge_hostname_output(contract_id: pulumi.Input[Optional[_builtins.str]] = None,
                              group_id: pulumi.Input[Optional[_builtins.str]] = None,
                              id: pulumi.Input[Optional[_builtins.str]] = None,
-                             options: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                             options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEdgeHostnameResult]:
     """
     Use this data source to access information about an existing resource.

@@ -94,8 +94,8 @@ def get_cloudcertificates_bindings(lineage_id: Optional[_builtins.int] = None,
         network=pulumi.get(__ret__, 'network'),
         sort_order=pulumi.get(__ret__, 'sort_order'))
 def get_cloudcertificates_bindings_output(lineage_id: pulumi.Input[Optional[_builtins.int]] = None,
-                                          network: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          sort_order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          network: pulumi.Input[Optional[_builtins.str]] = None,
+                                          sort_order: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudcertificatesBindingsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -69,7 +69,7 @@ def get_mtlskeystore_account_ca_certificates(statuses: Optional[Sequence[_builti
     return AwaitableGetMtlskeystoreAccountCaCertificatesResult(
         certificates=pulumi.get(__ret__, 'certificates'),
         statuses=pulumi.get(__ret__, 'statuses'))
-def get_mtlskeystore_account_ca_certificates_output(statuses: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_mtlskeystore_account_ca_certificates_output(statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMtlskeystoreAccountCaCertificatesResult]:
     """
     Use this data source to access information about an existing resource.

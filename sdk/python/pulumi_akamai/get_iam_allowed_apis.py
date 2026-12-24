@@ -93,8 +93,8 @@ def get_iam_allowed_apis(allow_account_switch: Optional[_builtins.bool] = None,
         allowed_apis=pulumi.get(__ret__, 'allowed_apis'),
         client_type=pulumi.get(__ret__, 'client_type'),
         username=pulumi.get(__ret__, 'username'))
-def get_iam_allowed_apis_output(allow_account_switch: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                client_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_iam_allowed_apis_output(allow_account_switch: pulumi.Input[Optional[_builtins.bool]] = None,
+                                client_type: pulumi.Input[Optional[_builtins.str]] = None,
                                 username: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamAllowedApisResult]:
     """
