@@ -103,8 +103,8 @@ def get_property_hostnames_diff(contract_id: Optional[_builtins.str] = None,
         group_id=pulumi.get(__ret__, 'group_id'),
         hostnames=pulumi.get(__ret__, 'hostnames'),
         property_id=pulumi.get(__ret__, 'property_id'))
-def get_property_hostnames_diff_output(contract_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_property_hostnames_diff_output(contract_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        property_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPropertyHostnamesDiffResult]:
     """

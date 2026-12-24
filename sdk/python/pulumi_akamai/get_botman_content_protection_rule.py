@@ -106,7 +106,7 @@ def get_botman_content_protection_rule(config_id: Optional[_builtins.int] = None
         json=pulumi.get(__ret__, 'json'),
         security_policy_id=pulumi.get(__ret__, 'security_policy_id'))
 def get_botman_content_protection_rule_output(config_id: pulumi.Input[Optional[_builtins.int]] = None,
-                                              content_protection_rule_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              content_protection_rule_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBotmanContentProtectionRuleResult]:
     """

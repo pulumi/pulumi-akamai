@@ -93,7 +93,7 @@ def get_botman_custom_deny_action(action_id: Optional[_builtins.str] = None,
         config_id=pulumi.get(__ret__, 'config_id'),
         id=pulumi.get(__ret__, 'id'),
         json=pulumi.get(__ret__, 'json'))
-def get_botman_custom_deny_action_output(action_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_botman_custom_deny_action_output(action_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          config_id: pulumi.Input[Optional[_builtins.int]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBotmanCustomDenyActionResult]:
     """

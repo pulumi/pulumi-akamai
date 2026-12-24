@@ -271,7 +271,7 @@ def get_cloudcertificates_lineage(expand_generations: Optional[_builtins.bool] =
         signing_target=pulumi.get(__ret__, 'signing_target'),
         stack_mode=pulumi.get(__ret__, 'stack_mode'),
         subject=pulumi.get(__ret__, 'subject'))
-def get_cloudcertificates_lineage_output(expand_generations: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_cloudcertificates_lineage_output(expand_generations: pulumi.Input[Optional[_builtins.bool]] = None,
                                          lineage_id: pulumi.Input[Optional[_builtins.int]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudcertificatesLineageResult]:
     """

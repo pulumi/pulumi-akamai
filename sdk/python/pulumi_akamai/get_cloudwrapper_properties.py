@@ -84,9 +84,9 @@ def get_cloudwrapper_properties(contract_ids: Optional[Sequence[_builtins.str]] 
         contract_ids=pulumi.get(__ret__, 'contract_ids'),
         properties=pulumi.get(__ret__, 'properties'),
         unused=pulumi.get(__ret__, 'unused'))
-def get_cloudwrapper_properties_output(contract_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       properties: pulumi.Input[Optional[Optional[Sequence[Union['GetCloudwrapperPropertiesPropertyArgs', 'GetCloudwrapperPropertiesPropertyArgsDict', 'outputs.GetCloudwrapperPropertiesPropertyResult']]]]] = None,
-                                       unused: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_cloudwrapper_properties_output(contract_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       properties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCloudwrapperPropertiesPropertyArgs', 'GetCloudwrapperPropertiesPropertyArgsDict', 'outputs.GetCloudwrapperPropertiesPropertyResult']]]]] = None,
+                                       unused: pulumi.Input[Optional[_builtins.bool]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudwrapperPropertiesResult]:
     """
     Use this data source to access information about an existing resource.

@@ -273,9 +273,9 @@ def get_mtlstruststore_ca_set(id: Optional[_builtins.str] = None,
         version_modified_date=pulumi.get(__ret__, 'version_modified_date'),
         version_removal_date=pulumi.get(__ret__, 'version_removal_date'),
         version_status=pulumi.get(__ret__, 'version_status'))
-def get_mtlstruststore_ca_set_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     version: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_mtlstruststore_ca_set_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     version: pulumi.Input[Optional[_builtins.int]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMtlstruststoreCaSetResult]:
     """
     Use this data source to access information about an existing resource.

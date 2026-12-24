@@ -108,10 +108,10 @@ def get_gtm_asmap(assignments: Optional[Sequence[Union['GetGtmAsmapAssignmentArg
         domain=pulumi.get(__ret__, 'domain'),
         links=pulumi.get(__ret__, 'links'),
         map_name=pulumi.get(__ret__, 'map_name'))
-def get_gtm_asmap_output(assignments: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmAsmapAssignmentArgs', 'GetGtmAsmapAssignmentArgsDict', 'outputs.GetGtmAsmapAssignmentResult']]]]] = None,
-                         default_datacenter: pulumi.Input[Optional[Optional[Union['GetGtmAsmapDefaultDatacenterArgs', 'GetGtmAsmapDefaultDatacenterArgsDict', 'outputs.GetGtmAsmapDefaultDatacenterResult']]]] = None,
+def get_gtm_asmap_output(assignments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmAsmapAssignmentArgs', 'GetGtmAsmapAssignmentArgsDict', 'outputs.GetGtmAsmapAssignmentResult']]]]] = None,
+                         default_datacenter: pulumi.Input[Optional[Union['GetGtmAsmapDefaultDatacenterArgs', 'GetGtmAsmapDefaultDatacenterArgsDict', 'outputs.GetGtmAsmapDefaultDatacenterResult']]] = None,
                          domain: pulumi.Input[Optional[_builtins.str]] = None,
-                         links: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmAsmapLinkArgs', 'GetGtmAsmapLinkArgsDict', 'outputs.GetGtmAsmapLinkResult']]]]] = None,
+                         links: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmAsmapLinkArgs', 'GetGtmAsmapLinkArgsDict', 'outputs.GetGtmAsmapLinkResult']]]]] = None,
                          map_name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGtmAsmapResult]:
     """

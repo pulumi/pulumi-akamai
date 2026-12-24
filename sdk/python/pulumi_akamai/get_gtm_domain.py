@@ -466,15 +466,15 @@ def get_gtm_domain(as_maps: Optional[Sequence[Union['GetGtmDomainAsMapArgs', 'Ge
         sign_and_serve_algorithm=pulumi.get(__ret__, 'sign_and_serve_algorithm'),
         status=pulumi.get(__ret__, 'status'),
         type=pulumi.get(__ret__, 'type'))
-def get_gtm_domain_output(as_maps: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmDomainAsMapArgs', 'GetGtmDomainAsMapArgsDict', 'outputs.GetGtmDomainAsMapResult']]]]] = None,
-                          cidr_maps: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmDomainCidrMapArgs', 'GetGtmDomainCidrMapArgsDict', 'outputs.GetGtmDomainCidrMapResult']]]]] = None,
-                          datacenters: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmDomainDatacenterArgs', 'GetGtmDomainDatacenterArgsDict', 'outputs.GetGtmDomainDatacenterResult']]]]] = None,
-                          geographic_maps: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmDomainGeographicMapArgs', 'GetGtmDomainGeographicMapArgsDict', 'outputs.GetGtmDomainGeographicMapResult']]]]] = None,
-                          links: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmDomainLinkArgs', 'GetGtmDomainLinkArgsDict', 'outputs.GetGtmDomainLinkResult']]]]] = None,
+def get_gtm_domain_output(as_maps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmDomainAsMapArgs', 'GetGtmDomainAsMapArgsDict', 'outputs.GetGtmDomainAsMapResult']]]]] = None,
+                          cidr_maps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmDomainCidrMapArgs', 'GetGtmDomainCidrMapArgsDict', 'outputs.GetGtmDomainCidrMapResult']]]]] = None,
+                          datacenters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmDomainDatacenterArgs', 'GetGtmDomainDatacenterArgsDict', 'outputs.GetGtmDomainDatacenterResult']]]]] = None,
+                          geographic_maps: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmDomainGeographicMapArgs', 'GetGtmDomainGeographicMapArgsDict', 'outputs.GetGtmDomainGeographicMapResult']]]]] = None,
+                          links: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmDomainLinkArgs', 'GetGtmDomainLinkArgsDict', 'outputs.GetGtmDomainLinkResult']]]]] = None,
                           name: pulumi.Input[Optional[_builtins.str]] = None,
-                          properties: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmDomainPropertyArgs', 'GetGtmDomainPropertyArgsDict', 'outputs.GetGtmDomainPropertyResult']]]]] = None,
-                          resources: pulumi.Input[Optional[Optional[Sequence[Union['GetGtmDomainResourceArgs', 'GetGtmDomainResourceArgsDict', 'outputs.GetGtmDomainResourceResult']]]]] = None,
-                          status: pulumi.Input[Optional[Optional[Union['GetGtmDomainStatusArgs', 'GetGtmDomainStatusArgsDict', 'outputs.GetGtmDomainStatusResult']]]] = None,
+                          properties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmDomainPropertyArgs', 'GetGtmDomainPropertyArgsDict', 'outputs.GetGtmDomainPropertyResult']]]]] = None,
+                          resources: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGtmDomainResourceArgs', 'GetGtmDomainResourceArgsDict', 'outputs.GetGtmDomainResourceResult']]]]] = None,
+                          status: pulumi.Input[Optional[Union['GetGtmDomainStatusArgs', 'GetGtmDomainStatusArgsDict', 'outputs.GetGtmDomainStatusResult']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGtmDomainResult]:
     """
     Use this data source to access information about an existing resource.

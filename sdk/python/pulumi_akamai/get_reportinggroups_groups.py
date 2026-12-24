@@ -105,10 +105,10 @@ def get_reportinggroups_groups(contract_id: Optional[_builtins.str] = None,
         group_id=pulumi.get(__ret__, 'group_id'),
         groups=pulumi.get(__ret__, 'groups'),
         reporting_group_name=pulumi.get(__ret__, 'reporting_group_name'))
-def get_reportinggroups_groups_output(contract_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      cp_code_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      reporting_group_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_reportinggroups_groups_output(contract_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      cp_code_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      reporting_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReportinggroupsGroupsResult]:
     """
     Use this data source to access information about an existing resource.

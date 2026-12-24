@@ -94,7 +94,7 @@ def get_datastream_activation_history(log_type: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         log_type=pulumi.get(__ret__, 'log_type'),
         stream_id=pulumi.get(__ret__, 'stream_id'))
-def get_datastream_activation_history_output(log_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_datastream_activation_history_output(log_type: pulumi.Input[Optional[_builtins.str]] = None,
                                              stream_id: pulumi.Input[Optional[_builtins.int]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatastreamActivationHistoryResult]:
     """

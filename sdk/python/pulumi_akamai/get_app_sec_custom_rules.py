@@ -104,7 +104,7 @@ def get_app_sec_custom_rules(config_id: Optional[_builtins.int] = None,
         json=pulumi.get(__ret__, 'json'),
         output_text=pulumi.get(__ret__, 'output_text'))
 def get_app_sec_custom_rules_output(config_id: pulumi.Input[Optional[_builtins.int]] = None,
-                                    custom_rule_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                    custom_rule_id: pulumi.Input[Optional[_builtins.int]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppSecCustomRulesResult]:
     """
     Use this data source to access information about an existing resource.

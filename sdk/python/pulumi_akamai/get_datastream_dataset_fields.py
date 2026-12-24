@@ -94,8 +94,8 @@ def get_datastream_dataset_fields(log_type: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         log_type=pulumi.get(__ret__, 'log_type'),
         product_id=pulumi.get(__ret__, 'product_id'))
-def get_datastream_dataset_fields_output(log_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         product_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_datastream_dataset_fields_output(log_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                         product_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatastreamDatasetFieldsResult]:
     """
     Use this data source to access information about an existing resource.

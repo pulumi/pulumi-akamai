@@ -81,7 +81,7 @@ def get_cloudcertificates_archived_generations(include_algorithms: Optional[_bui
         generations=pulumi.get(__ret__, 'generations'),
         include_algorithms=pulumi.get(__ret__, 'include_algorithms'),
         lineage_id=pulumi.get(__ret__, 'lineage_id'))
-def get_cloudcertificates_archived_generations_output(include_algorithms: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_cloudcertificates_archived_generations_output(include_algorithms: pulumi.Input[Optional[_builtins.bool]] = None,
                                                       lineage_id: pulumi.Input[Optional[_builtins.int]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudcertificatesArchivedGenerationsResult]:
     """

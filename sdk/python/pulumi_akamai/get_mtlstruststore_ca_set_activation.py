@@ -162,8 +162,8 @@ def get_mtlstruststore_ca_set_activation(ca_set_id: Optional[_builtins.str] = No
         status=pulumi.get(__ret__, 'status'),
         type=pulumi.get(__ret__, 'type'),
         version=pulumi.get(__ret__, 'version'))
-def get_mtlstruststore_ca_set_activation_output(ca_set_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                ca_set_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_mtlstruststore_ca_set_activation_output(ca_set_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                ca_set_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                 id: pulumi.Input[Optional[_builtins.int]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMtlstruststoreCaSetActivationResult]:
     """
