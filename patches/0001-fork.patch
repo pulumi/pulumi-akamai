@@ -5,7 +5,7 @@ Subject: [PATCH] fork
 
 
 diff --git a/pkg/providers/property/resource_akamai_property.go b/pkg/providers/property/resource_akamai_property.go
-index 4b617859fb3f..e473d7fc5a1b 100644
+index 591393b39d5e..2e9cd9191dc6 100644
 --- a/pkg/providers/property/resource_akamai_property.go
 +++ b/pkg/providers/property/resource_akamai_property.go
 @@ -685,9 +685,10 @@ func resourcePropertyCreate(ctx context.Context, d *schema.ResourceData, m inter

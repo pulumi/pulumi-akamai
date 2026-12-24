@@ -23,7 +23,7 @@ import (
 
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
 
-	akamai "github.com/pulumi/pulumi-akamai/provider/v12"
+	akamai "github.com/pulumi/pulumi-akamai/provider/v13"
 )
 
 //go:embed schema-embed.json
