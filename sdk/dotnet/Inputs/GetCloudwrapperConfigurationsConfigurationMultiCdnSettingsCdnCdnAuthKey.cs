@@ -30,11 +30,17 @@ namespace Pulumi.Akamai.Inputs
         [Input("headerName", required: true)]
         public string HeaderName { get; set; } = null!;
 
+        [Input("secret", required: true)]
+        private string? _secret;
+
         /// <summary>
         /// The secret of an auth key.
         /// </summary>
-        [Input("secret", required: true)]
-        public string Secret { get; set; } = null!;
+        public string? Secret
+        {
+            get => _secret;
+            set => _secret = value;
+        }
 
         public GetCloudwrapperConfigurationsConfigurationMultiCdnSettingsCdnCdnAuthKeyArgs()
         {

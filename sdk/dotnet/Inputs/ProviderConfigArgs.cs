@@ -13,16 +13,43 @@ namespace Pulumi.Akamai.Inputs
     public sealed class ProviderConfigArgs : global::Pulumi.ResourceArgs
     {
         [Input("accessToken", required: true)]
-        public Input<string> AccessToken { get; set; } = null!;
+        private Input<string>? _accessToken;
+        public Input<string>? AccessToken
+        {
+            get => _accessToken;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _accessToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("accountKey")]
         public Input<string>? AccountKey { get; set; }
 
         [Input("clientSecret", required: true)]
-        public Input<string> ClientSecret { get; set; } = null!;
+        private Input<string>? _clientSecret;
+        public Input<string>? ClientSecret
+        {
+            get => _clientSecret;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("clientToken", required: true)]
-        public Input<string> ClientToken { get; set; } = null!;
+        private Input<string>? _clientToken;
+        public Input<string>? ClientToken
+        {
+            get => _clientToken;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("host", required: true)]
         public Input<string> Host { get; set; } = null!;

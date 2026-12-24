@@ -8,13 +8,15 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 type CpsDvEnrollment struct {
 	pulumi.CustomResourceState
 
+	// Whether to acknowledge warnings during enrollment deletion. Default is false.
+	AcknowledgeDeletionWarnings pulumi.BoolPtrOutput `pulumi:"acknowledgeDeletionWarnings"`
 	// Whether acknowledge warnings before certificate verification. Default is false
 	AcknowledgePreVerificationWarnings pulumi.BoolPtrOutput `pulumi:"acknowledgePreVerificationWarnings"`
 	// Contact information for the certificate administrator to use at organization
@@ -114,6 +116,8 @@ func GetCpsDvEnrollment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CpsDvEnrollment resources.
 type cpsDvEnrollmentState struct {
+	// Whether to acknowledge warnings during enrollment deletion. Default is false.
+	AcknowledgeDeletionWarnings *bool `pulumi:"acknowledgeDeletionWarnings"`
 	// Whether acknowledge warnings before certificate verification. Default is false
 	AcknowledgePreVerificationWarnings *bool `pulumi:"acknowledgePreVerificationWarnings"`
 	// Contact information for the certificate administrator to use at organization
@@ -157,6 +161,8 @@ type cpsDvEnrollmentState struct {
 }
 
 type CpsDvEnrollmentState struct {
+	// Whether to acknowledge warnings during enrollment deletion. Default is false.
+	AcknowledgeDeletionWarnings pulumi.BoolPtrInput
 	// Whether acknowledge warnings before certificate verification. Default is false
 	AcknowledgePreVerificationWarnings pulumi.BoolPtrInput
 	// Contact information for the certificate administrator to use at organization
@@ -210,6 +216,8 @@ func CpsDvEnrollmentExists(ctx *pulumi.Context,
 }
 
 type cpsDvEnrollmentArgs struct {
+	// Whether to acknowledge warnings during enrollment deletion. Default is false.
+	AcknowledgeDeletionWarnings *bool `pulumi:"acknowledgeDeletionWarnings"`
 	// Whether acknowledge warnings before certificate verification. Default is false
 	AcknowledgePreVerificationWarnings *bool `pulumi:"acknowledgePreVerificationWarnings"`
 	// Contact information for the certificate administrator to use at organization
@@ -244,6 +252,8 @@ type cpsDvEnrollmentArgs struct {
 
 // The set of arguments for constructing a CpsDvEnrollment resource.
 type CpsDvEnrollmentArgs struct {
+	// Whether to acknowledge warnings during enrollment deletion. Default is false.
+	AcknowledgeDeletionWarnings pulumi.BoolPtrInput
 	// Whether acknowledge warnings before certificate verification. Default is false
 	AcknowledgePreVerificationWarnings pulumi.BoolPtrInput
 	// Contact information for the certificate administrator to use at organization
@@ -361,6 +371,11 @@ func (o CpsDvEnrollmentOutput) ToCpsDvEnrollmentOutput() CpsDvEnrollmentOutput {
 
 func (o CpsDvEnrollmentOutput) ToCpsDvEnrollmentOutputWithContext(ctx context.Context) CpsDvEnrollmentOutput {
 	return o
+}
+
+// Whether to acknowledge warnings during enrollment deletion. Default is false.
+func (o CpsDvEnrollmentOutput) AcknowledgeDeletionWarnings() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CpsDvEnrollment) pulumi.BoolPtrOutput { return v.AcknowledgeDeletionWarnings }).(pulumi.BoolPtrOutput)
 }
 
 // Whether acknowledge warnings before certificate verification. Default is false

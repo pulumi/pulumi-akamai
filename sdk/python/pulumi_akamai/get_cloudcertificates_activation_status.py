@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetCloudcertificatesActivationStatusResult',
@@ -26,7 +27,7 @@ class GetCloudcertificatesActivationStatusResult:
     """
     A collection of values returned by getCloudcertificatesActivationStatus.
     """
-    def __init__(__self__, activation_created_time=None, activation_id=None, activation_modified_time=None, activation_status=None, activation_type=None, created_by=None, error_types=None, generation_id=None, in_progress_hostname_count=None, lineage_id=None, modified_by=None, pre_empted_by=None, target_environment=None, total_hostname_count=None):
+    def __init__(__self__, activation_created_time=None, activation_id=None, activation_modified_time=None, activation_status=None, activation_type=None, created_by=None, errors=None, generation_id=None, lineage_id=None, modified_by=None, pre_empted_by=None, target_environment=None):
         if activation_created_time and not isinstance(activation_created_time, str):
             raise TypeError("Expected argument 'activation_created_time' to be a str")
         pulumi.set(__self__, "activation_created_time", activation_created_time)
@@ -45,15 +46,12 @@ class GetCloudcertificatesActivationStatusResult:
         if created_by and not isinstance(created_by, str):
             raise TypeError("Expected argument 'created_by' to be a str")
         pulumi.set(__self__, "created_by", created_by)
-        if error_types and not isinstance(error_types, str):
-            raise TypeError("Expected argument 'error_types' to be a str")
-        pulumi.set(__self__, "error_types", error_types)
+        if errors and not isinstance(errors, list):
+            raise TypeError("Expected argument 'errors' to be a list")
+        pulumi.set(__self__, "errors", errors)
         if generation_id and not isinstance(generation_id, int):
             raise TypeError("Expected argument 'generation_id' to be a int")
         pulumi.set(__self__, "generation_id", generation_id)
-        if in_progress_hostname_count and not isinstance(in_progress_hostname_count, int):
-            raise TypeError("Expected argument 'in_progress_hostname_count' to be a int")
-        pulumi.set(__self__, "in_progress_hostname_count", in_progress_hostname_count)
         if lineage_id and not isinstance(lineage_id, int):
             raise TypeError("Expected argument 'lineage_id' to be a int")
         pulumi.set(__self__, "lineage_id", lineage_id)
@@ -66,9 +64,6 @@ class GetCloudcertificatesActivationStatusResult:
         if target_environment and not isinstance(target_environment, str):
             raise TypeError("Expected argument 'target_environment' to be a str")
         pulumi.set(__self__, "target_environment", target_environment)
-        if total_hostname_count and not isinstance(total_hostname_count, int):
-            raise TypeError("Expected argument 'total_hostname_count' to be a int")
-        pulumi.set(__self__, "total_hostname_count", total_hostname_count)
 
     @_builtins.property
     @pulumi.getter(name="activationCreatedTime")
@@ -101,19 +96,14 @@ class GetCloudcertificatesActivationStatusResult:
         return pulumi.get(self, "created_by")
 
     @_builtins.property
-    @pulumi.getter(name="errorTypes")
-    def error_types(self) -> _builtins.str:
-        return pulumi.get(self, "error_types")
+    @pulumi.getter
+    def errors(self) -> Sequence['outputs.GetCloudcertificatesActivationStatusErrorResult']:
+        return pulumi.get(self, "errors")
 
     @_builtins.property
     @pulumi.getter(name="generationId")
     def generation_id(self) -> _builtins.int:
         return pulumi.get(self, "generation_id")
-
-    @_builtins.property
-    @pulumi.getter(name="inProgressHostnameCount")
-    def in_progress_hostname_count(self) -> _builtins.int:
-        return pulumi.get(self, "in_progress_hostname_count")
 
     @_builtins.property
     @pulumi.getter(name="lineageId")
@@ -135,11 +125,6 @@ class GetCloudcertificatesActivationStatusResult:
     def target_environment(self) -> _builtins.str:
         return pulumi.get(self, "target_environment")
 
-    @_builtins.property
-    @pulumi.getter(name="totalHostnameCount")
-    def total_hostname_count(self) -> _builtins.int:
-        return pulumi.get(self, "total_hostname_count")
-
 
 class AwaitableGetCloudcertificatesActivationStatusResult(GetCloudcertificatesActivationStatusResult):
     # pylint: disable=using-constant-test
@@ -153,14 +138,12 @@ class AwaitableGetCloudcertificatesActivationStatusResult(GetCloudcertificatesAc
             activation_status=self.activation_status,
             activation_type=self.activation_type,
             created_by=self.created_by,
-            error_types=self.error_types,
+            errors=self.errors,
             generation_id=self.generation_id,
-            in_progress_hostname_count=self.in_progress_hostname_count,
             lineage_id=self.lineage_id,
             modified_by=self.modified_by,
             pre_empted_by=self.pre_empted_by,
-            target_environment=self.target_environment,
-            total_hostname_count=self.total_hostname_count)
+            target_environment=self.target_environment)
 
 
 def get_cloudcertificates_activation_status(activation_id: Optional[_builtins.int] = None,
@@ -182,14 +165,12 @@ def get_cloudcertificates_activation_status(activation_id: Optional[_builtins.in
         activation_status=pulumi.get(__ret__, 'activation_status'),
         activation_type=pulumi.get(__ret__, 'activation_type'),
         created_by=pulumi.get(__ret__, 'created_by'),
-        error_types=pulumi.get(__ret__, 'error_types'),
+        errors=pulumi.get(__ret__, 'errors'),
         generation_id=pulumi.get(__ret__, 'generation_id'),
-        in_progress_hostname_count=pulumi.get(__ret__, 'in_progress_hostname_count'),
         lineage_id=pulumi.get(__ret__, 'lineage_id'),
         modified_by=pulumi.get(__ret__, 'modified_by'),
         pre_empted_by=pulumi.get(__ret__, 'pre_empted_by'),
-        target_environment=pulumi.get(__ret__, 'target_environment'),
-        total_hostname_count=pulumi.get(__ret__, 'total_hostname_count'))
+        target_environment=pulumi.get(__ret__, 'target_environment'))
 def get_cloudcertificates_activation_status_output(activation_id: pulumi.Input[Optional[_builtins.int]] = None,
                                                    lineage_id: pulumi.Input[Optional[_builtins.int]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudcertificatesActivationStatusResult]:
@@ -208,11 +189,9 @@ def get_cloudcertificates_activation_status_output(activation_id: pulumi.Input[O
         activation_status=pulumi.get(__response__, 'activation_status'),
         activation_type=pulumi.get(__response__, 'activation_type'),
         created_by=pulumi.get(__response__, 'created_by'),
-        error_types=pulumi.get(__response__, 'error_types'),
+        errors=pulumi.get(__response__, 'errors'),
         generation_id=pulumi.get(__response__, 'generation_id'),
-        in_progress_hostname_count=pulumi.get(__response__, 'in_progress_hostname_count'),
         lineage_id=pulumi.get(__response__, 'lineage_id'),
         modified_by=pulumi.get(__response__, 'modified_by'),
         pre_empted_by=pulumi.get(__response__, 'pre_empted_by'),
-        target_environment=pulumi.get(__response__, 'target_environment'),
-        total_hostname_count=pulumi.get(__response__, 'total_hostname_count')))
+        target_environment=pulumi.get(__response__, 'target_environment')))

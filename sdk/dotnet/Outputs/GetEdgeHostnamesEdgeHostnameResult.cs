@@ -14,6 +14,10 @@ namespace Pulumi.Akamai.Outputs
     public sealed class GetEdgeHostnamesEdgeHostnameResult
     {
         /// <summary>
+        /// Delivery policy of the edge hostname.
+        /// </summary>
+        public readonly Outputs.GetEdgeHostnamesEdgeHostnameDeliveryPolicyResult DeliveryPolicy;
+        /// <summary>
         /// The origin domain portion of the edge hostname.
         /// </summary>
         public readonly string DomainPrefix;
@@ -38,6 +42,18 @@ namespace Pulumi.Akamai.Outputs
         /// </summary>
         public readonly string IpVersionBehaviour;
         /// <summary>
+        /// Map domain of the map details.
+        /// </summary>
+        public readonly string MapDetailsMapDomain;
+        /// <summary>
+        /// Serial number of the map details.
+        /// </summary>
+        public readonly int MapDetailsSerialNumber;
+        /// <summary>
+        /// Slot number of the map details.
+        /// </summary>
+        public readonly int MapDetailsSlotNumber;
+        /// <summary>
         /// The product you created the edge hostname for.
         /// </summary>
         public readonly string ProductId;
@@ -56,6 +72,8 @@ namespace Pulumi.Akamai.Outputs
 
         [OutputConstructor]
         private GetEdgeHostnamesEdgeHostnameResult(
+            Outputs.GetEdgeHostnamesEdgeHostnameDeliveryPolicyResult deliveryPolicy,
+
             string domainPrefix,
 
             string domainSuffix,
@@ -68,6 +86,12 @@ namespace Pulumi.Akamai.Outputs
 
             string ipVersionBehaviour,
 
+            string mapDetailsMapDomain,
+
+            int mapDetailsSerialNumber,
+
+            int mapDetailsSlotNumber,
+
             string productId,
 
             bool secure,
@@ -76,12 +100,16 @@ namespace Pulumi.Akamai.Outputs
 
             ImmutableArray<Outputs.GetEdgeHostnamesEdgeHostnameUseCaseResult> useCases)
         {
+            DeliveryPolicy = deliveryPolicy;
             DomainPrefix = domainPrefix;
             DomainSuffix = domainSuffix;
             EdgeHostnameDomain = edgeHostnameDomain;
             EdgeHostnameId = edgeHostnameId;
             HttpsServiceBinding = httpsServiceBinding;
             IpVersionBehaviour = ipVersionBehaviour;
+            MapDetailsMapDomain = mapDetailsMapDomain;
+            MapDetailsSerialNumber = mapDetailsSerialNumber;
+            MapDetailsSlotNumber = mapDetailsSlotNumber;
             ProductId = productId;
             Secure = secure;
             Status = status;

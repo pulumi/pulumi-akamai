@@ -296,6 +296,9 @@ public class GtmDomain extends com.pulumi.resources.CustomResource {
             .aliases(List.of(
                 Output.of(Alias.builder().type("akamai:trafficmanagement/gtmDomain:GtmDomain").build())
             ))
+            .additionalSecretOutputs(List.of(
+                "defaultSslClientPrivateKey"
+            ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

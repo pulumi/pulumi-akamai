@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -25,6 +25,7 @@ func GetMtlskeystoreClientCertificate(ctx *pulumi.Context, args *GetMtlskeystore
 type GetMtlskeystoreClientCertificateArgs struct {
 	CertificateId               int   `pulumi:"certificateId"`
 	IncludeAssociatedProperties *bool `pulumi:"includeAssociatedProperties"`
+	IncludeAssociations         *bool `pulumi:"includeAssociations"`
 }
 
 // A collection of values returned by getMtlskeystoreClientCertificate.
@@ -36,6 +37,7 @@ type GetMtlskeystoreClientCertificateResult struct {
 	Current                     GetMtlskeystoreClientCertificateCurrent   `pulumi:"current"`
 	Geography                   string                                    `pulumi:"geography"`
 	IncludeAssociatedProperties *bool                                     `pulumi:"includeAssociatedProperties"`
+	IncludeAssociations         *bool                                     `pulumi:"includeAssociations"`
 	KeyAlgorithm                string                                    `pulumi:"keyAlgorithm"`
 	NotificationEmails          []string                                  `pulumi:"notificationEmails"`
 	Previous                    GetMtlskeystoreClientCertificatePrevious  `pulumi:"previous"`
@@ -54,6 +56,7 @@ func GetMtlskeystoreClientCertificateOutput(ctx *pulumi.Context, args GetMtlskey
 type GetMtlskeystoreClientCertificateOutputArgs struct {
 	CertificateId               pulumi.IntInput     `pulumi:"certificateId"`
 	IncludeAssociatedProperties pulumi.BoolPtrInput `pulumi:"includeAssociatedProperties"`
+	IncludeAssociations         pulumi.BoolPtrInput `pulumi:"includeAssociations"`
 }
 
 func (GetMtlskeystoreClientCertificateOutputArgs) ElementType() reflect.Type {
@@ -103,6 +106,10 @@ func (o GetMtlskeystoreClientCertificateResultOutput) Geography() pulumi.StringO
 
 func (o GetMtlskeystoreClientCertificateResultOutput) IncludeAssociatedProperties() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetMtlskeystoreClientCertificateResult) *bool { return v.IncludeAssociatedProperties }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetMtlskeystoreClientCertificateResultOutput) IncludeAssociations() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetMtlskeystoreClientCertificateResult) *bool { return v.IncludeAssociations }).(pulumi.BoolPtrOutput)
 }
 
 func (o GetMtlskeystoreClientCertificateResultOutput) KeyAlgorithm() pulumi.StringOutput {

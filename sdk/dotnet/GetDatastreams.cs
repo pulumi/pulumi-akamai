@@ -24,6 +24,9 @@ namespace Pulumi.Akamai
 
     public sealed class GetDatastreamsArgs : global::Pulumi.InvokeArgs
     {
+        [Input("deliveryManagerSupport")]
+        public bool? DeliveryManagerSupport { get; set; }
+
         [Input("groupId")]
         public int? GroupId { get; set; }
 
@@ -38,6 +41,9 @@ namespace Pulumi.Akamai
 
     public sealed class GetDatastreamsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        [Input("deliveryManagerSupport")]
+        public Input<bool>? DeliveryManagerSupport { get; set; }
+
         [Input("groupId")]
         public Input<int>? GroupId { get; set; }
 
@@ -54,6 +60,7 @@ namespace Pulumi.Akamai
     [OutputType]
     public sealed class GetDatastreamsResult
     {
+        public readonly bool? DeliveryManagerSupport;
         public readonly int? GroupId;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -64,6 +71,8 @@ namespace Pulumi.Akamai
 
         [OutputConstructor]
         private GetDatastreamsResult(
+            bool? deliveryManagerSupport,
+
             int? groupId,
 
             string id,
@@ -72,6 +81,7 @@ namespace Pulumi.Akamai
 
             ImmutableArray<Outputs.GetDatastreamsStreamsDetailResult> streamsDetails)
         {
+            DeliveryManagerSupport = deliveryManagerSupport;
             GroupId = groupId;
             Id = id;
             LogType = logType;

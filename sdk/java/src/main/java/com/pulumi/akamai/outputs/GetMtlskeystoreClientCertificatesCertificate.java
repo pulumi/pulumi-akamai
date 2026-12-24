@@ -3,6 +3,7 @@
 
 package com.pulumi.akamai.outputs;
 
+import com.pulumi.akamai.outputs.GetMtlskeystoreClientCertificatesCertificateVersion;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
@@ -12,6 +13,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetMtlskeystoreClientCertificatesCertificate {
+    /**
+     * @return The number of Property Manager and Delivery Manager associations using the client certificate.
+     * 
+     */
+    private Integer associationsCount;
     /**
      * @return The unique identifier of the client certificate.
      * 
@@ -48,6 +54,11 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
      */
     private List<String> notificationEmails;
     /**
+     * @return The number of Property Manager properties using the client certificate.
+     * 
+     */
+    private Integer propertiesCount;
+    /**
      * @return Identifies the network deployment type. Possible values: `STANDARD_TLS` or `ENHANCED_TLS`.
      * 
      */
@@ -62,8 +73,20 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
      * 
      */
     private String subject;
+    /**
+     * @return A list of client certificate version summaries.
+     * 
+     */
+    private List<GetMtlskeystoreClientCertificatesCertificateVersion> versions;
 
     private GetMtlskeystoreClientCertificatesCertificate() {}
+    /**
+     * @return The number of Property Manager and Delivery Manager associations using the client certificate.
+     * 
+     */
+    public Integer associationsCount() {
+        return this.associationsCount;
+    }
     /**
      * @return The unique identifier of the client certificate.
      * 
@@ -114,6 +137,13 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
         return this.notificationEmails;
     }
     /**
+     * @return The number of Property Manager properties using the client certificate.
+     * 
+     */
+    public Integer propertiesCount() {
+        return this.propertiesCount;
+    }
+    /**
      * @return Identifies the network deployment type. Possible values: `STANDARD_TLS` or `ENHANCED_TLS`.
      * 
      */
@@ -134,6 +164,13 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
     public String subject() {
         return this.subject;
     }
+    /**
+     * @return A list of client certificate version summaries.
+     * 
+     */
+    public List<GetMtlskeystoreClientCertificatesCertificateVersion> versions() {
+        return this.versions;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -144,6 +181,7 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
     }
     @CustomType.Builder
     public static final class Builder {
+        private Integer associationsCount;
         private Integer certificateId;
         private String certificateName;
         private String createdBy;
@@ -151,12 +189,15 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
         private String geography;
         private String keyAlgorithm;
         private List<String> notificationEmails;
+        private Integer propertiesCount;
         private String secureNetwork;
         private String signer;
         private String subject;
+        private List<GetMtlskeystoreClientCertificatesCertificateVersion> versions;
         public Builder() {}
         public Builder(GetMtlskeystoreClientCertificatesCertificate defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.associationsCount = defaults.associationsCount;
     	      this.certificateId = defaults.certificateId;
     	      this.certificateName = defaults.certificateName;
     	      this.createdBy = defaults.createdBy;
@@ -164,11 +205,21 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
     	      this.geography = defaults.geography;
     	      this.keyAlgorithm = defaults.keyAlgorithm;
     	      this.notificationEmails = defaults.notificationEmails;
+    	      this.propertiesCount = defaults.propertiesCount;
     	      this.secureNetwork = defaults.secureNetwork;
     	      this.signer = defaults.signer;
     	      this.subject = defaults.subject;
+    	      this.versions = defaults.versions;
         }
 
+        @CustomType.Setter
+        public Builder associationsCount(Integer associationsCount) {
+            if (associationsCount == null) {
+              throw new MissingRequiredPropertyException("GetMtlskeystoreClientCertificatesCertificate", "associationsCount");
+            }
+            this.associationsCount = associationsCount;
+            return this;
+        }
         @CustomType.Setter
         public Builder certificateId(Integer certificateId) {
             if (certificateId == null) {
@@ -229,6 +280,14 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
             return notificationEmails(List.of(notificationEmails));
         }
         @CustomType.Setter
+        public Builder propertiesCount(Integer propertiesCount) {
+            if (propertiesCount == null) {
+              throw new MissingRequiredPropertyException("GetMtlskeystoreClientCertificatesCertificate", "propertiesCount");
+            }
+            this.propertiesCount = propertiesCount;
+            return this;
+        }
+        @CustomType.Setter
         public Builder secureNetwork(String secureNetwork) {
             if (secureNetwork == null) {
               throw new MissingRequiredPropertyException("GetMtlskeystoreClientCertificatesCertificate", "secureNetwork");
@@ -252,8 +311,20 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
             this.subject = subject;
             return this;
         }
+        @CustomType.Setter
+        public Builder versions(List<GetMtlskeystoreClientCertificatesCertificateVersion> versions) {
+            if (versions == null) {
+              throw new MissingRequiredPropertyException("GetMtlskeystoreClientCertificatesCertificate", "versions");
+            }
+            this.versions = versions;
+            return this;
+        }
+        public Builder versions(GetMtlskeystoreClientCertificatesCertificateVersion... versions) {
+            return versions(List.of(versions));
+        }
         public GetMtlskeystoreClientCertificatesCertificate build() {
             final var _resultValue = new GetMtlskeystoreClientCertificatesCertificate();
+            _resultValue.associationsCount = associationsCount;
             _resultValue.certificateId = certificateId;
             _resultValue.certificateName = certificateName;
             _resultValue.createdBy = createdBy;
@@ -261,9 +332,11 @@ public final class GetMtlskeystoreClientCertificatesCertificate {
             _resultValue.geography = geography;
             _resultValue.keyAlgorithm = keyAlgorithm;
             _resultValue.notificationEmails = notificationEmails;
+            _resultValue.propertiesCount = propertiesCount;
             _resultValue.secureNetwork = secureNetwork;
             _resultValue.signer = signer;
             _resultValue.subject = subject;
+            _resultValue.versions = versions;
             return _resultValue;
         }
     }

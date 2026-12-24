@@ -81,14 +81,14 @@ public class CloudcertificatesLineage extends com.pulumi.resources.CustomResourc
         return this.currentStaging;
     }
     /**
-     * Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+     * Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
      * 
      */
     @Export(name="geoClass", refs={String.class}, tree="[0]")
     private Output<String> geoClass;
 
     /**
-     * @return Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+     * @return Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
      * 
      */
     public Output<String> geoClass() {

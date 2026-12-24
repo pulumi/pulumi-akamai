@@ -13,6 +13,12 @@ namespace Pulumi.Akamai
     public partial class CpsDvEnrollment : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Whether to acknowledge warnings during enrollment deletion. Default is false.
+        /// </summary>
+        [Output("acknowledgeDeletionWarnings")]
+        public Output<bool?> AcknowledgeDeletionWarnings { get; private set; } = null!;
+
+        /// <summary>
         /// Whether acknowledge warnings before certificate verification. Default is false
         /// </summary>
         [Output("acknowledgePreVerificationWarnings")]
@@ -179,6 +185,12 @@ namespace Pulumi.Akamai
     public sealed class CpsDvEnrollmentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether to acknowledge warnings during enrollment deletion. Default is false.
+        /// </summary>
+        [Input("acknowledgeDeletionWarnings")]
+        public Input<bool>? AcknowledgeDeletionWarnings { get; set; }
+
+        /// <summary>
         /// Whether acknowledge warnings before certificate verification. Default is false
         /// </summary>
         [Input("acknowledgePreVerificationWarnings")]
@@ -282,6 +294,12 @@ namespace Pulumi.Akamai
 
     public sealed class CpsDvEnrollmentState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Whether to acknowledge warnings during enrollment deletion. Default is false.
+        /// </summary>
+        [Input("acknowledgeDeletionWarnings")]
+        public Input<bool>? AcknowledgeDeletionWarnings { get; set; }
+
         /// <summary>
         /// Whether acknowledge warnings before certificate verification. Default is false
         /// </summary>

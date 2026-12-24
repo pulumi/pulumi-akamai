@@ -3,6 +3,7 @@
 
 package com.pulumi.akamai.outputs;
 
+import com.pulumi.akamai.outputs.GetMtlskeystoreClientCertificateVersionAssociations;
 import com.pulumi.akamai.outputs.GetMtlskeystoreClientCertificateVersionCertificateBlock;
 import com.pulumi.akamai.outputs.GetMtlskeystoreClientCertificateVersionCsrBlock;
 import com.pulumi.akamai.outputs.GetMtlskeystoreClientCertificateVersionProperty;
@@ -16,6 +17,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetMtlskeystoreClientCertificateVersion {
+    /**
+     * @return Property Manager properties and Delivery Manager environments associated with the client certificate version.
+     * 
+     */
+    private GetMtlskeystoreClientCertificateVersionAssociations associations;
     /**
      * @return Details of the certificate block for the client certificate version.
      * 
@@ -123,6 +129,13 @@ public final class GetMtlskeystoreClientCertificateVersion {
     private String versionGuid;
 
     private GetMtlskeystoreClientCertificateVersion() {}
+    /**
+     * @return Property Manager properties and Delivery Manager environments associated with the client certificate version.
+     * 
+     */
+    public GetMtlskeystoreClientCertificateVersionAssociations associations() {
+        return this.associations;
+    }
     /**
      * @return Details of the certificate block for the client certificate version.
      * 
@@ -280,6 +293,7 @@ public final class GetMtlskeystoreClientCertificateVersion {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetMtlskeystoreClientCertificateVersionAssociations associations;
         private GetMtlskeystoreClientCertificateVersionCertificateBlock certificateBlock;
         private String certificateSubmittedBy;
         private String certificateSubmittedDate;
@@ -304,6 +318,7 @@ public final class GetMtlskeystoreClientCertificateVersion {
         public Builder() {}
         public Builder(GetMtlskeystoreClientCertificateVersion defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.associations = defaults.associations;
     	      this.certificateBlock = defaults.certificateBlock;
     	      this.certificateSubmittedBy = defaults.certificateSubmittedBy;
     	      this.certificateSubmittedDate = defaults.certificateSubmittedDate;
@@ -327,6 +342,14 @@ public final class GetMtlskeystoreClientCertificateVersion {
     	      this.versionGuid = defaults.versionGuid;
         }
 
+        @CustomType.Setter
+        public Builder associations(GetMtlskeystoreClientCertificateVersionAssociations associations) {
+            if (associations == null) {
+              throw new MissingRequiredPropertyException("GetMtlskeystoreClientCertificateVersion", "associations");
+            }
+            this.associations = associations;
+            return this;
+        }
         @CustomType.Setter
         public Builder certificateBlock(GetMtlskeystoreClientCertificateVersionCertificateBlock certificateBlock) {
             if (certificateBlock == null) {
@@ -500,6 +523,7 @@ public final class GetMtlskeystoreClientCertificateVersion {
         }
         public GetMtlskeystoreClientCertificateVersion build() {
             final var _resultValue = new GetMtlskeystoreClientCertificateVersion();
+            _resultValue.associations = associations;
             _resultValue.certificateBlock = certificateBlock;
             _resultValue.certificateSubmittedBy = certificateSubmittedBy;
             _resultValue.certificateSubmittedDate = certificateSubmittedDate;

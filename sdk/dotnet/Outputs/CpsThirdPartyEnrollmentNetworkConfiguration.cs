@@ -18,20 +18,15 @@ namespace Pulumi.Akamai.Outputs
         /// </summary>
         public readonly Outputs.CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthentication? ClientMutualAuthentication;
         /// <summary>
-        /// Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-        /// </summary>
-        [Obsolete(@"Use EnableForAllSans instead.")]
-        public readonly bool? CloneDnsNames;
-        /// <summary>
         /// TLS versions which are disallowed
         /// </summary>
         public readonly ImmutableArray<string> DisallowedTlsVersions;
         /// <summary>
-        /// Explicit DNS names for traffic direction when EnableForAllSans or CloneDnsNames is false.
+        /// Explicit DNS names for traffic direction when EnableForAllSans is false.
         /// </summary>
         public readonly ImmutableArray<string> DnsNames;
         /// <summary>
-        /// When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated CloneDnsNames attribute. Cannot be used together with clone_dns_names.
+        /// When true (default), traffic is directed using all SANs listed in the enrollment.
         /// </summary>
         public readonly bool? EnableForAllSans;
         /// <summary>
@@ -59,8 +54,6 @@ namespace Pulumi.Akamai.Outputs
         private CpsThirdPartyEnrollmentNetworkConfiguration(
             Outputs.CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthentication? clientMutualAuthentication,
 
-            bool? cloneDnsNames,
-
             ImmutableArray<string> disallowedTlsVersions,
 
             ImmutableArray<string> dnsNames,
@@ -78,9 +71,6 @@ namespace Pulumi.Akamai.Outputs
             bool? quicEnabled)
         {
             ClientMutualAuthentication = clientMutualAuthentication;
-#pragma warning disable CS0618
-            CloneDnsNames = cloneDnsNames;
-#pragma warning restore CS0618
             DisallowedTlsVersions = disallowedTlsVersions;
             DnsNames = dnsNames;
             EnableForAllSans = enableForAllSans;

@@ -772,7 +772,7 @@ class GtmDomain(pulumi.CustomResource):
             __props__.__dict__["contract"] = contract
             __props__.__dict__["default_error_penalty"] = default_error_penalty
             __props__.__dict__["default_ssl_client_certificate"] = default_ssl_client_certificate
-            __props__.__dict__["default_ssl_client_private_key"] = default_ssl_client_private_key
+            __props__.__dict__["default_ssl_client_private_key"] = None if default_ssl_client_private_key is None else pulumi.Output.secret(default_ssl_client_private_key)
             __props__.__dict__["default_timeout_penalty"] = default_timeout_penalty
             __props__.__dict__["email_notification_lists"] = email_notification_lists
             __props__.__dict__["end_user_mapping_enabled"] = end_user_mapping_enabled
@@ -807,6 +807,8 @@ class GtmDomain(pulumi.CustomResource):
             __props__.__dict__["servermonitor_pool"] = None
         alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="akamai:trafficmanagement/gtmDomain:GtmDomain")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["defaultSslClientPrivateKey"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(GtmDomain, __self__).__init__(
             'akamai:index/gtmDomain:GtmDomain',
             resource_name,

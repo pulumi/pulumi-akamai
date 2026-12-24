@@ -14,6 +14,10 @@ namespace Pulumi.Akamai.Outputs
     public sealed class GetMtlskeystoreClientCertificatesCertificateResult
     {
         /// <summary>
+        /// The number of Property Manager and Delivery Manager associations using the client certificate.
+        /// </summary>
+        public readonly int AssociationsCount;
+        /// <summary>
         /// The unique identifier of the client certificate.
         /// </summary>
         public readonly int CertificateId;
@@ -42,6 +46,10 @@ namespace Pulumi.Akamai.Outputs
         /// </summary>
         public readonly ImmutableArray<string> NotificationEmails;
         /// <summary>
+        /// The number of Property Manager properties using the client certificate.
+        /// </summary>
+        public readonly int PropertiesCount;
+        /// <summary>
         /// Identifies the network deployment type. Possible values: `STANDARD_TLS` or `ENHANCED_TLS`.
         /// </summary>
         public readonly string SecureNetwork;
@@ -53,9 +61,15 @@ namespace Pulumi.Akamai.Outputs
         /// The CA certificate’s key value details.
         /// </summary>
         public readonly string Subject;
+        /// <summary>
+        /// A list of client certificate version summaries.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetMtlskeystoreClientCertificatesCertificateVersionResult> Versions;
 
         [OutputConstructor]
         private GetMtlskeystoreClientCertificatesCertificateResult(
+            int associationsCount,
+
             int certificateId,
 
             string certificateName,
@@ -70,12 +84,17 @@ namespace Pulumi.Akamai.Outputs
 
             ImmutableArray<string> notificationEmails,
 
+            int propertiesCount,
+
             string secureNetwork,
 
             string signer,
 
-            string subject)
+            string subject,
+
+            ImmutableArray<Outputs.GetMtlskeystoreClientCertificatesCertificateVersionResult> versions)
         {
+            AssociationsCount = associationsCount;
             CertificateId = certificateId;
             CertificateName = certificateName;
             CreatedBy = createdBy;
@@ -83,9 +102,11 @@ namespace Pulumi.Akamai.Outputs
             Geography = geography;
             KeyAlgorithm = keyAlgorithm;
             NotificationEmails = notificationEmails;
+            PropertiesCount = propertiesCount;
             SecureNetwork = secureNetwork;
             Signer = signer;
             Subject = subject;
+            Versions = versions;
         }
     }
 }

@@ -25,6 +25,21 @@ public final class CpsThirdPartyEnrollmentArgs extends com.pulumi.resources.Reso
     public static final CpsThirdPartyEnrollmentArgs Empty = new CpsThirdPartyEnrollmentArgs();
 
     /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     * 
+     */
+    @Import(name="acknowledgeDeletionWarnings")
+    private @Nullable Output<Boolean> acknowledgeDeletionWarnings;
+
+    /**
+     * @return Whether to acknowledge warnings during enrollment deletion. Default is false.
+     * 
+     */
+    public Optional<Output<Boolean>> acknowledgeDeletionWarnings() {
+        return Optional.ofNullable(this.acknowledgeDeletionWarnings);
+    }
+
+    /**
      * Whether acknowledge warnings before certificate verification. Default is false
      * 
      */
@@ -297,6 +312,7 @@ public final class CpsThirdPartyEnrollmentArgs extends com.pulumi.resources.Reso
     private CpsThirdPartyEnrollmentArgs() {}
 
     private CpsThirdPartyEnrollmentArgs(CpsThirdPartyEnrollmentArgs $) {
+        this.acknowledgeDeletionWarnings = $.acknowledgeDeletionWarnings;
         this.acknowledgePreVerificationWarnings = $.acknowledgePreVerificationWarnings;
         this.adminContact = $.adminContact;
         this.allowDuplicateCommonName = $.allowDuplicateCommonName;
@@ -333,6 +349,27 @@ public final class CpsThirdPartyEnrollmentArgs extends com.pulumi.resources.Reso
 
         public Builder(CpsThirdPartyEnrollmentArgs defaults) {
             $ = new CpsThirdPartyEnrollmentArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param acknowledgeDeletionWarnings Whether to acknowledge warnings during enrollment deletion. Default is false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder acknowledgeDeletionWarnings(@Nullable Output<Boolean> acknowledgeDeletionWarnings) {
+            $.acknowledgeDeletionWarnings = acknowledgeDeletionWarnings;
+            return this;
+        }
+
+        /**
+         * @param acknowledgeDeletionWarnings Whether to acknowledge warnings during enrollment deletion. Default is false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder acknowledgeDeletionWarnings(Boolean acknowledgeDeletionWarnings) {
+            return acknowledgeDeletionWarnings(Output.of(acknowledgeDeletionWarnings));
         }
 
         /**

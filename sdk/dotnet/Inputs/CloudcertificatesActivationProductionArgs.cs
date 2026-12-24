@@ -31,7 +31,7 @@ namespace Pulumi.Akamai.Inputs
         public Input<string>? ActivationModifiedTime { get; set; }
 
         /// <summary>
-        /// The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+        /// The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
         /// </summary>
         [Input("activationStatus")]
         public Input<string>? ActivationStatus { get; set; }
@@ -48,23 +48,23 @@ namespace Pulumi.Akamai.Inputs
         [Input("createdBy")]
         public Input<string>? CreatedBy { get; set; }
 
+        [Input("errors")]
+        private InputList<Inputs.CloudcertificatesActivationProductionErrorArgs>? _errors;
+
         /// <summary>
-        /// Error type information when the activation failed, or null otherwise.
+        /// Errors recorded while processing the activation. Empty when there are none.
         /// </summary>
-        [Input("errorTypes")]
-        public Input<string>? ErrorTypes { get; set; }
+        public InputList<Inputs.CloudcertificatesActivationProductionErrorArgs> Errors
+        {
+            get => _errors ?? (_errors = new InputList<Inputs.CloudcertificatesActivationProductionErrorArgs>());
+            set => _errors = value;
+        }
 
         /// <summary>
         /// Unique identifier of the generation actually tracked as active on the PRODUCTION network.
         /// </summary>
         [Input("generationId")]
         public Input<int>? GenerationId { get; set; }
-
-        /// <summary>
-        /// The number of hostnames still in progress for this activation, or null if not yet known.
-        /// </summary>
-        [Input("inProgressHostnameCount")]
-        public Input<int>? InProgressHostnameCount { get; set; }
 
         /// <summary>
         /// The user who last modified the activation request.
@@ -77,12 +77,6 @@ namespace Pulumi.Akamai.Inputs
         /// </summary>
         [Input("preEmptedBy")]
         public Input<int>? PreEmptedBy { get; set; }
-
-        /// <summary>
-        /// The total number of hostnames being deployed as part of this activation, or null if not yet known.
-        /// </summary>
-        [Input("totalHostnameCount")]
-        public Input<int>? TotalHostnameCount { get; set; }
 
         public CloudcertificatesActivationProductionArgs()
         {

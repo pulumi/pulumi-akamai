@@ -14,6 +14,10 @@ namespace Pulumi.Akamai.Outputs
     public sealed class GetMtlskeystoreClientCertificateVersionResult
     {
         /// <summary>
+        /// Property Manager properties and Delivery Manager environments associated with the client certificate version.
+        /// </summary>
+        public readonly Outputs.GetMtlskeystoreClientCertificateVersionAssociationsResult Associations;
+        /// <summary>
         /// Details of the certificate block for the client certificate version.
         /// </summary>
         public readonly Outputs.GetMtlskeystoreClientCertificateVersionCertificateBlockResult CertificateBlock;
@@ -100,6 +104,8 @@ namespace Pulumi.Akamai.Outputs
 
         [OutputConstructor]
         private GetMtlskeystoreClientCertificateVersionResult(
+            Outputs.GetMtlskeystoreClientCertificateVersionAssociationsResult associations,
+
             Outputs.GetMtlskeystoreClientCertificateVersionCertificateBlockResult certificateBlock,
 
             string certificateSubmittedBy,
@@ -142,6 +148,7 @@ namespace Pulumi.Akamai.Outputs
 
             string versionGuid)
         {
+            Associations = associations;
             CertificateBlock = certificateBlock;
             CertificateSubmittedBy = certificateSubmittedBy;
             CertificateSubmittedDate = certificateSubmittedDate;

@@ -18,14 +18,14 @@ public final class DatastreamDeliveryConfigurationArgs extends com.pulumi.resour
     public static final DatastreamDeliveryConfigurationArgs Empty = new DatastreamDeliveryConfigurationArgs();
 
     /**
-     * A delimiter that you use to separate data set fields in log lines
+     * The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
      * 
      */
     @Import(name="fieldDelimiter")
     private @Nullable Output<String> fieldDelimiter;
 
     /**
-     * @return A delimiter that you use to separate data set fields in log lines
+     * @return The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
      * 
      */
     public Optional<Output<String>> fieldDelimiter() {
@@ -33,14 +33,14 @@ public final class DatastreamDeliveryConfigurationArgs extends com.pulumi.resour
     }
 
     /**
-     * The format in which logs will be received
+     * The format in which logs will be received: `STRUCTURED` or `JSON`.
      * 
      */
     @Import(name="format", required=true)
     private Output<String> format;
 
     /**
-     * @return The format in which logs will be received
+     * @return The format in which logs will be received: `STRUCTURED` or `JSON`.
      * 
      */
     public Output<String> format() {
@@ -121,7 +121,7 @@ public final class DatastreamDeliveryConfigurationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param fieldDelimiter A delimiter that you use to separate data set fields in log lines
+         * @param fieldDelimiter The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class DatastreamDeliveryConfigurationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param fieldDelimiter A delimiter that you use to separate data set fields in log lines
+         * @param fieldDelimiter The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class DatastreamDeliveryConfigurationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param format The format in which logs will be received
+         * @param format The format in which logs will be received: `STRUCTURED` or `JSON`.
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class DatastreamDeliveryConfigurationArgs extends com.pulumi.resour
         }
 
         /**
-         * @param format The format in which logs will be received
+         * @param format The format in which logs will be received: `STRUCTURED` or `JSON`.
          * 
          * @return builder
          * 

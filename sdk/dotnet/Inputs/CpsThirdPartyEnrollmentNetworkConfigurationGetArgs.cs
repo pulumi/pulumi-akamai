@@ -18,13 +18,6 @@ namespace Pulumi.Akamai.Inputs
         [Input("clientMutualAuthentication")]
         public Input<Inputs.CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthenticationGetArgs>? ClientMutualAuthentication { get; set; }
 
-        /// <summary>
-        /// Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-        /// </summary>
-        [Input("cloneDnsNames")]
-        [Obsolete(@"Use EnableForAllSans instead.")]
-        public Input<bool>? CloneDnsNames { get; set; }
-
         [Input("disallowedTlsVersions")]
         private InputList<string>? _disallowedTlsVersions;
 
@@ -41,7 +34,7 @@ namespace Pulumi.Akamai.Inputs
         private InputList<string>? _dnsNames;
 
         /// <summary>
-        /// Explicit DNS names for traffic direction when EnableForAllSans or CloneDnsNames is false.
+        /// Explicit DNS names for traffic direction when EnableForAllSans is false.
         /// </summary>
         public InputList<string> DnsNames
         {
@@ -50,7 +43,7 @@ namespace Pulumi.Akamai.Inputs
         }
 
         /// <summary>
-        /// When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated CloneDnsNames attribute. Cannot be used together with clone_dns_names.
+        /// When true (default), traffic is directed using all SANs listed in the enrollment.
         /// </summary>
         [Input("enableForAllSans")]
         public Input<bool>? EnableForAllSans { get; set; }

@@ -24,6 +24,9 @@ namespace Pulumi.Akamai
 
     public sealed class GetDatastreamDatasetFieldsArgs : global::Pulumi.InvokeArgs
     {
+        [Input("deliveryManagerSupport")]
+        public bool? DeliveryManagerSupport { get; set; }
+
         [Input("logType")]
         public string? LogType { get; set; }
 
@@ -38,6 +41,9 @@ namespace Pulumi.Akamai
 
     public sealed class GetDatastreamDatasetFieldsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        [Input("deliveryManagerSupport")]
+        public Input<bool>? DeliveryManagerSupport { get; set; }
+
         [Input("logType")]
         public Input<string>? LogType { get; set; }
 
@@ -55,6 +61,7 @@ namespace Pulumi.Akamai
     public sealed class GetDatastreamDatasetFieldsResult
     {
         public readonly ImmutableArray<Outputs.GetDatastreamDatasetFieldsDatasetFieldResult> DatasetFields;
+        public readonly bool? DeliveryManagerSupport;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
@@ -66,6 +73,8 @@ namespace Pulumi.Akamai
         private GetDatastreamDatasetFieldsResult(
             ImmutableArray<Outputs.GetDatastreamDatasetFieldsDatasetFieldResult> datasetFields,
 
+            bool? deliveryManagerSupport,
+
             string id,
 
             string? logType,
@@ -73,6 +82,7 @@ namespace Pulumi.Akamai
             string? productId)
         {
             DatasetFields = datasetFields;
+            DeliveryManagerSupport = deliveryManagerSupport;
             Id = id;
             LogType = logType;
             ProductId = productId;

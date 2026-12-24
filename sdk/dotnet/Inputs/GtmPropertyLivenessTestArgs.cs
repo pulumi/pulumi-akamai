@@ -83,7 +83,16 @@ namespace Pulumi.Akamai.Inputs
         public Input<string>? SslClientCertificate { get; set; }
 
         [Input("sslClientPrivateKey")]
-        public Input<string>? SslClientPrivateKey { get; set; }
+        private Input<string>? _sslClientPrivateKey;
+        public Input<string>? SslClientPrivateKey
+        {
+            get => _sslClientPrivateKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _sslClientPrivateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("testInterval", required: true)]
         public Input<int> TestInterval { get; set; } = null!;
@@ -92,7 +101,16 @@ namespace Pulumi.Akamai.Inputs
         public Input<string>? TestObject { get; set; }
 
         [Input("testObjectPassword")]
-        public Input<string>? TestObjectPassword { get; set; }
+        private Input<string>? _testObjectPassword;
+        public Input<string>? TestObjectPassword
+        {
+            get => _testObjectPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _testObjectPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("testObjectPort")]
         public Input<int>? TestObjectPort { get; set; }

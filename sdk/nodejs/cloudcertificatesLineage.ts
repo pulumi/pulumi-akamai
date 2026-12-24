@@ -62,7 +62,7 @@ export class CloudcertificatesLineage extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly currentStaging: pulumi.Output<outputs.CloudcertificatesLineageCurrentStaging>;
     /**
-     * Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+     * Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
      */
     declare public readonly geoClass: pulumi.Output<string>;
     /**
@@ -229,7 +229,7 @@ export interface CloudcertificatesLineageState {
      */
     currentStaging?: pulumi.Input<inputs.CloudcertificatesLineageCurrentStaging | undefined>;
     /**
-     * Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+     * Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
      */
     geoClass?: pulumi.Input<string | undefined>;
     /**
@@ -307,7 +307,7 @@ export interface CloudcertificatesLineageArgs {
      */
     contractId: pulumi.Input<string>;
     /**
-     * Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+     * Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
      */
     geoClass?: pulumi.Input<string | undefined>;
     /**

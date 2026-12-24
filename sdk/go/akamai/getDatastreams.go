@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,13 +23,15 @@ func GetDatastreams(ctx *pulumi.Context, args *GetDatastreamsArgs, opts ...pulum
 
 // A collection of arguments for invoking getDatastreams.
 type GetDatastreamsArgs struct {
-	GroupId *int    `pulumi:"groupId"`
-	LogType *string `pulumi:"logType"`
+	DeliveryManagerSupport *bool   `pulumi:"deliveryManagerSupport"`
+	GroupId                *int    `pulumi:"groupId"`
+	LogType                *string `pulumi:"logType"`
 }
 
 // A collection of values returned by getDatastreams.
 type GetDatastreamsResult struct {
-	GroupId *int `pulumi:"groupId"`
+	DeliveryManagerSupport *bool `pulumi:"deliveryManagerSupport"`
+	GroupId                *int  `pulumi:"groupId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id             string                        `pulumi:"id"`
 	LogType        *string                       `pulumi:"logType"`
@@ -43,8 +45,9 @@ func GetDatastreamsOutput(ctx *pulumi.Context, args GetDatastreamsOutputArgs, op
 
 // A collection of arguments for invoking getDatastreams.
 type GetDatastreamsOutputArgs struct {
-	GroupId pulumi.IntPtrInput    `pulumi:"groupId"`
-	LogType pulumi.StringPtrInput `pulumi:"logType"`
+	DeliveryManagerSupport pulumi.BoolPtrInput   `pulumi:"deliveryManagerSupport"`
+	GroupId                pulumi.IntPtrInput    `pulumi:"groupId"`
+	LogType                pulumi.StringPtrInput `pulumi:"logType"`
 }
 
 func (GetDatastreamsOutputArgs) ElementType() reflect.Type {
@@ -64,6 +67,10 @@ func (o GetDatastreamsResultOutput) ToGetDatastreamsResultOutput() GetDatastream
 
 func (o GetDatastreamsResultOutput) ToGetDatastreamsResultOutputWithContext(ctx context.Context) GetDatastreamsResultOutput {
 	return o
+}
+
+func (o GetDatastreamsResultOutput) DeliveryManagerSupport() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetDatastreamsResult) *bool { return v.DeliveryManagerSupport }).(pulumi.BoolPtrOutput)
 }
 
 func (o GetDatastreamsResultOutput) GroupId() pulumi.IntPtrOutput {

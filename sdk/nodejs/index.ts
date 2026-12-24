@@ -280,6 +280,21 @@ export type AppsecAdvancedSettingsUrlEvasionDefense = import("./appsecAdvancedSe
 export const AppsecAdvancedSettingsUrlEvasionDefense: typeof import("./appsecAdvancedSettingsUrlEvasionDefense").AppsecAdvancedSettingsUrlEvasionDefense = null as any;
 utilities.lazyLoad(exports, ["AppsecAdvancedSettingsUrlEvasionDefense"], () => require("./appsecAdvancedSettingsUrlEvasionDefense"));
 
+export { AppsecBehavioralDdosActionArgs, AppsecBehavioralDdosActionState } from "./appsecBehavioralDdosAction";
+export type AppsecBehavioralDdosAction = import("./appsecBehavioralDdosAction").AppsecBehavioralDdosAction;
+export const AppsecBehavioralDdosAction: typeof import("./appsecBehavioralDdosAction").AppsecBehavioralDdosAction = null as any;
+utilities.lazyLoad(exports, ["AppsecBehavioralDdosAction"], () => require("./appsecBehavioralDdosAction"));
+
+export { AppsecBehavioralDdosProfileArgs, AppsecBehavioralDdosProfileState } from "./appsecBehavioralDdosProfile";
+export type AppsecBehavioralDdosProfile = import("./appsecBehavioralDdosProfile").AppsecBehavioralDdosProfile;
+export const AppsecBehavioralDdosProfile: typeof import("./appsecBehavioralDdosProfile").AppsecBehavioralDdosProfile = null as any;
+utilities.lazyLoad(exports, ["AppsecBehavioralDdosProfile"], () => require("./appsecBehavioralDdosProfile"));
+
+export { AppsecClientsideProtectionConfigurationArgs, AppsecClientsideProtectionConfigurationState } from "./appsecClientsideProtectionConfiguration";
+export type AppsecClientsideProtectionConfiguration = import("./appsecClientsideProtectionConfiguration").AppsecClientsideProtectionConfiguration;
+export const AppsecClientsideProtectionConfiguration: typeof import("./appsecClientsideProtectionConfiguration").AppsecClientsideProtectionConfiguration = null as any;
+utilities.lazyLoad(exports, ["AppsecClientsideProtectionConfiguration"], () => require("./appsecClientsideProtectionConfiguration"));
+
 export { AppsecEvalPenaltyBoxConditionsArgs, AppsecEvalPenaltyBoxConditionsState } from "./appsecEvalPenaltyBoxConditions";
 export type AppsecEvalPenaltyBoxConditions = import("./appsecEvalPenaltyBoxConditions").AppsecEvalPenaltyBoxConditions;
 export const AppsecEvalPenaltyBoxConditions: typeof import("./appsecEvalPenaltyBoxConditions").AppsecEvalPenaltyBoxConditions = null as any;
@@ -294,6 +309,11 @@ export { AppsecRapidRulesArgs, AppsecRapidRulesState } from "./appsecRapidRules"
 export type AppsecRapidRules = import("./appsecRapidRules").AppsecRapidRules;
 export const AppsecRapidRules: typeof import("./appsecRapidRules").AppsecRapidRules = null as any;
 utilities.lazyLoad(exports, ["AppsecRapidRules"], () => require("./appsecRapidRules"));
+
+export { AppsecScriptBehaviorRuleArgs, AppsecScriptBehaviorRuleState } from "./appsecScriptBehaviorRule";
+export type AppsecScriptBehaviorRule = import("./appsecScriptBehaviorRule").AppsecScriptBehaviorRule;
+export const AppsecScriptBehaviorRule: typeof import("./appsecScriptBehaviorRule").AppsecScriptBehaviorRule = null as any;
+utilities.lazyLoad(exports, ["AppsecScriptBehaviorRule"], () => require("./appsecScriptBehaviorRule"));
 
 export { AppsecSecurityPolicyDefaultProtectionsArgs, AppsecSecurityPolicyDefaultProtectionsState } from "./appsecSecurityPolicyDefaultProtections";
 export type AppsecSecurityPolicyDefaultProtections = import("./appsecSecurityPolicyDefaultProtections").AppsecSecurityPolicyDefaultProtections;
@@ -579,6 +599,26 @@ export { DnsZoneArgs, DnsZoneState } from "./dnsZone";
 export type DnsZone = import("./dnsZone").DnsZone;
 export const DnsZone: typeof import("./dnsZone").DnsZone = null as any;
 utilities.lazyLoad(exports, ["DnsZone"], () => require("./dnsZone"));
+
+export { EaaApplicationArgs, EaaApplicationState } from "./eaaApplication";
+export type EaaApplication = import("./eaaApplication").EaaApplication;
+export const EaaApplication: typeof import("./eaaApplication").EaaApplication = null as any;
+utilities.lazyLoad(exports, ["EaaApplication"], () => require("./eaaApplication"));
+
+export { EaaCaCertificateArgs, EaaCaCertificateState } from "./eaaCaCertificate";
+export type EaaCaCertificate = import("./eaaCaCertificate").EaaCaCertificate;
+export const EaaCaCertificate: typeof import("./eaaCaCertificate").EaaCaCertificate = null as any;
+utilities.lazyLoad(exports, ["EaaCaCertificate"], () => require("./eaaCaCertificate"));
+
+export { EaaConnectorArgs, EaaConnectorState } from "./eaaConnector";
+export type EaaConnector = import("./eaaConnector").EaaConnector;
+export const EaaConnector: typeof import("./eaaConnector").EaaConnector = null as any;
+utilities.lazyLoad(exports, ["EaaConnector"], () => require("./eaaConnector"));
+
+export { EaaCustomAppCertificateArgs, EaaCustomAppCertificateState } from "./eaaCustomAppCertificate";
+export type EaaCustomAppCertificate = import("./eaaCustomAppCertificate").EaaCustomAppCertificate;
+export const EaaCustomAppCertificate: typeof import("./eaaCustomAppCertificate").EaaCustomAppCertificate = null as any;
+utilities.lazyLoad(exports, ["EaaCustomAppCertificate"], () => require("./eaaCustomAppCertificate"));
 
 export { EdgeHostNameArgs, EdgeHostNameState } from "./edgeHostName";
 export type EdgeHostName = import("./edgeHostName").EdgeHostName;
@@ -885,6 +925,31 @@ export const getAppsecAdvancedSettingsUrlEvasionDefense: typeof import("./getApp
 export const getAppsecAdvancedSettingsUrlEvasionDefenseOutput: typeof import("./getAppsecAdvancedSettingsUrlEvasionDefense").getAppsecAdvancedSettingsUrlEvasionDefenseOutput = null as any;
 utilities.lazyLoad(exports, ["getAppsecAdvancedSettingsUrlEvasionDefense","getAppsecAdvancedSettingsUrlEvasionDefenseOutput"], () => require("./getAppsecAdvancedSettingsUrlEvasionDefense"));
 
+export { GetAppsecBehavioralDdosActionArgs, GetAppsecBehavioralDdosActionResult, GetAppsecBehavioralDdosActionOutputArgs } from "./getAppsecBehavioralDdosAction";
+export const getAppsecBehavioralDdosAction: typeof import("./getAppsecBehavioralDdosAction").getAppsecBehavioralDdosAction = null as any;
+export const getAppsecBehavioralDdosActionOutput: typeof import("./getAppsecBehavioralDdosAction").getAppsecBehavioralDdosActionOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsecBehavioralDdosAction","getAppsecBehavioralDdosActionOutput"], () => require("./getAppsecBehavioralDdosAction"));
+
+export { GetAppsecBehavioralDdosActionsArgs, GetAppsecBehavioralDdosActionsResult, GetAppsecBehavioralDdosActionsOutputArgs } from "./getAppsecBehavioralDdosActions";
+export const getAppsecBehavioralDdosActions: typeof import("./getAppsecBehavioralDdosActions").getAppsecBehavioralDdosActions = null as any;
+export const getAppsecBehavioralDdosActionsOutput: typeof import("./getAppsecBehavioralDdosActions").getAppsecBehavioralDdosActionsOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsecBehavioralDdosActions","getAppsecBehavioralDdosActionsOutput"], () => require("./getAppsecBehavioralDdosActions"));
+
+export { GetAppsecBehavioralDdosProfileArgs, GetAppsecBehavioralDdosProfileResult, GetAppsecBehavioralDdosProfileOutputArgs } from "./getAppsecBehavioralDdosProfile";
+export const getAppsecBehavioralDdosProfile: typeof import("./getAppsecBehavioralDdosProfile").getAppsecBehavioralDdosProfile = null as any;
+export const getAppsecBehavioralDdosProfileOutput: typeof import("./getAppsecBehavioralDdosProfile").getAppsecBehavioralDdosProfileOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsecBehavioralDdosProfile","getAppsecBehavioralDdosProfileOutput"], () => require("./getAppsecBehavioralDdosProfile"));
+
+export { GetAppsecBehavioralDdosProfilesArgs, GetAppsecBehavioralDdosProfilesResult, GetAppsecBehavioralDdosProfilesOutputArgs } from "./getAppsecBehavioralDdosProfiles";
+export const getAppsecBehavioralDdosProfiles: typeof import("./getAppsecBehavioralDdosProfiles").getAppsecBehavioralDdosProfiles = null as any;
+export const getAppsecBehavioralDdosProfilesOutput: typeof import("./getAppsecBehavioralDdosProfiles").getAppsecBehavioralDdosProfilesOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsecBehavioralDdosProfiles","getAppsecBehavioralDdosProfilesOutput"], () => require("./getAppsecBehavioralDdosProfiles"));
+
+export { GetAppsecClientsideProtectionConfigurationArgs, GetAppsecClientsideProtectionConfigurationResult, GetAppsecClientsideProtectionConfigurationOutputArgs } from "./getAppsecClientsideProtectionConfiguration";
+export const getAppsecClientsideProtectionConfiguration: typeof import("./getAppsecClientsideProtectionConfiguration").getAppsecClientsideProtectionConfiguration = null as any;
+export const getAppsecClientsideProtectionConfigurationOutput: typeof import("./getAppsecClientsideProtectionConfiguration").getAppsecClientsideProtectionConfigurationOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsecClientsideProtectionConfiguration","getAppsecClientsideProtectionConfigurationOutput"], () => require("./getAppsecClientsideProtectionConfiguration"));
+
 export { GetAppsecCustomRulesUsageArgs, GetAppsecCustomRulesUsageResult, GetAppsecCustomRulesUsageOutputArgs } from "./getAppsecCustomRulesUsage";
 export const getAppsecCustomRulesUsage: typeof import("./getAppsecCustomRulesUsage").getAppsecCustomRulesUsage = null as any;
 export const getAppsecCustomRulesUsageOutput: typeof import("./getAppsecCustomRulesUsage").getAppsecCustomRulesUsageOutput = null as any;
@@ -904,6 +969,16 @@ export { GetAppsecRapidRulesArgs, GetAppsecRapidRulesResult, GetAppsecRapidRules
 export const getAppsecRapidRules: typeof import("./getAppsecRapidRules").getAppsecRapidRules = null as any;
 export const getAppsecRapidRulesOutput: typeof import("./getAppsecRapidRules").getAppsecRapidRulesOutput = null as any;
 utilities.lazyLoad(exports, ["getAppsecRapidRules","getAppsecRapidRulesOutput"], () => require("./getAppsecRapidRules"));
+
+export { GetAppsecScriptBehaviorRuleArgs, GetAppsecScriptBehaviorRuleResult, GetAppsecScriptBehaviorRuleOutputArgs } from "./getAppsecScriptBehaviorRule";
+export const getAppsecScriptBehaviorRule: typeof import("./getAppsecScriptBehaviorRule").getAppsecScriptBehaviorRule = null as any;
+export const getAppsecScriptBehaviorRuleOutput: typeof import("./getAppsecScriptBehaviorRule").getAppsecScriptBehaviorRuleOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsecScriptBehaviorRule","getAppsecScriptBehaviorRuleOutput"], () => require("./getAppsecScriptBehaviorRule"));
+
+export { GetAppsecScriptBehaviorRulesArgs, GetAppsecScriptBehaviorRulesResult, GetAppsecScriptBehaviorRulesOutputArgs } from "./getAppsecScriptBehaviorRules";
+export const getAppsecScriptBehaviorRules: typeof import("./getAppsecScriptBehaviorRules").getAppsecScriptBehaviorRules = null as any;
+export const getAppsecScriptBehaviorRulesOutput: typeof import("./getAppsecScriptBehaviorRules").getAppsecScriptBehaviorRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getAppsecScriptBehaviorRules","getAppsecScriptBehaviorRulesOutput"], () => require("./getAppsecScriptBehaviorRules"));
 
 export { GetAppsecUrlProtectionPoliciesArgs, GetAppsecUrlProtectionPoliciesResult, GetAppsecUrlProtectionPoliciesOutputArgs } from "./getAppsecUrlProtectionPolicies";
 export const getAppsecUrlProtectionPolicies: typeof import("./getAppsecUrlProtectionPolicies").getAppsecUrlProtectionPolicies = null as any;
@@ -1160,6 +1235,11 @@ export const getCloudaccessKeyProperties: typeof import("./getCloudaccessKeyProp
 export const getCloudaccessKeyPropertiesOutput: typeof import("./getCloudaccessKeyProperties").getCloudaccessKeyPropertiesOutput = null as any;
 utilities.lazyLoad(exports, ["getCloudaccessKeyProperties","getCloudaccessKeyPropertiesOutput"], () => require("./getCloudaccessKeyProperties"));
 
+export { GetCloudaccessKeyVersionAssociationsArgs, GetCloudaccessKeyVersionAssociationsResult, GetCloudaccessKeyVersionAssociationsOutputArgs } from "./getCloudaccessKeyVersionAssociations";
+export const getCloudaccessKeyVersionAssociations: typeof import("./getCloudaccessKeyVersionAssociations").getCloudaccessKeyVersionAssociations = null as any;
+export const getCloudaccessKeyVersionAssociationsOutput: typeof import("./getCloudaccessKeyVersionAssociations").getCloudaccessKeyVersionAssociationsOutput = null as any;
+utilities.lazyLoad(exports, ["getCloudaccessKeyVersionAssociations","getCloudaccessKeyVersionAssociationsOutput"], () => require("./getCloudaccessKeyVersionAssociations"));
+
 export { GetCloudaccessKeyVersionsArgs, GetCloudaccessKeyVersionsResult, GetCloudaccessKeyVersionsOutputArgs } from "./getCloudaccessKeyVersions";
 export const getCloudaccessKeyVersions: typeof import("./getCloudaccessKeyVersions").getCloudaccessKeyVersions = null as any;
 export const getCloudaccessKeyVersionsOutput: typeof import("./getCloudaccessKeyVersions").getCloudaccessKeyVersionsOutput = null as any;
@@ -1365,6 +1445,36 @@ export const getDnsRecordSet: typeof import("./getDnsRecordSet").getDnsRecordSet
 export const getDnsRecordSetOutput: typeof import("./getDnsRecordSet").getDnsRecordSetOutput = null as any;
 utilities.lazyLoad(exports, ["getDnsRecordSet","getDnsRecordSetOutput"], () => require("./getDnsRecordSet"));
 
+export { GetEaaAppCategoriesArgs, GetEaaAppCategoriesResult, GetEaaAppCategoriesOutputArgs } from "./getEaaAppCategories";
+export const getEaaAppCategories: typeof import("./getEaaAppCategories").getEaaAppCategories = null as any;
+export const getEaaAppCategoriesOutput: typeof import("./getEaaAppCategories").getEaaAppCategoriesOutput = null as any;
+utilities.lazyLoad(exports, ["getEaaAppCategories","getEaaAppCategoriesOutput"], () => require("./getEaaAppCategories"));
+
+export { GetEaaApplicationsArgs, GetEaaApplicationsResult, GetEaaApplicationsOutputArgs } from "./getEaaApplications";
+export const getEaaApplications: typeof import("./getEaaApplications").getEaaApplications = null as any;
+export const getEaaApplicationsOutput: typeof import("./getEaaApplications").getEaaApplicationsOutput = null as any;
+utilities.lazyLoad(exports, ["getEaaApplications","getEaaApplicationsOutput"], () => require("./getEaaApplications"));
+
+export { GetEaaConnectorsArgs, GetEaaConnectorsResult, GetEaaConnectorsOutputArgs } from "./getEaaConnectors";
+export const getEaaConnectors: typeof import("./getEaaConnectors").getEaaConnectors = null as any;
+export const getEaaConnectorsOutput: typeof import("./getEaaConnectors").getEaaConnectorsOutput = null as any;
+utilities.lazyLoad(exports, ["getEaaConnectors","getEaaConnectorsOutput"], () => require("./getEaaConnectors"));
+
+export { GetEaaIdpsArgs, GetEaaIdpsResult, GetEaaIdpsOutputArgs } from "./getEaaIdps";
+export const getEaaIdps: typeof import("./getEaaIdps").getEaaIdps = null as any;
+export const getEaaIdpsOutput: typeof import("./getEaaIdps").getEaaIdpsOutput = null as any;
+utilities.lazyLoad(exports, ["getEaaIdps","getEaaIdpsOutput"], () => require("./getEaaIdps"));
+
+export { GetEaaPopsResult } from "./getEaaPops";
+export const getEaaPops: typeof import("./getEaaPops").getEaaPops = null as any;
+export const getEaaPopsOutput: typeof import("./getEaaPops").getEaaPopsOutput = null as any;
+utilities.lazyLoad(exports, ["getEaaPops","getEaaPopsOutput"], () => require("./getEaaPops"));
+
+export { GetEaaTlsCipherSuitesArgs, GetEaaTlsCipherSuitesResult, GetEaaTlsCipherSuitesOutputArgs } from "./getEaaTlsCipherSuites";
+export const getEaaTlsCipherSuites: typeof import("./getEaaTlsCipherSuites").getEaaTlsCipherSuites = null as any;
+export const getEaaTlsCipherSuitesOutput: typeof import("./getEaaTlsCipherSuites").getEaaTlsCipherSuitesOutput = null as any;
+utilities.lazyLoad(exports, ["getEaaTlsCipherSuites","getEaaTlsCipherSuitesOutput"], () => require("./getEaaTlsCipherSuites"));
+
 export { GetEdgeHostnameArgs, GetEdgeHostnameResult, GetEdgeHostnameOutputArgs } from "./getEdgeHostname";
 export const getEdgeHostname: typeof import("./getEdgeHostname").getEdgeHostname = null as any;
 export const getEdgeHostnameOutput: typeof import("./getEdgeHostname").getEdgeHostnameOutput = null as any;
@@ -1404,6 +1514,16 @@ export { GetEdgekvGroupsArgs, GetEdgekvGroupsResult, GetEdgekvGroupsOutputArgs }
 export const getEdgekvGroups: typeof import("./getEdgekvGroups").getEdgekvGroups = null as any;
 export const getEdgekvGroupsOutput: typeof import("./getEdgekvGroups").getEdgekvGroupsOutput = null as any;
 utilities.lazyLoad(exports, ["getEdgekvGroups","getEdgekvGroupsOutput"], () => require("./getEdgekvGroups"));
+
+export { GetEdgeworkersEnvironmentEdgeworkerLocationsArgs, GetEdgeworkersEnvironmentEdgeworkerLocationsResult, GetEdgeworkersEnvironmentEdgeworkerLocationsOutputArgs } from "./getEdgeworkersEnvironmentEdgeworkerLocations";
+export const getEdgeworkersEnvironmentEdgeworkerLocations: typeof import("./getEdgeworkersEnvironmentEdgeworkerLocations").getEdgeworkersEnvironmentEdgeworkerLocations = null as any;
+export const getEdgeworkersEnvironmentEdgeworkerLocationsOutput: typeof import("./getEdgeworkersEnvironmentEdgeworkerLocations").getEdgeworkersEnvironmentEdgeworkerLocationsOutput = null as any;
+utilities.lazyLoad(exports, ["getEdgeworkersEnvironmentEdgeworkerLocations","getEdgeworkersEnvironmentEdgeworkerLocationsOutput"], () => require("./getEdgeworkersEnvironmentEdgeworkerLocations"));
+
+export { GetEdgeworkersEnvironmentsArgs, GetEdgeworkersEnvironmentsResult, GetEdgeworkersEnvironmentsOutputArgs } from "./getEdgeworkersEnvironments";
+export const getEdgeworkersEnvironments: typeof import("./getEdgeworkersEnvironments").getEdgeworkersEnvironments = null as any;
+export const getEdgeworkersEnvironmentsOutput: typeof import("./getEdgeworkersEnvironments").getEdgeworkersEnvironmentsOutput = null as any;
+utilities.lazyLoad(exports, ["getEdgeworkersEnvironments","getEdgeworkersEnvironmentsOutput"], () => require("./getEdgeworkersEnvironments"));
 
 export { GetGroupArgs, GetGroupResult, GetGroupOutputArgs } from "./getGroup";
 export const getGroup: typeof import("./getGroup").getGroup = null as any;
@@ -2077,12 +2197,20 @@ const _module = {
                 return new AppsecAdvancedSettingsRequestBody(name, <any>undefined, { urn })
             case "akamai:index/appsecAdvancedSettingsUrlEvasionDefense:AppsecAdvancedSettingsUrlEvasionDefense":
                 return new AppsecAdvancedSettingsUrlEvasionDefense(name, <any>undefined, { urn })
+            case "akamai:index/appsecBehavioralDdosAction:AppsecBehavioralDdosAction":
+                return new AppsecBehavioralDdosAction(name, <any>undefined, { urn })
+            case "akamai:index/appsecBehavioralDdosProfile:AppsecBehavioralDdosProfile":
+                return new AppsecBehavioralDdosProfile(name, <any>undefined, { urn })
+            case "akamai:index/appsecClientsideProtectionConfiguration:AppsecClientsideProtectionConfiguration":
+                return new AppsecClientsideProtectionConfiguration(name, <any>undefined, { urn })
             case "akamai:index/appsecEvalPenaltyBoxConditions:AppsecEvalPenaltyBoxConditions":
                 return new AppsecEvalPenaltyBoxConditions(name, <any>undefined, { urn })
             case "akamai:index/appsecPenaltyBoxConditions:AppsecPenaltyBoxConditions":
                 return new AppsecPenaltyBoxConditions(name, <any>undefined, { urn })
             case "akamai:index/appsecRapidRules:AppsecRapidRules":
                 return new AppsecRapidRules(name, <any>undefined, { urn })
+            case "akamai:index/appsecScriptBehaviorRule:AppsecScriptBehaviorRule":
+                return new AppsecScriptBehaviorRule(name, <any>undefined, { urn })
             case "akamai:index/appsecSecurityPolicyDefaultProtections:AppsecSecurityPolicyDefaultProtections":
                 return new AppsecSecurityPolicyDefaultProtections(name, <any>undefined, { urn })
             case "akamai:index/appsecSecurityPolicyProtections:AppsecSecurityPolicyProtections":
@@ -2197,6 +2325,14 @@ const _module = {
                 return new DnsRecord(name, <any>undefined, { urn })
             case "akamai:index/dnsZone:DnsZone":
                 return new DnsZone(name, <any>undefined, { urn })
+            case "akamai:index/eaaApplication:EaaApplication":
+                return new EaaApplication(name, <any>undefined, { urn })
+            case "akamai:index/eaaCaCertificate:EaaCaCertificate":
+                return new EaaCaCertificate(name, <any>undefined, { urn })
+            case "akamai:index/eaaConnector:EaaConnector":
+                return new EaaConnector(name, <any>undefined, { urn })
+            case "akamai:index/eaaCustomAppCertificate:EaaCustomAppCertificate":
+                return new EaaCustomAppCertificate(name, <any>undefined, { urn })
             case "akamai:index/edgeHostName:EdgeHostName":
                 return new EdgeHostName(name, <any>undefined, { urn })
             case "akamai:index/edgeKv:EdgeKv":
@@ -2339,9 +2475,13 @@ pulumi.runtime.registerResourceModule("akamai", "index/appsecAdvancedSettingsJa4
 pulumi.runtime.registerResourceModule("akamai", "index/appsecAdvancedSettingsPiiLearning", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/appsecAdvancedSettingsRequestBody", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/appsecAdvancedSettingsUrlEvasionDefense", _module)
+pulumi.runtime.registerResourceModule("akamai", "index/appsecBehavioralDdosAction", _module)
+pulumi.runtime.registerResourceModule("akamai", "index/appsecBehavioralDdosProfile", _module)
+pulumi.runtime.registerResourceModule("akamai", "index/appsecClientsideProtectionConfiguration", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/appsecEvalPenaltyBoxConditions", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/appsecPenaltyBoxConditions", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/appsecRapidRules", _module)
+pulumi.runtime.registerResourceModule("akamai", "index/appsecScriptBehaviorRule", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/appsecSecurityPolicyDefaultProtections", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/appsecSecurityPolicyProtections", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/appsecUrlProtectionAction", _module)
@@ -2399,6 +2539,10 @@ pulumi.runtime.registerResourceModule("akamai", "index/cpsUploadCertificate", _m
 pulumi.runtime.registerResourceModule("akamai", "index/datastream", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/dnsRecord", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/dnsZone", _module)
+pulumi.runtime.registerResourceModule("akamai", "index/eaaApplication", _module)
+pulumi.runtime.registerResourceModule("akamai", "index/eaaCaCertificate", _module)
+pulumi.runtime.registerResourceModule("akamai", "index/eaaConnector", _module)
+pulumi.runtime.registerResourceModule("akamai", "index/eaaCustomAppCertificate", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/edgeHostName", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/edgeKv", _module)
 pulumi.runtime.registerResourceModule("akamai", "index/edgeWorker", _module)

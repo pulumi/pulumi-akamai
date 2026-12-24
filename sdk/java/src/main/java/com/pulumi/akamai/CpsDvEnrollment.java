@@ -27,6 +27,20 @@ import javax.annotation.Nullable;
 @ResourceType(type="akamai:index/cpsDvEnrollment:CpsDvEnrollment")
 public class CpsDvEnrollment extends com.pulumi.resources.CustomResource {
     /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     * 
+     */
+    @Export(name="acknowledgeDeletionWarnings", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> acknowledgeDeletionWarnings;
+
+    /**
+     * @return Whether to acknowledge warnings during enrollment deletion. Default is false.
+     * 
+     */
+    public Output<Optional<Boolean>> acknowledgeDeletionWarnings() {
+        return Codegen.optional(this.acknowledgeDeletionWarnings);
+    }
+    /**
      * Whether acknowledge warnings before certificate verification. Default is false
      * 
      */

@@ -9,6 +9,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 @CustomType
@@ -17,7 +18,7 @@ public final class GetEdgeHostnamesResult {
     private String contractId;
     private List<GetEdgeHostnamesEdgeHostname> edgeHostnames;
     private String groupId;
-    private @Nullable List<String> options;
+    private @Nullable String options;
 
     private GetEdgeHostnamesResult() {}
     public String accountId() {
@@ -32,8 +33,8 @@ public final class GetEdgeHostnamesResult {
     public String groupId() {
         return this.groupId;
     }
-    public List<String> options() {
-        return this.options == null ? List.of() : this.options;
+    public Optional<String> options() {
+        return Optional.ofNullable(this.options);
     }
 
     public static Builder builder() {
@@ -49,7 +50,7 @@ public final class GetEdgeHostnamesResult {
         private String contractId;
         private List<GetEdgeHostnamesEdgeHostname> edgeHostnames;
         private String groupId;
-        private @Nullable List<String> options;
+        private @Nullable String options;
         public Builder() {}
         public Builder(GetEdgeHostnamesResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -96,13 +97,10 @@ public final class GetEdgeHostnamesResult {
             return this;
         }
         @CustomType.Setter
-        public Builder options(@Nullable List<String> options) {
+        public Builder options(@Nullable String options) {
 
             this.options = options;
             return this;
-        }
-        public Builder options(String... options) {
-            return options(List.of(options));
         }
         public GetEdgeHostnamesResult build() {
             final var _resultValue = new GetEdgeHostnamesResult();

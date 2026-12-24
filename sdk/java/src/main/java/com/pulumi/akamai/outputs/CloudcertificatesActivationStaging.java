@@ -3,9 +3,11 @@
 
 package com.pulumi.akamai.outputs;
 
+import com.pulumi.akamai.outputs.CloudcertificatesActivationStagingError;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -28,7 +30,7 @@ public final class CloudcertificatesActivationStaging {
      */
     private @Nullable String activationModifiedTime;
     /**
-     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      * 
      */
     private @Nullable String activationStatus;
@@ -43,20 +45,15 @@ public final class CloudcertificatesActivationStaging {
      */
     private @Nullable String createdBy;
     /**
-     * @return Error type information when the activation failed, or null otherwise.
+     * @return Errors recorded while processing the activation. Empty when there are none.
      * 
      */
-    private @Nullable String errorTypes;
+    private @Nullable List<CloudcertificatesActivationStagingError> errors;
     /**
      * @return Unique identifier of the generation actually tracked as active on the STAGING network.
      * 
      */
     private @Nullable Integer generationId;
-    /**
-     * @return The number of hostnames still in progress for this activation, or null if not yet known.
-     * 
-     */
-    private @Nullable Integer inProgressHostnameCount;
     /**
      * @return The user who last modified the activation request.
      * 
@@ -67,11 +64,6 @@ public final class CloudcertificatesActivationStaging {
      * 
      */
     private @Nullable Integer preEmptedBy;
-    /**
-     * @return The total number of hostnames being deployed as part of this activation, or null if not yet known.
-     * 
-     */
-    private @Nullable Integer totalHostnameCount;
 
     private CloudcertificatesActivationStaging() {}
     /**
@@ -96,7 +88,7 @@ public final class CloudcertificatesActivationStaging {
         return Optional.ofNullable(this.activationModifiedTime);
     }
     /**
-     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      * 
      */
     public Optional<String> activationStatus() {
@@ -117,11 +109,11 @@ public final class CloudcertificatesActivationStaging {
         return Optional.ofNullable(this.createdBy);
     }
     /**
-     * @return Error type information when the activation failed, or null otherwise.
+     * @return Errors recorded while processing the activation. Empty when there are none.
      * 
      */
-    public Optional<String> errorTypes() {
-        return Optional.ofNullable(this.errorTypes);
+    public List<CloudcertificatesActivationStagingError> errors() {
+        return this.errors == null ? List.of() : this.errors;
     }
     /**
      * @return Unique identifier of the generation actually tracked as active on the STAGING network.
@@ -129,13 +121,6 @@ public final class CloudcertificatesActivationStaging {
      */
     public Optional<Integer> generationId() {
         return Optional.ofNullable(this.generationId);
-    }
-    /**
-     * @return The number of hostnames still in progress for this activation, or null if not yet known.
-     * 
-     */
-    public Optional<Integer> inProgressHostnameCount() {
-        return Optional.ofNullable(this.inProgressHostnameCount);
     }
     /**
      * @return The user who last modified the activation request.
@@ -150,13 +135,6 @@ public final class CloudcertificatesActivationStaging {
      */
     public Optional<Integer> preEmptedBy() {
         return Optional.ofNullable(this.preEmptedBy);
-    }
-    /**
-     * @return The total number of hostnames being deployed as part of this activation, or null if not yet known.
-     * 
-     */
-    public Optional<Integer> totalHostnameCount() {
-        return Optional.ofNullable(this.totalHostnameCount);
     }
 
     public static Builder builder() {
@@ -174,12 +152,10 @@ public final class CloudcertificatesActivationStaging {
         private @Nullable String activationStatus;
         private @Nullable String activationType;
         private @Nullable String createdBy;
-        private @Nullable String errorTypes;
+        private @Nullable List<CloudcertificatesActivationStagingError> errors;
         private @Nullable Integer generationId;
-        private @Nullable Integer inProgressHostnameCount;
         private @Nullable String modifiedBy;
         private @Nullable Integer preEmptedBy;
-        private @Nullable Integer totalHostnameCount;
         public Builder() {}
         public Builder(CloudcertificatesActivationStaging defaults) {
     	      Objects.requireNonNull(defaults);
@@ -189,12 +165,10 @@ public final class CloudcertificatesActivationStaging {
     	      this.activationStatus = defaults.activationStatus;
     	      this.activationType = defaults.activationType;
     	      this.createdBy = defaults.createdBy;
-    	      this.errorTypes = defaults.errorTypes;
+    	      this.errors = defaults.errors;
     	      this.generationId = defaults.generationId;
-    	      this.inProgressHostnameCount = defaults.inProgressHostnameCount;
     	      this.modifiedBy = defaults.modifiedBy;
     	      this.preEmptedBy = defaults.preEmptedBy;
-    	      this.totalHostnameCount = defaults.totalHostnameCount;
         }
 
         @CustomType.Setter
@@ -234,21 +208,18 @@ public final class CloudcertificatesActivationStaging {
             return this;
         }
         @CustomType.Setter
-        public Builder errorTypes(@Nullable String errorTypes) {
+        public Builder errors(@Nullable List<CloudcertificatesActivationStagingError> errors) {
 
-            this.errorTypes = errorTypes;
+            this.errors = errors;
             return this;
+        }
+        public Builder errors(CloudcertificatesActivationStagingError... errors) {
+            return errors(List.of(errors));
         }
         @CustomType.Setter
         public Builder generationId(@Nullable Integer generationId) {
 
             this.generationId = generationId;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder inProgressHostnameCount(@Nullable Integer inProgressHostnameCount) {
-
-            this.inProgressHostnameCount = inProgressHostnameCount;
             return this;
         }
         @CustomType.Setter
@@ -263,12 +234,6 @@ public final class CloudcertificatesActivationStaging {
             this.preEmptedBy = preEmptedBy;
             return this;
         }
-        @CustomType.Setter
-        public Builder totalHostnameCount(@Nullable Integer totalHostnameCount) {
-
-            this.totalHostnameCount = totalHostnameCount;
-            return this;
-        }
         public CloudcertificatesActivationStaging build() {
             final var _resultValue = new CloudcertificatesActivationStaging();
             _resultValue.activationCreatedTime = activationCreatedTime;
@@ -277,12 +242,10 @@ public final class CloudcertificatesActivationStaging {
             _resultValue.activationStatus = activationStatus;
             _resultValue.activationType = activationType;
             _resultValue.createdBy = createdBy;
-            _resultValue.errorTypes = errorTypes;
+            _resultValue.errors = errors;
             _resultValue.generationId = generationId;
-            _resultValue.inProgressHostnameCount = inProgressHostnameCount;
             _resultValue.modifiedBy = modifiedBy;
             _resultValue.preEmptedBy = preEmptedBy;
-            _resultValue.totalHostnameCount = totalHostnameCount;
             return _resultValue;
         }
     }

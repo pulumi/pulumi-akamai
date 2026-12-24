@@ -35,27 +35,6 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
     }
 
     /**
-     * Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-     * 
-     * @deprecated Use enableForAllSans instead.
-     * 
-     */
-    @Deprecated
-    @Import(name="cloneDnsNames")
-    private @Nullable Output<Boolean> cloneDnsNames;
-
-    /**
-     * @return Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-     * 
-     * @deprecated Use enableForAllSans instead.
-     * 
-     */
-    @Deprecated
-    public Optional<Output<Boolean>> cloneDnsNames() {
-        return Optional.ofNullable(this.cloneDnsNames);
-    }
-
-    /**
      * TLS versions which are disallowed
      * 
      */
@@ -71,14 +50,14 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
     }
 
     /**
-     * Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+     * Explicit DNS names for traffic direction when enableForAllSans is false.
      * 
      */
     @Import(name="dnsNames")
     private @Nullable Output<List<String>> dnsNames;
 
     /**
-     * @return Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+     * @return Explicit DNS names for traffic direction when enableForAllSans is false.
      * 
      */
     public Optional<Output<List<String>>> dnsNames() {
@@ -86,14 +65,14 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
     }
 
     /**
-     * When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+     * When true (default), traffic is directed using all SANs listed in the enrollment.
      * 
      */
     @Import(name="enableForAllSans")
     private @Nullable Output<Boolean> enableForAllSans;
 
     /**
-     * @return When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+     * @return When true (default), traffic is directed using all SANs listed in the enrollment.
      * 
      */
     public Optional<Output<Boolean>> enableForAllSans() {
@@ -179,7 +158,6 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
 
     private CpsDvEnrollmentNetworkConfigurationArgs(CpsDvEnrollmentNetworkConfigurationArgs $) {
         this.clientMutualAuthentication = $.clientMutualAuthentication;
-        this.cloneDnsNames = $.cloneDnsNames;
         this.disallowedTlsVersions = $.disallowedTlsVersions;
         this.dnsNames = $.dnsNames;
         this.enableForAllSans = $.enableForAllSans;
@@ -230,33 +208,6 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
         }
 
         /**
-         * @param cloneDnsNames Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-         * 
-         * @return builder
-         * 
-         * @deprecated Use enableForAllSans instead.
-         * 
-         */
-        @Deprecated
-        public Builder cloneDnsNames(@Nullable Output<Boolean> cloneDnsNames) {
-            $.cloneDnsNames = cloneDnsNames;
-            return this;
-        }
-
-        /**
-         * @param cloneDnsNames Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-         * 
-         * @return builder
-         * 
-         * @deprecated Use enableForAllSans instead.
-         * 
-         */
-        @Deprecated
-        public Builder cloneDnsNames(Boolean cloneDnsNames) {
-            return cloneDnsNames(Output.of(cloneDnsNames));
-        }
-
-        /**
          * @param disallowedTlsVersions TLS versions which are disallowed
          * 
          * @return builder
@@ -288,7 +239,7 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
         }
 
         /**
-         * @param dnsNames Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+         * @param dnsNames Explicit DNS names for traffic direction when enableForAllSans is false.
          * 
          * @return builder
          * 
@@ -299,7 +250,7 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
         }
 
         /**
-         * @param dnsNames Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+         * @param dnsNames Explicit DNS names for traffic direction when enableForAllSans is false.
          * 
          * @return builder
          * 
@@ -309,7 +260,7 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
         }
 
         /**
-         * @param dnsNames Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+         * @param dnsNames Explicit DNS names for traffic direction when enableForAllSans is false.
          * 
          * @return builder
          * 
@@ -319,7 +270,7 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
         }
 
         /**
-         * @param enableForAllSans When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+         * @param enableForAllSans When true (default), traffic is directed using all SANs listed in the enrollment.
          * 
          * @return builder
          * 
@@ -330,7 +281,7 @@ public final class CpsDvEnrollmentNetworkConfigurationArgs extends com.pulumi.re
         }
 
         /**
-         * @param enableForAllSans When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+         * @param enableForAllSans When true (default), traffic is directed using all SANs listed in the enrollment.
          * 
          * @return builder
          * 

@@ -27,10 +27,13 @@ class GetDatastreamDatasetFieldsResult:
     """
     A collection of values returned by getDatastreamDatasetFields.
     """
-    def __init__(__self__, dataset_fields=None, id=None, log_type=None, product_id=None):
+    def __init__(__self__, dataset_fields=None, delivery_manager_support=None, id=None, log_type=None, product_id=None):
         if dataset_fields and not isinstance(dataset_fields, list):
             raise TypeError("Expected argument 'dataset_fields' to be a list")
         pulumi.set(__self__, "dataset_fields", dataset_fields)
+        if delivery_manager_support and not isinstance(delivery_manager_support, bool):
+            raise TypeError("Expected argument 'delivery_manager_support' to be a bool")
+        pulumi.set(__self__, "delivery_manager_support", delivery_manager_support)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -45,6 +48,11 @@ class GetDatastreamDatasetFieldsResult:
     @pulumi.getter(name="datasetFields")
     def dataset_fields(self) -> Sequence['outputs.GetDatastreamDatasetFieldsDatasetFieldResult']:
         return pulumi.get(self, "dataset_fields")
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryManagerSupport")
+    def delivery_manager_support(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "delivery_manager_support")
 
     @_builtins.property
     @pulumi.getter
@@ -72,18 +80,21 @@ class AwaitableGetDatastreamDatasetFieldsResult(GetDatastreamDatasetFieldsResult
             yield self
         return GetDatastreamDatasetFieldsResult(
             dataset_fields=self.dataset_fields,
+            delivery_manager_support=self.delivery_manager_support,
             id=self.id,
             log_type=self.log_type,
             product_id=self.product_id)
 
 
-def get_datastream_dataset_fields(log_type: Optional[_builtins.str] = None,
+def get_datastream_dataset_fields(delivery_manager_support: Optional[_builtins.bool] = None,
+                                  log_type: Optional[_builtins.str] = None,
                                   product_id: Optional[_builtins.str] = None,
                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDatastreamDatasetFieldsResult:
     """
     Use this data source to access information about an existing resource.
     """
     __args__ = dict()
+    __args__['deliveryManagerSupport'] = delivery_manager_support
     __args__['logType'] = log_type
     __args__['productId'] = product_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -91,22 +102,26 @@ def get_datastream_dataset_fields(log_type: Optional[_builtins.str] = None,
 
     return AwaitableGetDatastreamDatasetFieldsResult(
         dataset_fields=pulumi.get(__ret__, 'dataset_fields'),
+        delivery_manager_support=pulumi.get(__ret__, 'delivery_manager_support'),
         id=pulumi.get(__ret__, 'id'),
         log_type=pulumi.get(__ret__, 'log_type'),
         product_id=pulumi.get(__ret__, 'product_id'))
-def get_datastream_dataset_fields_output(log_type: pulumi.Input[Optional[_builtins.str]] = None,
+def get_datastream_dataset_fields_output(delivery_manager_support: pulumi.Input[Optional[_builtins.bool]] = None,
+                                         log_type: pulumi.Input[Optional[_builtins.str]] = None,
                                          product_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatastreamDatasetFieldsResult]:
     """
     Use this data source to access information about an existing resource.
     """
     __args__ = dict()
+    __args__['deliveryManagerSupport'] = delivery_manager_support
     __args__['logType'] = log_type
     __args__['productId'] = product_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('akamai:index/getDatastreamDatasetFields:getDatastreamDatasetFields', __args__, opts=opts, typ=GetDatastreamDatasetFieldsResult)
     return __ret__.apply(lambda __response__: GetDatastreamDatasetFieldsResult(
         dataset_fields=pulumi.get(__response__, 'dataset_fields'),
+        delivery_manager_support=pulumi.get(__response__, 'delivery_manager_support'),
         id=pulumi.get(__response__, 'id'),
         log_type=pulumi.get(__response__, 'log_type'),
         product_id=pulumi.get(__response__, 'product_id')))

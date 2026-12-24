@@ -66,11 +66,23 @@ namespace Pulumi.Akamai
         [Output("deliveryConfiguration")]
         public Output<Outputs.DatastreamDeliveryConfiguration> DeliveryConfiguration { get; private set; } = null!;
 
+        /// <summary>
+        /// Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `Environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        /// </summary>
+        [Output("deliveryManagerSupport")]
+        public Output<bool?> DeliveryManagerSupport { get; private set; } = null!;
+
         [Output("dynatraceConnector")]
         public Output<Outputs.DatastreamDynatraceConnector?> DynatraceConnector { get; private set; } = null!;
 
         [Output("elasticsearchConnector")]
         public Output<Outputs.DatastreamElasticsearchConnector?> ElasticsearchConnector { get; private set; } = null!;
+
+        /// <summary>
+        /// Identifies the Delivery Manager environments monitored in the stream. Requires `DeliveryManagerSupport = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+        /// </summary>
+        [Output("environments")]
+        public Output<ImmutableArray<int>> Environments { get; private set; } = null!;
 
         [Output("gcsConnector")]
         public Output<Outputs.DatastreamGcsConnector?> GcsConnector { get; private set; } = null!;
@@ -80,6 +92,12 @@ namespace Pulumi.Akamai
         /// </summary>
         [Output("groupId")]
         public Output<string> GroupId { get; private set; } = null!;
+
+        /// <summary>
+        /// Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+        /// </summary>
+        [Output("gtmProperties")]
+        public Output<ImmutableArray<string>> GtmProperties { get; private set; } = null!;
 
         [Output("httpsConnector")]
         public Output<Outputs.DatastreamHttpsConnector?> HttpsConnector { get; private set; } = null!;
@@ -91,13 +109,19 @@ namespace Pulumi.Akamai
         public Output<string> IntegrationType { get; private set; } = null!;
 
         /// <summary>
+        /// The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+        /// </summary>
+        [Output("latencyProfile")]
+        public Output<string> LatencyProfile { get; private set; } = null!;
+
+        /// <summary>
         /// Identifies the latest active configuration version of the stream
         /// </summary>
         [Output("latestVersion")]
         public Output<int> LatestVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Type of logs for the stream
+        /// Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         /// </summary>
         [Output("logType")]
         public Output<string?> LogType { get; private set; } = null!;
@@ -185,6 +209,18 @@ namespace Pulumi.Akamai
 
         [Output("trafficpeakConnector")]
         public Output<Outputs.DatastreamTrafficpeakConnector?> TrafficpeakConnector { get; private set; } = null!;
+
+        /// <summary>
+        /// (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `DeliveryManagerSupport = true` and the `CDN` log type. Use the fields whose `DatasetFieldType` is `WebSocket` in the `akamai.getDatastreamDatasetFields` data source. A field that general and WebSocket logs share can be listed both here and in `DatasetFields`.
+        /// </summary>
+        [Output("websocketDatasetFields")]
+        public Output<ImmutableArray<int>> WebsocketDatasetFields { get; private set; } = null!;
+
+        /// <summary>
+        /// Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+        /// </summary>
+        [Output("zones")]
+        public Output<ImmutableArray<string>> Zones { get; private set; } = null!;
 
 
         /// <summary>
@@ -286,11 +322,29 @@ namespace Pulumi.Akamai
         [Input("deliveryConfiguration", required: true)]
         public Input<Inputs.DatastreamDeliveryConfigurationArgs> DeliveryConfiguration { get; set; } = null!;
 
+        /// <summary>
+        /// Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `Environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        /// </summary>
+        [Input("deliveryManagerSupport")]
+        public Input<bool>? DeliveryManagerSupport { get; set; }
+
         [Input("dynatraceConnector")]
         public Input<Inputs.DatastreamDynatraceConnectorArgs>? DynatraceConnector { get; set; }
 
         [Input("elasticsearchConnector")]
         public Input<Inputs.DatastreamElasticsearchConnectorArgs>? ElasticsearchConnector { get; set; }
+
+        [Input("environments")]
+        private InputList<int>? _environments;
+
+        /// <summary>
+        /// Identifies the Delivery Manager environments monitored in the stream. Requires `DeliveryManagerSupport = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+        /// </summary>
+        public InputList<int> Environments
+        {
+            get => _environments ?? (_environments = new InputList<int>());
+            set => _environments = value;
+        }
 
         [Input("gcsConnector")]
         public Input<Inputs.DatastreamGcsConnectorArgs>? GcsConnector { get; set; }
@@ -301,11 +355,29 @@ namespace Pulumi.Akamai
         [Input("groupId")]
         public Input<string>? GroupId { get; set; }
 
+        [Input("gtmProperties")]
+        private InputList<string>? _gtmProperties;
+
+        /// <summary>
+        /// Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+        /// </summary>
+        public InputList<string> GtmProperties
+        {
+            get => _gtmProperties ?? (_gtmProperties = new InputList<string>());
+            set => _gtmProperties = value;
+        }
+
         [Input("httpsConnector")]
         public Input<Inputs.DatastreamHttpsConnectorArgs>? HttpsConnector { get; set; }
 
         /// <summary>
-        /// Type of logs for the stream
+        /// The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+        /// </summary>
+        [Input("latencyProfile")]
+        public Input<string>? LatencyProfile { get; set; }
+
+        /// <summary>
+        /// Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         /// </summary>
         [Input("logType")]
         public Input<string>? LogType { get; set; }
@@ -382,6 +454,30 @@ namespace Pulumi.Akamai
         [Input("trafficpeakConnector")]
         public Input<Inputs.DatastreamTrafficpeakConnectorArgs>? TrafficpeakConnector { get; set; }
 
+        [Input("websocketDatasetFields")]
+        private InputList<int>? _websocketDatasetFields;
+
+        /// <summary>
+        /// (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `DeliveryManagerSupport = true` and the `CDN` log type. Use the fields whose `DatasetFieldType` is `WebSocket` in the `akamai.getDatastreamDatasetFields` data source. A field that general and WebSocket logs share can be listed both here and in `DatasetFields`.
+        /// </summary>
+        public InputList<int> WebsocketDatasetFields
+        {
+            get => _websocketDatasetFields ?? (_websocketDatasetFields = new InputList<int>());
+            set => _websocketDatasetFields = value;
+        }
+
+        [Input("zones")]
+        private InputList<string>? _zones;
+
+        /// <summary>
+        /// Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+        /// </summary>
+        public InputList<string> Zones
+        {
+            get => _zones ?? (_zones = new InputList<string>());
+            set => _zones = value;
+        }
+
         public DatastreamArgs()
         {
         }
@@ -456,11 +552,29 @@ namespace Pulumi.Akamai
         [Input("deliveryConfiguration")]
         public Input<Inputs.DatastreamDeliveryConfigurationGetArgs>? DeliveryConfiguration { get; set; }
 
+        /// <summary>
+        /// Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `Environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        /// </summary>
+        [Input("deliveryManagerSupport")]
+        public Input<bool>? DeliveryManagerSupport { get; set; }
+
         [Input("dynatraceConnector")]
         public Input<Inputs.DatastreamDynatraceConnectorGetArgs>? DynatraceConnector { get; set; }
 
         [Input("elasticsearchConnector")]
         public Input<Inputs.DatastreamElasticsearchConnectorGetArgs>? ElasticsearchConnector { get; set; }
+
+        [Input("environments")]
+        private InputList<int>? _environments;
+
+        /// <summary>
+        /// Identifies the Delivery Manager environments monitored in the stream. Requires `DeliveryManagerSupport = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+        /// </summary>
+        public InputList<int> Environments
+        {
+            get => _environments ?? (_environments = new InputList<int>());
+            set => _environments = value;
+        }
 
         [Input("gcsConnector")]
         public Input<Inputs.DatastreamGcsConnectorGetArgs>? GcsConnector { get; set; }
@@ -470,6 +584,18 @@ namespace Pulumi.Akamai
         /// </summary>
         [Input("groupId")]
         public Input<string>? GroupId { get; set; }
+
+        [Input("gtmProperties")]
+        private InputList<string>? _gtmProperties;
+
+        /// <summary>
+        /// Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+        /// </summary>
+        public InputList<string> GtmProperties
+        {
+            get => _gtmProperties ?? (_gtmProperties = new InputList<string>());
+            set => _gtmProperties = value;
+        }
 
         [Input("httpsConnector")]
         public Input<Inputs.DatastreamHttpsConnectorGetArgs>? HttpsConnector { get; set; }
@@ -481,13 +607,19 @@ namespace Pulumi.Akamai
         public Input<string>? IntegrationType { get; set; }
 
         /// <summary>
+        /// The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+        /// </summary>
+        [Input("latencyProfile")]
+        public Input<string>? LatencyProfile { get; set; }
+
+        /// <summary>
         /// Identifies the latest active configuration version of the stream
         /// </summary>
         [Input("latestVersion")]
         public Input<int>? LatestVersion { get; set; }
 
         /// <summary>
-        /// Type of logs for the stream
+        /// Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         /// </summary>
         [Input("logType")]
         public Input<string>? LogType { get; set; }
@@ -593,6 +725,30 @@ namespace Pulumi.Akamai
 
         [Input("trafficpeakConnector")]
         public Input<Inputs.DatastreamTrafficpeakConnectorGetArgs>? TrafficpeakConnector { get; set; }
+
+        [Input("websocketDatasetFields")]
+        private InputList<int>? _websocketDatasetFields;
+
+        /// <summary>
+        /// (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `DeliveryManagerSupport = true` and the `CDN` log type. Use the fields whose `DatasetFieldType` is `WebSocket` in the `akamai.getDatastreamDatasetFields` data source. A field that general and WebSocket logs share can be listed both here and in `DatasetFields`.
+        /// </summary>
+        public InputList<int> WebsocketDatasetFields
+        {
+            get => _websocketDatasetFields ?? (_websocketDatasetFields = new InputList<int>());
+            set => _websocketDatasetFields = value;
+        }
+
+        [Input("zones")]
+        private InputList<string>? _zones;
+
+        /// <summary>
+        /// Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+        /// </summary>
+        public InputList<string> Zones
+        {
+            get => _zones ?? (_zones = new InputList<string>());
+            set => _zones = value;
+        }
 
         public DatastreamState()
         {

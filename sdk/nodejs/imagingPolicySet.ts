@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export class ImagingPolicySet extends pulumi.CustomResource {
@@ -48,6 +50,10 @@ export class ImagingPolicySet extends pulumi.CustomResource {
      */
     declare public readonly contractId: pulumi.Output<string>;
     /**
+     * The Delivery Manager environments where this policy set is deployed.
+     */
+    declare public /*out*/ readonly environments: pulumi.Output<outputs.ImagingPolicySetEnvironment[]>;
+    /**
      * A friendly name for the Policy Set
      */
     declare public readonly name: pulumi.Output<string>;
@@ -74,6 +80,7 @@ export class ImagingPolicySet extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ImagingPolicySetState | undefined;
             resourceInputs["contractId"] = state?.contractId;
+            resourceInputs["environments"] = state?.environments;
             resourceInputs["name"] = state?.name;
             resourceInputs["region"] = state?.region;
             resourceInputs["type"] = state?.type;
@@ -92,6 +99,7 @@ export class ImagingPolicySet extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["region"] = args?.region;
             resourceInputs["type"] = args?.type;
+            resourceInputs["environments"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ImagingPolicySet.__pulumiType, name, resourceInputs, opts);
@@ -106,6 +114,10 @@ export interface ImagingPolicySetState {
      * The unique identifier for the Akamai Contract containing the Policy Set(s)
      */
     contractId?: pulumi.Input<string | undefined>;
+    /**
+     * The Delivery Manager environments where this policy set is deployed.
+     */
+    environments?: pulumi.Input<pulumi.Input<inputs.ImagingPolicySetEnvironment>[] | undefined>;
     /**
      * A friendly name for the Policy Set
      */

@@ -27,7 +27,10 @@ class GetDatastreamsResult:
     """
     A collection of values returned by getDatastreams.
     """
-    def __init__(__self__, group_id=None, id=None, log_type=None, streams_details=None):
+    def __init__(__self__, delivery_manager_support=None, group_id=None, id=None, log_type=None, streams_details=None):
+        if delivery_manager_support and not isinstance(delivery_manager_support, bool):
+            raise TypeError("Expected argument 'delivery_manager_support' to be a bool")
+        pulumi.set(__self__, "delivery_manager_support", delivery_manager_support)
         if group_id and not isinstance(group_id, int):
             raise TypeError("Expected argument 'group_id' to be a int")
         pulumi.set(__self__, "group_id", group_id)
@@ -40,6 +43,11 @@ class GetDatastreamsResult:
         if streams_details and not isinstance(streams_details, list):
             raise TypeError("Expected argument 'streams_details' to be a list")
         pulumi.set(__self__, "streams_details", streams_details)
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryManagerSupport")
+    def delivery_manager_support(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "delivery_manager_support")
 
     @_builtins.property
     @pulumi.getter(name="groupId")
@@ -71,41 +79,48 @@ class AwaitableGetDatastreamsResult(GetDatastreamsResult):
         if False:
             yield self
         return GetDatastreamsResult(
+            delivery_manager_support=self.delivery_manager_support,
             group_id=self.group_id,
             id=self.id,
             log_type=self.log_type,
             streams_details=self.streams_details)
 
 
-def get_datastreams(group_id: Optional[_builtins.int] = None,
+def get_datastreams(delivery_manager_support: Optional[_builtins.bool] = None,
+                    group_id: Optional[_builtins.int] = None,
                     log_type: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDatastreamsResult:
     """
     Use this data source to access information about an existing resource.
     """
     __args__ = dict()
+    __args__['deliveryManagerSupport'] = delivery_manager_support
     __args__['groupId'] = group_id
     __args__['logType'] = log_type
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('akamai:index/getDatastreams:getDatastreams', __args__, opts=opts, typ=GetDatastreamsResult).value
 
     return AwaitableGetDatastreamsResult(
+        delivery_manager_support=pulumi.get(__ret__, 'delivery_manager_support'),
         group_id=pulumi.get(__ret__, 'group_id'),
         id=pulumi.get(__ret__, 'id'),
         log_type=pulumi.get(__ret__, 'log_type'),
         streams_details=pulumi.get(__ret__, 'streams_details'))
-def get_datastreams_output(group_id: pulumi.Input[Optional[_builtins.int]] = None,
+def get_datastreams_output(delivery_manager_support: pulumi.Input[Optional[_builtins.bool]] = None,
+                           group_id: pulumi.Input[Optional[_builtins.int]] = None,
                            log_type: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatastreamsResult]:
     """
     Use this data source to access information about an existing resource.
     """
     __args__ = dict()
+    __args__['deliveryManagerSupport'] = delivery_manager_support
     __args__['groupId'] = group_id
     __args__['logType'] = log_type
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('akamai:index/getDatastreams:getDatastreams', __args__, opts=opts, typ=GetDatastreamsResult)
     return __ret__.apply(lambda __response__: GetDatastreamsResult(
+        delivery_manager_support=pulumi.get(__response__, 'delivery_manager_support'),
         group_id=pulumi.get(__response__, 'group_id'),
         id=pulumi.get(__response__, 'id'),
         log_type=pulumi.get(__response__, 'log_type'),

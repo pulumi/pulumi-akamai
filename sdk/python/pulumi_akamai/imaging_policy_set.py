@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['ImagingPolicySetArgs', 'ImagingPolicySet']
 
@@ -90,6 +92,7 @@ class ImagingPolicySetArgs:
 class _ImagingPolicySetState:
     def __init__(__self__, *,
                  contract_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input['ImagingPolicySetEnvironmentArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
@@ -97,12 +100,15 @@ class _ImagingPolicySetState:
         Input properties used for looking up and filtering ImagingPolicySet resources.
 
         :param pulumi.Input[_builtins.str] contract_id: The unique identifier for the Akamai Contract containing the Policy Set(s)
+        :param pulumi.Input[Sequence[pulumi.Input['ImagingPolicySetEnvironmentArgs']]] environments: The Delivery Manager environments where this policy set is deployed.
         :param pulumi.Input[_builtins.str] name: A friendly name for the Policy Set
         :param pulumi.Input[_builtins.str] region: The geographic region which media using this Policy Set is optimized for
         :param pulumi.Input[_builtins.str] type: The type of media this Policy Set manages
         """
         if contract_id is not None:
             pulumi.set(__self__, "contract_id", contract_id)
+        if environments is not None:
+            pulumi.set(__self__, "environments", environments)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if region is not None:
@@ -121,6 +127,18 @@ class _ImagingPolicySetState:
     @contract_id.setter
     def contract_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contract_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ImagingPolicySetEnvironmentArgs']]]]:
+        """
+        The Delivery Manager environments where this policy set is deployed.
+        """
+        return pulumi.get(self, "environments")
+
+    @environments.setter
+    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ImagingPolicySetEnvironmentArgs']]]]):
+        pulumi.set(self, "environments", value)
 
     @_builtins.property
     @pulumi.getter
@@ -227,6 +245,7 @@ class ImagingPolicySet(pulumi.CustomResource):
             if type is None and not opts.urn:
                 raise TypeError("Missing required property 'type'")
             __props__.__dict__["type"] = type
+            __props__.__dict__["environments"] = None
         super(ImagingPolicySet, __self__).__init__(
             'akamai:index/imagingPolicySet:ImagingPolicySet',
             resource_name,
@@ -238,6 +257,7 @@ class ImagingPolicySet(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             contract_id: pulumi.Input[Optional[_builtins.str]] = None,
+            environments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ImagingPolicySetEnvironmentArgs', 'ImagingPolicySetEnvironmentArgsDict', 'outputs.ImagingPolicySetEnvironment']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None) -> 'ImagingPolicySet':
@@ -249,6 +269,7 @@ class ImagingPolicySet(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] contract_id: The unique identifier for the Akamai Contract containing the Policy Set(s)
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ImagingPolicySetEnvironmentArgs', 'ImagingPolicySetEnvironmentArgsDict', 'outputs.ImagingPolicySetEnvironment']]]] environments: The Delivery Manager environments where this policy set is deployed.
         :param pulumi.Input[_builtins.str] name: A friendly name for the Policy Set
         :param pulumi.Input[_builtins.str] region: The geographic region which media using this Policy Set is optimized for
         :param pulumi.Input[_builtins.str] type: The type of media this Policy Set manages
@@ -258,6 +279,7 @@ class ImagingPolicySet(pulumi.CustomResource):
         __props__ = _ImagingPolicySetState.__new__(_ImagingPolicySetState)
 
         __props__.__dict__["contract_id"] = contract_id
+        __props__.__dict__["environments"] = environments
         __props__.__dict__["name"] = name
         __props__.__dict__["region"] = region
         __props__.__dict__["type"] = type
@@ -267,11 +289,13 @@ class ImagingPolicySet(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             contract_id: pulumi.Input[Optional[_builtins.str]] = None,
+            environments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ImagingPolicySetEnvironmentArgs', 'ImagingPolicySetEnvironmentArgsDict', 'outputs.ImagingPolicySetEnvironment']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             region: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["contractId"] = contract_id
+        __props__["environments"] = environments
         __props__["name"] = name
         __props__["region"] = region
         __props__["type"] = type
@@ -284,6 +308,14 @@ class ImagingPolicySet(pulumi.CustomResource):
         The unique identifier for the Akamai Contract containing the Policy Set(s)
         """
         return pulumi.get(self, "contract_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> pulumi.Output[Sequence['outputs.ImagingPolicySetEnvironment']]:
+        """
+        The Delivery Manager environments where this policy set is deployed.
+        """
+        return pulumi.get(self, "environments")
 
     @_builtins.property
     @pulumi.getter

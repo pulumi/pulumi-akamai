@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,10 +23,10 @@ func GetEdgeHostname(ctx *pulumi.Context, args *GetEdgeHostnameArgs, opts ...pul
 
 // A collection of arguments for invoking getEdgeHostname.
 type GetEdgeHostnameArgs struct {
-	ContractId string   `pulumi:"contractId"`
-	GroupId    string   `pulumi:"groupId"`
-	Id         string   `pulumi:"id"`
-	Options    []string `pulumi:"options"`
+	ContractId string  `pulumi:"contractId"`
+	GroupId    string  `pulumi:"groupId"`
+	Id         string  `pulumi:"id"`
+	Options    *string `pulumi:"options"`
 }
 
 // A collection of values returned by getEdgeHostname.
@@ -36,7 +36,7 @@ type GetEdgeHostnameResult struct {
 	EdgeHostname GetEdgeHostnameEdgeHostname `pulumi:"edgeHostname"`
 	GroupId      string                      `pulumi:"groupId"`
 	Id           string                      `pulumi:"id"`
-	Options      []string                    `pulumi:"options"`
+	Options      *string                     `pulumi:"options"`
 }
 
 func GetEdgeHostnameOutput(ctx *pulumi.Context, args GetEdgeHostnameOutputArgs, opts ...pulumi.InvokeOption) GetEdgeHostnameResultOutput {
@@ -46,10 +46,10 @@ func GetEdgeHostnameOutput(ctx *pulumi.Context, args GetEdgeHostnameOutputArgs, 
 
 // A collection of arguments for invoking getEdgeHostname.
 type GetEdgeHostnameOutputArgs struct {
-	ContractId pulumi.StringInput      `pulumi:"contractId"`
-	GroupId    pulumi.StringInput      `pulumi:"groupId"`
-	Id         pulumi.StringInput      `pulumi:"id"`
-	Options    pulumi.StringArrayInput `pulumi:"options"`
+	ContractId pulumi.StringInput    `pulumi:"contractId"`
+	GroupId    pulumi.StringInput    `pulumi:"groupId"`
+	Id         pulumi.StringInput    `pulumi:"id"`
+	Options    pulumi.StringPtrInput `pulumi:"options"`
 }
 
 func (GetEdgeHostnameOutputArgs) ElementType() reflect.Type {
@@ -91,8 +91,8 @@ func (o GetEdgeHostnameResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEdgeHostnameResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-func (o GetEdgeHostnameResultOutput) Options() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetEdgeHostnameResult) []string { return v.Options }).(pulumi.StringArrayOutput)
+func (o GetEdgeHostnameResultOutput) Options() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetEdgeHostnameResult) *string { return v.Options }).(pulumi.StringPtrOutput)
 }
 
 func init() {

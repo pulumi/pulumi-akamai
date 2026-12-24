@@ -30,6 +30,10 @@ namespace Pulumi.Akamai.Outputs
         /// </summary>
         public readonly string CreatedDate;
         /// <summary>
+        /// List of environments associated with the stream. Populated only when `DeliveryManagerSupport = true`.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDatastreamsStreamsDetailEnvironmentResult> Environments;
+        /// <summary>
         /// Identifies the group where the stream is created.
         /// </summary>
         public readonly int GroupId;
@@ -81,6 +85,10 @@ namespace Pulumi.Akamai.Outputs
         /// Identifies the current version of the stream.
         /// </summary>
         public readonly int StreamVersion;
+        /// <summary>
+        /// Edge DNS zones associated with an EDNS stream.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDatastreamsStreamsDetailZoneResult> Zones;
 
         [OutputConstructor]
         private GetDatastreamsStreamsDetailResult(
@@ -91,6 +99,8 @@ namespace Pulumi.Akamai.Outputs
             string createdBy,
 
             string createdDate,
+
+            ImmutableArray<Outputs.GetDatastreamsStreamsDetailEnvironmentResult> environments,
 
             int groupId,
 
@@ -116,12 +126,15 @@ namespace Pulumi.Akamai.Outputs
 
             string streamStatus,
 
-            int streamVersion)
+            int streamVersion,
+
+            ImmutableArray<Outputs.GetDatastreamsStreamsDetailZoneResult> zones)
         {
             AppSecConfigs = appSecConfigs;
             ContractId = contractId;
             CreatedBy = createdBy;
             CreatedDate = createdDate;
+            Environments = environments;
             GroupId = groupId;
             IntegrationType = integrationType;
             LatestVersion = latestVersion;
@@ -135,6 +148,7 @@ namespace Pulumi.Akamai.Outputs
             StreamName = streamName;
             StreamStatus = streamStatus;
             StreamVersion = streamVersion;
+            Zones = zones;
         }
     }
 }

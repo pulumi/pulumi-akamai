@@ -26,7 +26,7 @@ namespace Pulumi.Akamai.Outputs
         /// </summary>
         public readonly string? ActivationModifiedTime;
         /// <summary>
-        /// The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+        /// The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
         /// </summary>
         public readonly string? ActivationStatus;
         /// <summary>
@@ -38,17 +38,13 @@ namespace Pulumi.Akamai.Outputs
         /// </summary>
         public readonly string? CreatedBy;
         /// <summary>
-        /// Error type information when the activation failed, or null otherwise.
+        /// Errors recorded while processing the activation. Empty when there are none.
         /// </summary>
-        public readonly string? ErrorTypes;
+        public readonly ImmutableArray<Outputs.CloudcertificatesActivationProductionError> Errors;
         /// <summary>
         /// Unique identifier of the generation actually tracked as active on the PRODUCTION network.
         /// </summary>
         public readonly int? GenerationId;
-        /// <summary>
-        /// The number of hostnames still in progress for this activation, or null if not yet known.
-        /// </summary>
-        public readonly int? InProgressHostnameCount;
         /// <summary>
         /// The user who last modified the activation request.
         /// </summary>
@@ -57,10 +53,6 @@ namespace Pulumi.Akamai.Outputs
         /// The activation request that pre-empted (superseded) this one, or null if this activation was not pre-empted.
         /// </summary>
         public readonly int? PreEmptedBy;
-        /// <summary>
-        /// The total number of hostnames being deployed as part of this activation, or null if not yet known.
-        /// </summary>
-        public readonly int? TotalHostnameCount;
 
         [OutputConstructor]
         private CloudcertificatesActivationProduction(
@@ -76,17 +68,13 @@ namespace Pulumi.Akamai.Outputs
 
             string? createdBy,
 
-            string? errorTypes,
+            ImmutableArray<Outputs.CloudcertificatesActivationProductionError> errors,
 
             int? generationId,
 
-            int? inProgressHostnameCount,
-
             string? modifiedBy,
 
-            int? preEmptedBy,
-
-            int? totalHostnameCount)
+            int? preEmptedBy)
         {
             ActivationCreatedTime = activationCreatedTime;
             ActivationId = activationId;
@@ -94,12 +82,10 @@ namespace Pulumi.Akamai.Outputs
             ActivationStatus = activationStatus;
             ActivationType = activationType;
             CreatedBy = createdBy;
-            ErrorTypes = errorTypes;
+            Errors = errors;
             GenerationId = generationId;
-            InProgressHostnameCount = inProgressHostnameCount;
             ModifiedBy = modifiedBy;
             PreEmptedBy = preEmptedBy;
-            TotalHostnameCount = totalHostnameCount;
         }
     }
 }

@@ -43,8 +43,8 @@ class GetEdgeHostnameResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
-        if options and not isinstance(options, list):
-            raise TypeError("Expected argument 'options' to be a list")
+        if options and not isinstance(options, str):
+            raise TypeError("Expected argument 'options' to be a str")
         pulumi.set(__self__, "options", options)
 
     @_builtins.property
@@ -74,7 +74,7 @@ class GetEdgeHostnameResult:
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[Sequence[_builtins.str]]:
+    def options(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "options")
 
 
@@ -95,7 +95,7 @@ class AwaitableGetEdgeHostnameResult(GetEdgeHostnameResult):
 def get_edge_hostname(contract_id: Optional[_builtins.str] = None,
                       group_id: Optional[_builtins.str] = None,
                       id: Optional[_builtins.str] = None,
-                      options: Optional[Sequence[_builtins.str]] = None,
+                      options: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetEdgeHostnameResult:
     """
     Use this data source to access information about an existing resource.
@@ -118,7 +118,7 @@ def get_edge_hostname(contract_id: Optional[_builtins.str] = None,
 def get_edge_hostname_output(contract_id: pulumi.Input[Optional[_builtins.str]] = None,
                              group_id: pulumi.Input[Optional[_builtins.str]] = None,
                              id: pulumi.Input[Optional[_builtins.str]] = None,
-                             options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                             options: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEdgeHostnameResult]:
     """
     Use this data source to access information about an existing resource.

@@ -85,14 +85,14 @@ public final class CloudcertificatesLineageState extends com.pulumi.resources.Re
     }
 
     /**
-     * Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+     * Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
      * 
      */
     @Import(name="geoClass")
     private @Nullable Output<String> geoClass;
 
     /**
-     * @return Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+     * @return Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
      * 
      */
     public Optional<Output<String>> geoClass() {
@@ -468,7 +468,7 @@ public final class CloudcertificatesLineageState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param geoClass Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+         * @param geoClass Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
          * 
          * @return builder
          * 
@@ -479,7 +479,7 @@ public final class CloudcertificatesLineageState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param geoClass Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+         * @param geoClass Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
          * 
          * @return builder
          * 

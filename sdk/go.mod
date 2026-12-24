@@ -4,7 +4,6 @@ go 1.26.6
 
 require (
 	github.com/blang/semver v3.5.1+incompatible
-	github.com/pulumi/pulumi-akamai/sdk/v12 v12.1.3
 	github.com/pulumi/pulumi/sdk/v3 v3.283.0
 )
 

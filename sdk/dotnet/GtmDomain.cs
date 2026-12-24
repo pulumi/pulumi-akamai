@@ -153,6 +153,10 @@ namespace Pulumi.Akamai
                 {
                     new global::Pulumi.Alias { Type = "akamai:trafficmanagement/gtmDomain:GtmDomain" },
                 },
+                AdditionalSecretOutputs =
+                {
+                    "defaultSslClientPrivateKey",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -192,7 +196,16 @@ namespace Pulumi.Akamai
         public Input<string>? DefaultSslClientCertificate { get; set; }
 
         [Input("defaultSslClientPrivateKey")]
-        public Input<string>? DefaultSslClientPrivateKey { get; set; }
+        private Input<string>? _defaultSslClientPrivateKey;
+        public Input<string>? DefaultSslClientPrivateKey
+        {
+            get => _defaultSslClientPrivateKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _defaultSslClientPrivateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("defaultTimeoutPenalty")]
         public Input<int>? DefaultTimeoutPenalty { get; set; }
@@ -274,7 +287,16 @@ namespace Pulumi.Akamai
         public Input<string>? DefaultSslClientCertificate { get; set; }
 
         [Input("defaultSslClientPrivateKey")]
-        public Input<string>? DefaultSslClientPrivateKey { get; set; }
+        private Input<string>? _defaultSslClientPrivateKey;
+        public Input<string>? DefaultSslClientPrivateKey
+        {
+            get => _defaultSslClientPrivateKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _defaultSslClientPrivateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("defaultTimeoutPenalty")]
         public Input<int>? DefaultTimeoutPenalty { get; set; }

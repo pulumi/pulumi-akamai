@@ -46,6 +46,10 @@ export class CpsDvEnrollment extends pulumi.CustomResource {
     }
 
     /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     */
+    declare public readonly acknowledgeDeletionWarnings: pulumi.Output<boolean | undefined>;
+    /**
      * Whether acknowledge warnings before certificate verification. Default is false
      */
     declare public readonly acknowledgePreVerificationWarnings: pulumi.Output<boolean | undefined>;
@@ -139,6 +143,7 @@ export class CpsDvEnrollment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CpsDvEnrollmentState | undefined;
+            resourceInputs["acknowledgeDeletionWarnings"] = state?.acknowledgeDeletionWarnings;
             resourceInputs["acknowledgePreVerificationWarnings"] = state?.acknowledgePreVerificationWarnings;
             resourceInputs["adminContact"] = state?.adminContact;
             resourceInputs["allowDuplicateCommonName"] = state?.allowDuplicateCommonName;
@@ -188,6 +193,7 @@ export class CpsDvEnrollment extends pulumi.CustomResource {
             if (args?.techContact === undefined && !opts.urn) {
                 throw new Error("Missing required property 'techContact'");
             }
+            resourceInputs["acknowledgeDeletionWarnings"] = args?.acknowledgeDeletionWarnings;
             resourceInputs["acknowledgePreVerificationWarnings"] = args?.acknowledgePreVerificationWarnings;
             resourceInputs["adminContact"] = args?.adminContact;
             resourceInputs["allowDuplicateCommonName"] = args?.allowDuplicateCommonName;
@@ -218,6 +224,10 @@ export class CpsDvEnrollment extends pulumi.CustomResource {
  * Input properties used for looking up and filtering CpsDvEnrollment resources.
  */
 export interface CpsDvEnrollmentState {
+    /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     */
+    acknowledgeDeletionWarnings?: pulumi.Input<boolean | undefined>;
     /**
      * Whether acknowledge warnings before certificate verification. Default is false
      */
@@ -304,6 +314,10 @@ export interface CpsDvEnrollmentState {
  * The set of arguments for constructing a CpsDvEnrollment resource.
  */
 export interface CpsDvEnrollmentArgs {
+    /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     */
+    acknowledgeDeletionWarnings?: pulumi.Input<boolean | undefined>;
     /**
      * Whether acknowledge warnings before certificate verification. Default is false
      */

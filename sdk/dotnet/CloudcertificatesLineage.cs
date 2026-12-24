@@ -37,7 +37,7 @@ namespace Pulumi.Akamai
         public Output<Outputs.CloudcertificatesLineageCurrentStaging> CurrentStaging { get; private set; } = null!;
 
         /// <summary>
-        /// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        /// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when SecureNetwork is `ENHANCED_TLS`.
         /// </summary>
         [Output("geoClass")]
         public Output<string> GeoClass { get; private set; } = null!;
@@ -191,7 +191,7 @@ namespace Pulumi.Akamai
         public Input<string> ContractId { get; set; } = null!;
 
         /// <summary>
-        /// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        /// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when SecureNetwork is `ENHANCED_TLS`.
         /// </summary>
         [Input("geoClass")]
         public Input<string>? GeoClass { get; set; }
@@ -283,7 +283,7 @@ namespace Pulumi.Akamai
         public Input<Inputs.CloudcertificatesLineageCurrentStagingGetArgs>? CurrentStaging { get; set; }
 
         /// <summary>
-        /// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        /// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when SecureNetwork is `ENHANCED_TLS`.
         /// </summary>
         [Input("geoClass")]
         public Input<string>? GeoClass { get; set; }

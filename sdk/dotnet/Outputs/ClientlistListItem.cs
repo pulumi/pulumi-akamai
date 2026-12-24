@@ -18,7 +18,7 @@ namespace Pulumi.Akamai.Outputs
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The item expiration date.
+        /// The item expiration date in ISO 8601 date-time format, e.g., '2028-09-06T15:58:39.225Z' or '2028-09-06T15:58:39.225+00:00'.
         /// </summary>
         public readonly string? ExpirationDate;
         /// <summary>

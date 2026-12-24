@@ -13,7 +13,6 @@ import com.pulumi.core.internal.Codegen;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
-import java.util.Optional;
 import javax.annotation.Nullable;
 
 @ResourceType(type="akamai:index/clientlistActivation:ClientlistActivation")
@@ -23,14 +22,14 @@ public class ClientlistActivation extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="comments", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> comments;
+    private Output<String> comments;
 
     /**
      * @return A brief description for the activation.
      * 
      */
-    public Output<Optional<String>> comments() {
-        return Codegen.optional(this.comments);
+    public Output<String> comments() {
+        return this.comments;
     }
     /**
      * The client list unique identifier.
@@ -65,28 +64,28 @@ public class ClientlistActivation extends com.pulumi.resources.CustomResource {
      * 
      */
     @Export(name="notificationRecipients", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> notificationRecipients;
+    private Output<List<String>> notificationRecipients;
 
     /**
      * @return Users to notify via email.
      * 
      */
-    public Output<Optional<List<String>>> notificationRecipients() {
-        return Codegen.optional(this.notificationRecipients);
+    public Output<List<String>> notificationRecipients() {
+        return this.notificationRecipients;
     }
     /**
      * Identifies the Siebel ticket, if the activation is linked to one.
      * 
      */
     @Export(name="siebelTicketId", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> siebelTicketId;
+    private Output<String> siebelTicketId;
 
     /**
      * @return Identifies the Siebel ticket, if the activation is linked to one.
      * 
      */
-    public Output<Optional<String>> siebelTicketId() {
-        return Codegen.optional(this.siebelTicketId);
+    public Output<String> siebelTicketId() {
+        return this.siebelTicketId;
     }
     /**
      * The current activation status, either ACTIVE, INACTIVE, MODIFIED, PENDING_ACTIVATION, PENDING_DEACTIVATION, or FAILED.

@@ -30,6 +30,7 @@ class CpsDvEnrollmentArgs:
                  signature_algorithm: pulumi.Input[_builtins.str],
                  sni_only: pulumi.Input[_builtins.bool],
                  tech_contact: pulumi.Input['CpsDvEnrollmentTechContactArgs'],
+                 acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
                  certificate_chain_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -48,6 +49,7 @@ class CpsDvEnrollmentArgs:
         :param pulumi.Input[_builtins.str] signature_algorithm: SHA algorithm type
         :param pulumi.Input[_builtins.bool] sni_only: Whether Server Name Indication is used for enrollment
         :param pulumi.Input['CpsDvEnrollmentTechContactArgs'] tech_contact: Contact information for an administrator at Akamai
+        :param pulumi.Input[_builtins.bool] acknowledge_deletion_warnings: Whether to acknowledge warnings during enrollment deletion. Default is false.
         :param pulumi.Input[_builtins.bool] acknowledge_pre_verification_warnings: Whether acknowledge warnings before certificate verification. Default is false
         :param pulumi.Input[_builtins.bool] allow_duplicate_common_name: Allow to duplicate common name. Default is false
         :param pulumi.Input[_builtins.str] certificate_chain_type: Certificate trust chain type. Default is 'default'
@@ -64,6 +66,8 @@ class CpsDvEnrollmentArgs:
         pulumi.set(__self__, "signature_algorithm", signature_algorithm)
         pulumi.set(__self__, "sni_only", sni_only)
         pulumi.set(__self__, "tech_contact", tech_contact)
+        if acknowledge_deletion_warnings is not None:
+            pulumi.set(__self__, "acknowledge_deletion_warnings", acknowledge_deletion_warnings)
         if acknowledge_pre_verification_warnings is not None:
             pulumi.set(__self__, "acknowledge_pre_verification_warnings", acknowledge_pre_verification_warnings)
         if allow_duplicate_common_name is not None:
@@ -186,6 +190,18 @@ class CpsDvEnrollmentArgs:
         pulumi.set(self, "tech_contact", value)
 
     @_builtins.property
+    @pulumi.getter(name="acknowledgeDeletionWarnings")
+    def acknowledge_deletion_warnings(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to acknowledge warnings during enrollment deletion. Default is false.
+        """
+        return pulumi.get(self, "acknowledge_deletion_warnings")
+
+    @acknowledge_deletion_warnings.setter
+    def acknowledge_deletion_warnings(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "acknowledge_deletion_warnings", value)
+
+    @_builtins.property
     @pulumi.getter(name="acknowledgePreVerificationWarnings")
     def acknowledge_pre_verification_warnings(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -261,6 +277,7 @@ class CpsDvEnrollmentArgs:
 @pulumi.input_type
 class _CpsDvEnrollmentState:
     def __init__(__self__, *,
+                 acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  admin_contact: pulumi.Input[Optional['CpsDvEnrollmentAdminContactArgs']] = None,
                  allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -284,6 +301,7 @@ class _CpsDvEnrollmentState:
         """
         Input properties used for looking up and filtering CpsDvEnrollment resources.
 
+        :param pulumi.Input[_builtins.bool] acknowledge_deletion_warnings: Whether to acknowledge warnings during enrollment deletion. Default is false.
         :param pulumi.Input[_builtins.bool] acknowledge_pre_verification_warnings: Whether acknowledge warnings before certificate verification. Default is false
         :param pulumi.Input['CpsDvEnrollmentAdminContactArgs'] admin_contact: Contact information for the certificate administrator to use at organization
         :param pulumi.Input[_builtins.bool] allow_duplicate_common_name: Allow to duplicate common name. Default is false
@@ -305,6 +323,8 @@ class _CpsDvEnrollmentState:
         :param pulumi.Input['CpsDvEnrollmentTimeoutsArgs'] timeouts: Enables to set timeout for processing
         :param pulumi.Input[_builtins.str] validation_type: Enrolment validation type
         """
+        if acknowledge_deletion_warnings is not None:
+            pulumi.set(__self__, "acknowledge_deletion_warnings", acknowledge_deletion_warnings)
         if acknowledge_pre_verification_warnings is not None:
             pulumi.set(__self__, "acknowledge_pre_verification_warnings", acknowledge_pre_verification_warnings)
         if admin_contact is not None:
@@ -345,6 +365,18 @@ class _CpsDvEnrollmentState:
             pulumi.set(__self__, "timeouts", timeouts)
         if validation_type is not None:
             pulumi.set(__self__, "validation_type", validation_type)
+
+    @_builtins.property
+    @pulumi.getter(name="acknowledgeDeletionWarnings")
+    def acknowledge_deletion_warnings(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to acknowledge warnings during enrollment deletion. Default is false.
+        """
+        return pulumi.get(self, "acknowledge_deletion_warnings")
+
+    @acknowledge_deletion_warnings.setter
+    def acknowledge_deletion_warnings(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "acknowledge_deletion_warnings", value)
 
     @_builtins.property
     @pulumi.getter(name="acknowledgePreVerificationWarnings")
@@ -593,6 +625,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  admin_contact: pulumi.Input[Optional[Union['CpsDvEnrollmentAdminContactArgs', 'CpsDvEnrollmentAdminContactArgsDict', 'outputs.CpsDvEnrollmentAdminContact']]] = None,
                  allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -614,6 +647,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] acknowledge_deletion_warnings: Whether to acknowledge warnings during enrollment deletion. Default is false.
         :param pulumi.Input[_builtins.bool] acknowledge_pre_verification_warnings: Whether acknowledge warnings before certificate verification. Default is false
         :param pulumi.Input[Union['CpsDvEnrollmentAdminContactArgs', 'CpsDvEnrollmentAdminContactArgsDict', 'outputs.CpsDvEnrollmentAdminContact']] admin_contact: Contact information for the certificate administrator to use at organization
         :param pulumi.Input[_builtins.bool] allow_duplicate_common_name: Allow to duplicate common name. Default is false
@@ -654,6 +688,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  admin_contact: pulumi.Input[Optional[Union['CpsDvEnrollmentAdminContactArgs', 'CpsDvEnrollmentAdminContactArgsDict', 'outputs.CpsDvEnrollmentAdminContact']]] = None,
                  allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -678,6 +713,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = CpsDvEnrollmentArgs.__new__(CpsDvEnrollmentArgs)
 
+            __props__.__dict__["acknowledge_deletion_warnings"] = acknowledge_deletion_warnings
             __props__.__dict__["acknowledge_pre_verification_warnings"] = acknowledge_pre_verification_warnings
             if admin_contact is None and not opts.urn:
                 raise TypeError("Missing required property 'admin_contact'")
@@ -726,6 +762,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
             acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
             admin_contact: pulumi.Input[Optional[Union['CpsDvEnrollmentAdminContactArgs', 'CpsDvEnrollmentAdminContactArgsDict', 'outputs.CpsDvEnrollmentAdminContact']]] = None,
             allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -753,6 +790,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] acknowledge_deletion_warnings: Whether to acknowledge warnings during enrollment deletion. Default is false.
         :param pulumi.Input[_builtins.bool] acknowledge_pre_verification_warnings: Whether acknowledge warnings before certificate verification. Default is false
         :param pulumi.Input[Union['CpsDvEnrollmentAdminContactArgs', 'CpsDvEnrollmentAdminContactArgsDict', 'outputs.CpsDvEnrollmentAdminContact']] admin_contact: Contact information for the certificate administrator to use at organization
         :param pulumi.Input[_builtins.bool] allow_duplicate_common_name: Allow to duplicate common name. Default is false
@@ -778,6 +816,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
 
         __props__ = _CpsDvEnrollmentState.__new__(_CpsDvEnrollmentState)
 
+        __props__.__dict__["acknowledge_deletion_warnings"] = acknowledge_deletion_warnings
         __props__.__dict__["acknowledge_pre_verification_warnings"] = acknowledge_pre_verification_warnings
         __props__.__dict__["admin_contact"] = admin_contact
         __props__.__dict__["allow_duplicate_common_name"] = allow_duplicate_common_name
@@ -803,6 +842,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
             acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
             admin_contact: pulumi.Input[Optional[Union['CpsDvEnrollmentAdminContactArgs', 'CpsDvEnrollmentAdminContactArgsDict', 'outputs.CpsDvEnrollmentAdminContact']]] = None,
             allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -824,6 +864,7 @@ class CpsDvEnrollment(pulumi.CustomResource):
             timeouts: pulumi.Input[Optional[Union['CpsDvEnrollmentTimeoutsArgs', 'CpsDvEnrollmentTimeoutsArgsDict', 'outputs.CpsDvEnrollmentTimeouts']]] = None,
             validation_type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["acknowledgeDeletionWarnings"] = acknowledge_deletion_warnings
         __props__["acknowledgePreVerificationWarnings"] = acknowledge_pre_verification_warnings
         __props__["adminContact"] = admin_contact
         __props__["allowDuplicateCommonName"] = allow_duplicate_common_name
@@ -845,6 +886,14 @@ class CpsDvEnrollment(pulumi.CustomResource):
         __props__["timeouts"] = timeouts
         __props__["validationType"] = validation_type
         return pulumi.runtime.exists_resource(None, 'akamai:index/cpsDvEnrollment:CpsDvEnrollment', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="acknowledgeDeletionWarnings")
+    def acknowledge_deletion_warnings(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to acknowledge warnings during enrollment deletion. Default is false.
+        """
+        return pulumi.get(self, "acknowledge_deletion_warnings")
 
     @_builtins.property
     @pulumi.getter(name="acknowledgePreVerificationWarnings")

@@ -30,6 +30,9 @@ namespace Pulumi.Akamai
         [Input("includeAssociatedProperties")]
         public bool? IncludeAssociatedProperties { get; set; }
 
+        [Input("includeAssociations")]
+        public bool? IncludeAssociations { get; set; }
+
         public GetMtlskeystoreClientCertificateArgs()
         {
         }
@@ -43,6 +46,9 @@ namespace Pulumi.Akamai
 
         [Input("includeAssociatedProperties")]
         public Input<bool>? IncludeAssociatedProperties { get; set; }
+
+        [Input("includeAssociations")]
+        public Input<bool>? IncludeAssociations { get; set; }
 
         public GetMtlskeystoreClientCertificateInvokeArgs()
         {
@@ -61,6 +67,7 @@ namespace Pulumi.Akamai
         public readonly Outputs.GetMtlskeystoreClientCertificateCurrentResult Current;
         public readonly string Geography;
         public readonly bool? IncludeAssociatedProperties;
+        public readonly bool? IncludeAssociations;
         public readonly string KeyAlgorithm;
         public readonly ImmutableArray<string> NotificationEmails;
         public readonly Outputs.GetMtlskeystoreClientCertificatePreviousResult Previous;
@@ -85,6 +92,8 @@ namespace Pulumi.Akamai
 
             bool? includeAssociatedProperties,
 
+            bool? includeAssociations,
+
             string keyAlgorithm,
 
             ImmutableArray<string> notificationEmails,
@@ -106,6 +115,7 @@ namespace Pulumi.Akamai
             Current = current;
             Geography = geography;
             IncludeAssociatedProperties = includeAssociatedProperties;
+            IncludeAssociations = includeAssociations;
             KeyAlgorithm = keyAlgorithm;
             NotificationEmails = notificationEmails;
             Previous = previous;

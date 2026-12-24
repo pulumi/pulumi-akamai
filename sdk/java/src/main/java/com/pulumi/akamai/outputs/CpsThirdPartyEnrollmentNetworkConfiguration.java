@@ -21,25 +21,17 @@ public final class CpsThirdPartyEnrollmentNetworkConfiguration {
      */
     private @Nullable CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthentication clientMutualAuthentication;
     /**
-     * @return Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-     * 
-     * @deprecated Use enableForAllSans instead.
-     * 
-     */
-    @Deprecated
-    private @Nullable Boolean cloneDnsNames;
-    /**
      * @return TLS versions which are disallowed
      * 
      */
     private @Nullable List<String> disallowedTlsVersions;
     /**
-     * @return Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+     * @return Explicit DNS names for traffic direction when enableForAllSans is false.
      * 
      */
     private @Nullable List<String> dnsNames;
     /**
-     * @return When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+     * @return When true (default), traffic is directed using all SANs listed in the enrollment.
      * 
      */
     private @Nullable Boolean enableForAllSans;
@@ -78,16 +70,6 @@ public final class CpsThirdPartyEnrollmentNetworkConfiguration {
         return Optional.ofNullable(this.clientMutualAuthentication);
     }
     /**
-     * @return Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-     * 
-     * @deprecated Use enableForAllSans instead.
-     * 
-     */
-    @Deprecated
-    public Optional<Boolean> cloneDnsNames() {
-        return Optional.ofNullable(this.cloneDnsNames);
-    }
-    /**
      * @return TLS versions which are disallowed
      * 
      */
@@ -95,14 +77,14 @@ public final class CpsThirdPartyEnrollmentNetworkConfiguration {
         return this.disallowedTlsVersions == null ? List.of() : this.disallowedTlsVersions;
     }
     /**
-     * @return Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+     * @return Explicit DNS names for traffic direction when enableForAllSans is false.
      * 
      */
     public List<String> dnsNames() {
         return this.dnsNames == null ? List.of() : this.dnsNames;
     }
     /**
-     * @return When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+     * @return When true (default), traffic is directed using all SANs listed in the enrollment.
      * 
      */
     public Optional<Boolean> enableForAllSans() {
@@ -154,7 +136,6 @@ public final class CpsThirdPartyEnrollmentNetworkConfiguration {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthentication clientMutualAuthentication;
-        private @Nullable Boolean cloneDnsNames;
         private @Nullable List<String> disallowedTlsVersions;
         private @Nullable List<String> dnsNames;
         private @Nullable Boolean enableForAllSans;
@@ -167,7 +148,6 @@ public final class CpsThirdPartyEnrollmentNetworkConfiguration {
         public Builder(CpsThirdPartyEnrollmentNetworkConfiguration defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.clientMutualAuthentication = defaults.clientMutualAuthentication;
-    	      this.cloneDnsNames = defaults.cloneDnsNames;
     	      this.disallowedTlsVersions = defaults.disallowedTlsVersions;
     	      this.dnsNames = defaults.dnsNames;
     	      this.enableForAllSans = defaults.enableForAllSans;
@@ -182,12 +162,6 @@ public final class CpsThirdPartyEnrollmentNetworkConfiguration {
         public Builder clientMutualAuthentication(@Nullable CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthentication clientMutualAuthentication) {
 
             this.clientMutualAuthentication = clientMutualAuthentication;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder cloneDnsNames(@Nullable Boolean cloneDnsNames) {
-
-            this.cloneDnsNames = cloneDnsNames;
             return this;
         }
         @CustomType.Setter
@@ -249,7 +223,6 @@ public final class CpsThirdPartyEnrollmentNetworkConfiguration {
         public CpsThirdPartyEnrollmentNetworkConfiguration build() {
             final var _resultValue = new CpsThirdPartyEnrollmentNetworkConfiguration();
             _resultValue.clientMutualAuthentication = clientMutualAuthentication;
-            _resultValue.cloneDnsNames = cloneDnsNames;
             _resultValue.disallowedTlsVersions = disallowedTlsVersions;
             _resultValue.dnsNames = dnsNames;
             _resultValue.enableForAllSans = enableForAllSans;

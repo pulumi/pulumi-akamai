@@ -5,37 +5,36 @@ package com.pulumi.akamai.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 
 public final class GtmPropertyStaticRrSetArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final GtmPropertyStaticRrSetArgs Empty = new GtmPropertyStaticRrSetArgs();
 
-    @Import(name="rdatas")
-    private @Nullable Output<List<String>> rdatas;
+    @Import(name="rdatas", required=true)
+    private Output<List<String>> rdatas;
 
-    public Optional<Output<List<String>>> rdatas() {
-        return Optional.ofNullable(this.rdatas);
+    public Output<List<String>> rdatas() {
+        return this.rdatas;
     }
 
-    @Import(name="ttl")
-    private @Nullable Output<Integer> ttl;
+    @Import(name="ttl", required=true)
+    private Output<Integer> ttl;
 
-    public Optional<Output<Integer>> ttl() {
-        return Optional.ofNullable(this.ttl);
+    public Output<Integer> ttl() {
+        return this.ttl;
     }
 
-    @Import(name="type")
-    private @Nullable Output<String> type;
+    @Import(name="type", required=true)
+    private Output<String> type;
 
-    public Optional<Output<String>> type() {
-        return Optional.ofNullable(this.type);
+    public Output<String> type() {
+        return this.type;
     }
 
     private GtmPropertyStaticRrSetArgs() {}
@@ -64,7 +63,7 @@ public final class GtmPropertyStaticRrSetArgs extends com.pulumi.resources.Resou
             $ = new GtmPropertyStaticRrSetArgs(Objects.requireNonNull(defaults));
         }
 
-        public Builder rdatas(@Nullable Output<List<String>> rdatas) {
+        public Builder rdatas(Output<List<String>> rdatas) {
             $.rdatas = rdatas;
             return this;
         }
@@ -77,7 +76,7 @@ public final class GtmPropertyStaticRrSetArgs extends com.pulumi.resources.Resou
             return rdatas(List.of(rdatas));
         }
 
-        public Builder ttl(@Nullable Output<Integer> ttl) {
+        public Builder ttl(Output<Integer> ttl) {
             $.ttl = ttl;
             return this;
         }
@@ -86,7 +85,7 @@ public final class GtmPropertyStaticRrSetArgs extends com.pulumi.resources.Resou
             return ttl(Output.of(ttl));
         }
 
-        public Builder type(@Nullable Output<String> type) {
+        public Builder type(Output<String> type) {
             $.type = type;
             return this;
         }
@@ -96,6 +95,15 @@ public final class GtmPropertyStaticRrSetArgs extends com.pulumi.resources.Resou
         }
 
         public GtmPropertyStaticRrSetArgs build() {
+            if ($.rdatas == null) {
+                throw new MissingRequiredPropertyException("GtmPropertyStaticRrSetArgs", "rdatas");
+            }
+            if ($.ttl == null) {
+                throw new MissingRequiredPropertyException("GtmPropertyStaticRrSetArgs", "ttl");
+            }
+            if ($.type == null) {
+                throw new MissingRequiredPropertyException("GtmPropertyStaticRrSetArgs", "type");
+            }
             return $;
         }
     }

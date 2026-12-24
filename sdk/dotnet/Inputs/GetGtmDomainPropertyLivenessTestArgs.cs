@@ -138,11 +138,21 @@ namespace Pulumi.Akamai.Inputs
         [Input("sslClientCertificate", required: true)]
         public Input<string> SslClientCertificate { get; set; } = null!;
 
+        [Input("sslClientPrivateKey", required: true)]
+        private Input<string>? _sslClientPrivateKey;
+
         /// <summary>
         /// Indicates a base64-encoded private key.
         /// </summary>
-        [Input("sslClientPrivateKey", required: true)]
-        public Input<string> SslClientPrivateKey { get; set; } = null!;
+        public Input<string>? SslClientPrivateKey
+        {
+            get => _sslClientPrivateKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _sslClientPrivateKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// Indicates the interval at which the liveness test is run, in seconds.
@@ -156,11 +166,21 @@ namespace Pulumi.Akamai.Inputs
         [Input("testObject", required: true)]
         public Input<string> TestObject { get; set; } = null!;
 
+        [Input("testObjectPassword", required: true)]
+        private Input<string>? _testObjectPassword;
+
         /// <summary>
         /// Specifies the test object's password.
         /// </summary>
-        [Input("testObjectPassword", required: true)]
-        public Input<string> TestObjectPassword { get; set; } = null!;
+        public Input<string>? TestObjectPassword
+        {
+            get => _testObjectPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _testObjectPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// Specifies the port number for the testObject.

@@ -79,24 +79,40 @@ export class Datastream extends pulumi.CustomResource {
      * Provides information about the configuration related to logs (format, file names, delivery frequency)
      */
     declare public readonly deliveryConfiguration: pulumi.Output<outputs.DatastreamDeliveryConfiguration>;
+    /**
+     * Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+     */
+    declare public readonly deliveryManagerSupport: pulumi.Output<boolean | undefined>;
     declare public readonly dynatraceConnector: pulumi.Output<outputs.DatastreamDynatraceConnector | undefined>;
     declare public readonly elasticsearchConnector: pulumi.Output<outputs.DatastreamElasticsearchConnector | undefined>;
+    /**
+     * Identifies the Delivery Manager environments monitored in the stream. Requires `deliveryManagerSupport = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+     */
+    declare public readonly environments: pulumi.Output<number[] | undefined>;
     declare public readonly gcsConnector: pulumi.Output<outputs.DatastreamGcsConnector | undefined>;
     /**
      * Identifies the group that has access to the product and for which the stream configuration was created. Optional for CDN log type. Required for APPSEC and ANSWERX. On update, this value is not sent to the API.
      */
     declare public readonly groupId: pulumi.Output<string>;
+    /**
+     * Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+     */
+    declare public readonly gtmProperties: pulumi.Output<string[] | undefined>;
     declare public readonly httpsConnector: pulumi.Output<outputs.DatastreamHttpsConnector | undefined>;
     /**
      * The integration mode for the stream (e.g., PM_DEPENDENT, HYBRID, DS_MANAGED)
      */
     declare public /*out*/ readonly integrationType: pulumi.Output<string>;
     /**
+     * The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+     */
+    declare public readonly latencyProfile: pulumi.Output<string>;
+    /**
      * Identifies the latest active configuration version of the stream
      */
     declare public /*out*/ readonly latestVersion: pulumi.Output<number>;
     /**
-     * Type of logs for the stream
+     * Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
      */
     declare public readonly logType: pulumi.Output<string | undefined>;
     declare public readonly logglyConnector: pulumi.Output<outputs.DatastreamLogglyConnector | undefined>;
@@ -147,6 +163,14 @@ export class Datastream extends pulumi.CustomResource {
     declare public /*out*/ readonly streamVersion: pulumi.Output<number>;
     declare public readonly sumologicConnector: pulumi.Output<outputs.DatastreamSumologicConnector | undefined>;
     declare public readonly trafficpeakConnector: pulumi.Output<outputs.DatastreamTrafficpeakConnector | undefined>;
+    /**
+     * (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `deliveryManagerSupport = true` and the `CDN` log type. Use the fields whose `datasetFieldType` is `WebSocket` in the `akamai.getDatastreamDatasetFields` data source. A field that general and WebSocket logs share can be listed both here and in `datasetFields`.
+     */
+    declare public readonly websocketDatasetFields: pulumi.Output<number[] | undefined>;
+    /**
+     * Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+     */
+    declare public readonly zones: pulumi.Output<string[] | undefined>;
 
     /**
      * Create a Datastream resource with the given unique name, arguments, and options.
@@ -171,12 +195,16 @@ export class Datastream extends pulumi.CustomResource {
             resourceInputs["datadogConnector"] = state?.datadogConnector;
             resourceInputs["datasetFields"] = state?.datasetFields;
             resourceInputs["deliveryConfiguration"] = state?.deliveryConfiguration;
+            resourceInputs["deliveryManagerSupport"] = state?.deliveryManagerSupport;
             resourceInputs["dynatraceConnector"] = state?.dynatraceConnector;
             resourceInputs["elasticsearchConnector"] = state?.elasticsearchConnector;
+            resourceInputs["environments"] = state?.environments;
             resourceInputs["gcsConnector"] = state?.gcsConnector;
             resourceInputs["groupId"] = state?.groupId;
+            resourceInputs["gtmProperties"] = state?.gtmProperties;
             resourceInputs["httpsConnector"] = state?.httpsConnector;
             resourceInputs["integrationType"] = state?.integrationType;
+            resourceInputs["latencyProfile"] = state?.latencyProfile;
             resourceInputs["latestVersion"] = state?.latestVersion;
             resourceInputs["logType"] = state?.logType;
             resourceInputs["logglyConnector"] = state?.logglyConnector;
@@ -197,6 +225,8 @@ export class Datastream extends pulumi.CustomResource {
             resourceInputs["streamVersion"] = state?.streamVersion;
             resourceInputs["sumologicConnector"] = state?.sumologicConnector;
             resourceInputs["trafficpeakConnector"] = state?.trafficpeakConnector;
+            resourceInputs["websocketDatasetFields"] = state?.websocketDatasetFields;
+            resourceInputs["zones"] = state?.zones;
         } else {
             const args = argsOrState as DatastreamArgs | undefined;
             if (args?.active === undefined && !opts.urn) {
@@ -216,11 +246,15 @@ export class Datastream extends pulumi.CustomResource {
             resourceInputs["datadogConnector"] = args?.datadogConnector;
             resourceInputs["datasetFields"] = args?.datasetFields;
             resourceInputs["deliveryConfiguration"] = args?.deliveryConfiguration;
+            resourceInputs["deliveryManagerSupport"] = args?.deliveryManagerSupport;
             resourceInputs["dynatraceConnector"] = args?.dynatraceConnector;
             resourceInputs["elasticsearchConnector"] = args?.elasticsearchConnector;
+            resourceInputs["environments"] = args?.environments;
             resourceInputs["gcsConnector"] = args?.gcsConnector;
             resourceInputs["groupId"] = args?.groupId;
+            resourceInputs["gtmProperties"] = args?.gtmProperties;
             resourceInputs["httpsConnector"] = args?.httpsConnector;
+            resourceInputs["latencyProfile"] = args?.latencyProfile;
             resourceInputs["logType"] = args?.logType;
             resourceInputs["logglyConnector"] = args?.logglyConnector;
             resourceInputs["newRelicConnector"] = args?.newRelicConnector;
@@ -235,6 +269,8 @@ export class Datastream extends pulumi.CustomResource {
             resourceInputs["streamName"] = args?.streamName;
             resourceInputs["sumologicConnector"] = args?.sumologicConnector;
             resourceInputs["trafficpeakConnector"] = args?.trafficpeakConnector;
+            resourceInputs["websocketDatasetFields"] = args?.websocketDatasetFields;
+            resourceInputs["zones"] = args?.zones;
             resourceInputs["createdBy"] = undefined /*out*/;
             resourceInputs["createdDate"] = undefined /*out*/;
             resourceInputs["integrationType"] = undefined /*out*/;
@@ -288,24 +324,40 @@ export interface DatastreamState {
      * Provides information about the configuration related to logs (format, file names, delivery frequency)
      */
     deliveryConfiguration?: pulumi.Input<inputs.DatastreamDeliveryConfiguration | undefined>;
+    /**
+     * Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+     */
+    deliveryManagerSupport?: pulumi.Input<boolean | undefined>;
     dynatraceConnector?: pulumi.Input<inputs.DatastreamDynatraceConnector | undefined>;
     elasticsearchConnector?: pulumi.Input<inputs.DatastreamElasticsearchConnector | undefined>;
+    /**
+     * Identifies the Delivery Manager environments monitored in the stream. Requires `deliveryManagerSupport = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+     */
+    environments?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     gcsConnector?: pulumi.Input<inputs.DatastreamGcsConnector | undefined>;
     /**
      * Identifies the group that has access to the product and for which the stream configuration was created. Optional for CDN log type. Required for APPSEC and ANSWERX. On update, this value is not sent to the API.
      */
     groupId?: pulumi.Input<string | undefined>;
+    /**
+     * Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+     */
+    gtmProperties?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     httpsConnector?: pulumi.Input<inputs.DatastreamHttpsConnector | undefined>;
     /**
      * The integration mode for the stream (e.g., PM_DEPENDENT, HYBRID, DS_MANAGED)
      */
     integrationType?: pulumi.Input<string | undefined>;
     /**
+     * The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+     */
+    latencyProfile?: pulumi.Input<string | undefined>;
+    /**
      * Identifies the latest active configuration version of the stream
      */
     latestVersion?: pulumi.Input<number | undefined>;
     /**
-     * Type of logs for the stream
+     * Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
      */
     logType?: pulumi.Input<string | undefined>;
     logglyConnector?: pulumi.Input<inputs.DatastreamLogglyConnector | undefined>;
@@ -356,6 +408,14 @@ export interface DatastreamState {
     streamVersion?: pulumi.Input<number | undefined>;
     sumologicConnector?: pulumi.Input<inputs.DatastreamSumologicConnector | undefined>;
     trafficpeakConnector?: pulumi.Input<inputs.DatastreamTrafficpeakConnector | undefined>;
+    /**
+     * (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `deliveryManagerSupport = true` and the `CDN` log type. Use the fields whose `datasetFieldType` is `WebSocket` in the `akamai.getDatastreamDatasetFields` data source. A field that general and WebSocket logs share can be listed both here and in `datasetFields`.
+     */
+    websocketDatasetFields?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
+     * Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+     */
+    zones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 /**
@@ -388,16 +448,32 @@ export interface DatastreamArgs {
      * Provides information about the configuration related to logs (format, file names, delivery frequency)
      */
     deliveryConfiguration: pulumi.Input<inputs.DatastreamDeliveryConfiguration>;
+    /**
+     * Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+     */
+    deliveryManagerSupport?: pulumi.Input<boolean | undefined>;
     dynatraceConnector?: pulumi.Input<inputs.DatastreamDynatraceConnector | undefined>;
     elasticsearchConnector?: pulumi.Input<inputs.DatastreamElasticsearchConnector | undefined>;
+    /**
+     * Identifies the Delivery Manager environments monitored in the stream. Requires `deliveryManagerSupport = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+     */
+    environments?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     gcsConnector?: pulumi.Input<inputs.DatastreamGcsConnector | undefined>;
     /**
      * Identifies the group that has access to the product and for which the stream configuration was created. Optional for CDN log type. Required for APPSEC and ANSWERX. On update, this value is not sent to the API.
      */
     groupId?: pulumi.Input<string | undefined>;
+    /**
+     * Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+     */
+    gtmProperties?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     httpsConnector?: pulumi.Input<inputs.DatastreamHttpsConnector | undefined>;
     /**
-     * Type of logs for the stream
+     * The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+     */
+    latencyProfile?: pulumi.Input<string | undefined>;
+    /**
+     * Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
      */
     logType?: pulumi.Input<string | undefined>;
     logglyConnector?: pulumi.Input<inputs.DatastreamLogglyConnector | undefined>;
@@ -428,4 +504,12 @@ export interface DatastreamArgs {
     streamName: pulumi.Input<string>;
     sumologicConnector?: pulumi.Input<inputs.DatastreamSumologicConnector | undefined>;
     trafficpeakConnector?: pulumi.Input<inputs.DatastreamTrafficpeakConnector | undefined>;
+    /**
+     * (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `deliveryManagerSupport = true` and the `CDN` log type. Use the fields whose `datasetFieldType` is `WebSocket` in the `akamai.getDatastreamDatasetFields` data source. A field that general and WebSocket logs share can be listed both here and in `datasetFields`.
+     */
+    websocketDatasetFields?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
+     * Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+     */
+    zones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

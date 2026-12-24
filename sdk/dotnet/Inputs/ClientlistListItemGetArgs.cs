@@ -19,7 +19,7 @@ namespace Pulumi.Akamai.Inputs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The item expiration date.
+        /// The item expiration date in ISO 8601 date-time format, e.g., '2028-09-06T15:58:39.225Z' or '2028-09-06T15:58:39.225+00:00'.
         /// </summary>
         [Input("expirationDate")]
         public Input<string>? ExpirationDate { get; set; }

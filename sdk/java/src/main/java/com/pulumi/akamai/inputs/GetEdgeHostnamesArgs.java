@@ -7,7 +7,6 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -32,9 +31,9 @@ public final class GetEdgeHostnamesArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     @Import(name="options")
-    private @Nullable Output<List<String>> options;
+    private @Nullable Output<String> options;
 
-    public Optional<Output<List<String>>> options() {
+    public Optional<Output<String>> options() {
         return Optional.ofNullable(this.options);
     }
 
@@ -82,17 +81,13 @@ public final class GetEdgeHostnamesArgs extends com.pulumi.resources.InvokeArgs 
             return groupId(Output.of(groupId));
         }
 
-        public Builder options(@Nullable Output<List<String>> options) {
+        public Builder options(@Nullable Output<String> options) {
             $.options = options;
             return this;
         }
 
-        public Builder options(List<String> options) {
+        public Builder options(String options) {
             return options(Output.of(options));
-        }
-
-        public Builder options(String... options) {
-            return options(List.of(options));
         }
 
         public GetEdgeHostnamesArgs build() {

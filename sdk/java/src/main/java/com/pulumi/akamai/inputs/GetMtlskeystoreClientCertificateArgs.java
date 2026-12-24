@@ -31,11 +31,19 @@ public final class GetMtlskeystoreClientCertificateArgs extends com.pulumi.resou
         return Optional.ofNullable(this.includeAssociatedProperties);
     }
 
+    @Import(name="includeAssociations")
+    private @Nullable Output<Boolean> includeAssociations;
+
+    public Optional<Output<Boolean>> includeAssociations() {
+        return Optional.ofNullable(this.includeAssociations);
+    }
+
     private GetMtlskeystoreClientCertificateArgs() {}
 
     private GetMtlskeystoreClientCertificateArgs(GetMtlskeystoreClientCertificateArgs $) {
         this.certificateId = $.certificateId;
         this.includeAssociatedProperties = $.includeAssociatedProperties;
+        this.includeAssociations = $.includeAssociations;
     }
 
     public static Builder builder() {
@@ -72,6 +80,15 @@ public final class GetMtlskeystoreClientCertificateArgs extends com.pulumi.resou
 
         public Builder includeAssociatedProperties(Boolean includeAssociatedProperties) {
             return includeAssociatedProperties(Output.of(includeAssociatedProperties));
+        }
+
+        public Builder includeAssociations(@Nullable Output<Boolean> includeAssociations) {
+            $.includeAssociations = includeAssociations;
+            return this;
+        }
+
+        public Builder includeAssociations(Boolean includeAssociations) {
+            return includeAssociations(Output.of(includeAssociations));
         }
 
         public GetMtlskeystoreClientCertificateArgs build() {

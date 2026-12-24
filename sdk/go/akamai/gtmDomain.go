@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -71,6 +71,13 @@ func NewGtmDomain(ctx *pulumi.Context,
 		},
 	})
 	opts = append(opts, aliases)
+	if args.DefaultSslClientPrivateKey != nil {
+		args.DefaultSslClientPrivateKey = pulumi.ToSecret(args.DefaultSslClientPrivateKey).(pulumi.StringPtrInput)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"defaultSslClientPrivateKey",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource GtmDomain
 	err := ctx.RegisterResource("akamai:index/gtmDomain:GtmDomain", name, args, &resource, opts...)

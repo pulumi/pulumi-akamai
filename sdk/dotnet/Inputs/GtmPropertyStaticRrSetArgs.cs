@@ -12,7 +12,7 @@ namespace Pulumi.Akamai.Inputs
 
     public sealed class GtmPropertyStaticRrSetArgs : global::Pulumi.ResourceArgs
     {
-        [Input("rdatas")]
+        [Input("rdatas", required: true)]
         private InputList<string>? _rdatas;
         public InputList<string> Rdatas
         {
@@ -20,11 +20,11 @@ namespace Pulumi.Akamai.Inputs
             set => _rdatas = value;
         }
 
-        [Input("ttl")]
-        public Input<int>? Ttl { get; set; }
+        [Input("ttl", required: true)]
+        public Input<int> Ttl { get; set; } = null!;
 
-        [Input("type")]
-        public Input<string>? Type { get; set; }
+        [Input("type", required: true)]
+        public Input<string> Type { get; set; } = null!;
 
         public GtmPropertyStaticRrSetArgs()
         {

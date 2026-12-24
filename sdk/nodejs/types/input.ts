@@ -190,6 +190,135 @@ export interface AppsecAdvancedSettingsUrlEvasionDefenseRuleCondition {
     valueWildcard?: pulumi.Input<boolean | undefined>;
 }
 
+export interface AppsecBehavioralDdosProfileBypassCondition {
+    /**
+     * Which IP to check for NetworkListCondition (e.g., connecting, xff).
+     */
+    checkIps?: pulumi.Input<string | undefined>;
+    /**
+     * Position of this condition in the list.
+     */
+    index?: pulumi.Input<number | undefined>;
+    /**
+     * Whether to use wildcard matching for names.
+     */
+    nameWildcard?: pulumi.Input<boolean | undefined>;
+    /**
+     * List of names to match (e.g., header names).
+     */
+    names?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Whether this is a positive match (true) or negative match (false).
+     */
+    positiveMatch?: pulumi.Input<boolean | undefined>;
+    /**
+     * Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+     */
+    type: pulumi.Input<string>;
+    /**
+     * Whether value matching is case sensitive.
+     */
+    valueCaseSensitive?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether to use wildcard matching for values.
+     */
+    valueWildcard?: pulumi.Input<boolean | undefined>;
+    /**
+     * List of values to match.
+     */
+    values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AppsecBehavioralDdosProfileException {
+    /**
+     * List of hostnames to exclude.
+     */
+    hosts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * List of paths to exclude.
+     */
+    paths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface AppsecBehavioralDdosProfileSensitivityOverride {
+    /**
+     * Hostname for the sensitivity override.
+     */
+    host: pulumi.Input<string>;
+    /**
+     * Path for the sensitivity override.
+     */
+    path?: pulumi.Input<string | undefined>;
+    /**
+     * Sensitivity level override (CONSERVATIVE, MODERATE, STRICT).
+     */
+    sensitivity: pulumi.Input<string>;
+}
+
+export interface AppsecBehavioralDdosProfileSuspend {
+    /**
+     * Start of the suspension window (ISO-8601 string, e.g. 2026-09-07T01:01:15Z).
+     */
+    fromDate: pulumi.Input<string>;
+    /**
+     * List of hostnames to suspend.
+     */
+    hostnames: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * End of the suspension window (ISO-8601 string, e.g. 2026-10-21T01:01:15Z).
+     */
+    toDate: pulumi.Input<string>;
+}
+
+export interface AppsecClientsideProtectionConfigurationEdgeInjection {
+    /**
+     * Whether to load the protection script asynchronously.
+     */
+    loadScriptAsync: pulumi.Input<boolean>;
+}
+
+export interface AppsecClientsideProtectionConfigurationEdgeTestParameters {
+    /**
+     * Query string key used to disable script injection.
+     */
+    disableInjectionKey: pulumi.Input<string>;
+    /**
+     * Query string value used to disable script injection.
+     */
+    disableInjectionValue: pulumi.Input<string>;
+    /**
+     * Query string key used to force script injection.
+     */
+    forceInjectionKey: pulumi.Input<string>;
+    /**
+     * Query string value used to force script injection.
+     */
+    forceInjectionValue: pulumi.Input<string>;
+}
+
+export interface AppsecClientsideProtectionConfigurationInjectionCriteria {
+    /**
+     * Paths where script injection is disabled.
+     */
+    injectionPathExcludes?: pulumi.Input<string | undefined>;
+    /**
+     * Paths where script injection is enabled.
+     */
+    injectionPathIncludes?: pulumi.Input<string | undefined>;
+    /**
+     * Percentage of requests that receive script injection (0-100).
+     */
+    injectionPercent: pulumi.Input<number>;
+    /**
+     * Controls where in the page the script is injected.
+     */
+    injectionPolicy?: pulumi.Input<string | undefined>;
+    /**
+     * Custom HTML attributes to add to the injected script tag.
+     */
+    scriptTagAttributes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
 export interface AppsecUrlProtectionPolicyApiDefinition {
     /**
      * Unique identifier of the API definition
@@ -313,7 +442,7 @@ export interface ClientlistListItem {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The item expiration date.
+     * The item expiration date in ISO 8601 date-time format, e.g., '2028-09-06T15:58:39.225Z' or '2028-09-06T15:58:39.225+00:00'.
      */
     expirationDate?: pulumi.Input<string | undefined>;
     /**
@@ -420,7 +549,7 @@ export interface CloudcertificatesActivationProduction {
      */
     activationModifiedTime?: pulumi.Input<string | undefined>;
     /**
-     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      */
     activationStatus?: pulumi.Input<string | undefined>;
     /**
@@ -432,17 +561,13 @@ export interface CloudcertificatesActivationProduction {
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Error type information when the activation failed, or null otherwise.
+     * Errors recorded while processing the activation. Empty when there are none.
      */
-    errorTypes?: pulumi.Input<string | undefined>;
+    errors?: pulumi.Input<pulumi.Input<inputs.CloudcertificatesActivationProductionError>[] | undefined>;
     /**
      * Unique identifier of the generation actually tracked as active on the PRODUCTION network.
      */
     generationId?: pulumi.Input<number | undefined>;
-    /**
-     * The number of hostnames still in progress for this activation, or null if not yet known.
-     */
-    inProgressHostnameCount?: pulumi.Input<number | undefined>;
     /**
      * The user who last modified the activation request.
      */
@@ -451,10 +576,17 @@ export interface CloudcertificatesActivationProduction {
      * The activation request that pre-empted (superseded) this one, or null if this activation was not pre-empted.
      */
     preEmptedBy?: pulumi.Input<number | undefined>;
+}
+
+export interface CloudcertificatesActivationProductionError {
     /**
-     * The total number of hostnames being deployed as part of this activation, or null if not yet known.
+     * Error message information when the activation failed.
      */
-    totalHostnameCount?: pulumi.Input<number | undefined>;
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * Error type information when the activation failed.
+     */
+    type?: pulumi.Input<string | undefined>;
 }
 
 export interface CloudcertificatesActivationStaging {
@@ -471,7 +603,7 @@ export interface CloudcertificatesActivationStaging {
      */
     activationModifiedTime?: pulumi.Input<string | undefined>;
     /**
-     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      */
     activationStatus?: pulumi.Input<string | undefined>;
     /**
@@ -483,17 +615,13 @@ export interface CloudcertificatesActivationStaging {
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Error type information when the activation failed, or null otherwise.
+     * Errors recorded while processing the activation. Empty when there are none.
      */
-    errorTypes?: pulumi.Input<string | undefined>;
+    errors?: pulumi.Input<pulumi.Input<inputs.CloudcertificatesActivationStagingError>[] | undefined>;
     /**
      * Unique identifier of the generation actually tracked as active on the STAGING network.
      */
     generationId?: pulumi.Input<number | undefined>;
-    /**
-     * The number of hostnames still in progress for this activation, or null if not yet known.
-     */
-    inProgressHostnameCount?: pulumi.Input<number | undefined>;
     /**
      * The user who last modified the activation request.
      */
@@ -502,10 +630,17 @@ export interface CloudcertificatesActivationStaging {
      * The activation request that pre-empted (superseded) this one, or null if this activation was not pre-empted.
      */
     preEmptedBy?: pulumi.Input<number | undefined>;
+}
+
+export interface CloudcertificatesActivationStagingError {
     /**
-     * The total number of hostnames being deployed as part of this activation, or null if not yet known.
+     * Error message information when the activation failed.
      */
-    totalHostnameCount?: pulumi.Input<number | undefined>;
+    message?: pulumi.Input<string | undefined>;
+    /**
+     * Error type information when the activation failed.
+     */
+    type?: pulumi.Input<string | undefined>;
 }
 
 export interface CloudcertificatesActivationTimeouts {
@@ -1387,21 +1522,15 @@ export interface CpsDvEnrollmentNetworkConfiguration {
      */
     clientMutualAuthentication?: pulumi.Input<inputs.CpsDvEnrollmentNetworkConfigurationClientMutualAuthentication | undefined>;
     /**
-     * Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-     *
-     * @deprecated Use enableForAllSans instead.
-     */
-    cloneDnsNames?: pulumi.Input<boolean | undefined>;
-    /**
      * TLS versions which are disallowed
      */
     disallowedTlsVersions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+     * Explicit DNS names for traffic direction when enableForAllSans is false.
      */
     dnsNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+     * When true (default), traffic is directed using all SANs listed in the enrollment.
      */
     enableForAllSans?: pulumi.Input<boolean | undefined>;
     /**
@@ -1619,21 +1748,15 @@ export interface CpsThirdPartyEnrollmentNetworkConfiguration {
      */
     clientMutualAuthentication?: pulumi.Input<inputs.CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthentication | undefined>;
     /**
-     * Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-     *
-     * @deprecated Use enableForAllSans instead.
-     */
-    cloneDnsNames?: pulumi.Input<boolean | undefined>;
-    /**
      * TLS versions which are disallowed
      */
     disallowedTlsVersions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+     * Explicit DNS names for traffic direction when enableForAllSans is false.
      */
     dnsNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+     * When true (default), traffic is directed using all SANs listed in the enrollment.
      */
     enableForAllSans?: pulumi.Input<boolean | undefined>;
     /**
@@ -1827,11 +1950,11 @@ export interface DatastreamDatadogConnector {
 
 export interface DatastreamDeliveryConfiguration {
     /**
-     * A delimiter that you use to separate data set fields in log lines
+     * The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
      */
     fieldDelimiter?: pulumi.Input<string | undefined>;
     /**
-     * The format in which logs will be received
+     * The format in which logs will be received: `STRUCTURED` or `JSON`.
      */
     format: pulumi.Input<string>;
     /**
@@ -2348,6 +2471,705 @@ export interface DnsZoneTsigKey {
     algorithm: pulumi.Input<string>;
     name: pulumi.Input<string>;
     secret: pulumi.Input<string>;
+}
+
+export interface EaaApplicationAdvancedSettingsGenerated {
+    /**
+     * The edge authentication cookie key.
+     */
+    edgeCookieKey?: pulumi.Input<string | undefined>;
+    /**
+     * The G2O key.
+     */
+    g2oKey?: pulumi.Input<string | undefined>;
+    /**
+     * The G2O nonce.
+     */
+    g2oNonce?: pulumi.Input<string | undefined>;
+    /**
+     * The SLA object URL.
+     */
+    slaObjectUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationAppAuthentication {
+    /**
+     * The directories of the identity provider assigned to the application.
+     */
+    appDirectories?: pulumi.Input<pulumi.Input<inputs.EaaApplicationAppAuthenticationAppDirectory>[] | undefined>;
+    /**
+     * The name of the identity provider.
+     */
+    appIdp?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationAppAuthenticationAppDirectory {
+    /**
+     * The groups of the directory assigned to the application. When it's empty, all groups of the directory are assigned with `enableMfa` `inherit`.
+     */
+    appGroups?: pulumi.Input<pulumi.Input<inputs.EaaApplicationAppAuthenticationAppDirectoryAppGroup>[] | undefined>;
+    /**
+     * Whether multi-factor authentication is enforced: `inherit`, `enable` or `disable`.
+     */
+    enableMfa?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the directory.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface EaaApplicationAppAuthenticationAppDirectoryAppGroup {
+    /**
+     * Whether multi-factor authentication is enforced: `inherit`, `enable` or `disable`.
+     */
+    enableMfa?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the group.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface EaaApplicationOidcSettings {
+    /**
+     * The authorization endpoint URL. The server generates it from the identity provider.
+     */
+    authorizationEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * The certificates URI. The server generates it from the identity provider.
+     */
+    certsUri?: pulumi.Input<string | undefined>;
+    /**
+     * The check session iframe URL. The server generates it from the identity provider.
+     */
+    checkSessionIframe?: pulumi.Input<string | undefined>;
+    /**
+     * The discovery URL. The server generates it from the identity provider.
+     */
+    discoveryUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The end session endpoint URL. The server generates it from the identity provider.
+     */
+    endSessionEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * The JSON Web Key Set URI. The server generates it from the identity provider.
+     */
+    jwksUri?: pulumi.Input<string | undefined>;
+    /**
+     * OpenID Connect client configurations. They have no effect.
+     *
+     * @deprecated This block has no effect: the EAA API manages OpenID Connect clients separately. Use the computed oidcclients attribute to see the application's clients.
+     */
+    oidcClients?: pulumi.Input<pulumi.Input<inputs.EaaApplicationOidcSettingsOidcClient>[] | undefined>;
+    /**
+     * The OpenID metadata URL. The server generates it from the identity provider.
+     */
+    openidMetadata?: pulumi.Input<string | undefined>;
+    /**
+     * The token endpoint URL. The server generates it from the identity provider.
+     */
+    tokenEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * The user info endpoint URL. The server generates it from the identity provider.
+     */
+    userinfoEndpoint?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationOidcSettingsOidcClient {
+    /**
+     * The claims of the client.
+     */
+    claims?: pulumi.Input<pulumi.Input<inputs.EaaApplicationOidcSettingsOidcClientClaim>[] | undefined>;
+    /**
+     * The client ID.
+     */
+    clientId?: pulumi.Input<string | undefined>;
+    /**
+     * The client name.
+     */
+    clientName?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the implicit grant is enabled.
+     */
+    implicitGrant?: pulumi.Input<boolean | undefined>;
+    /**
+     * The JavaScript origins.
+     */
+    javascriptOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Whether the logout session is required.
+     */
+    logoutSessionRequired?: pulumi.Input<boolean | undefined>;
+    /**
+     * The logout URL.
+     */
+    logoutUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The client metadata.
+     */
+    metadata?: pulumi.Input<string | undefined>;
+    /**
+     * The post-logout redirect URIs.
+     */
+    postLogoutRedirectUris?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The redirect URIs.
+     */
+    redirectUris?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The response types.
+     */
+    responseTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The client type.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationOidcSettingsOidcClientClaim {
+    /**
+     * The claim name.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The claim rule.
+     */
+    rule?: pulumi.Input<string | undefined>;
+    /**
+     * The claim scope.
+     */
+    scope?: pulumi.Input<string | undefined>;
+    /**
+     * The claim source.
+     */
+    src?: pulumi.Input<string | undefined>;
+    /**
+     * The claim value.
+     */
+    val?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationOidcclient {
+    /**
+     * The name of the OpenID Connect client.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The UUID of the OpenID Connect client.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationSamlSettings {
+    /**
+     * SAML attribute mappings.
+     */
+    attrmaps?: pulumi.Input<pulumi.Input<inputs.EaaApplicationSamlSettingsAttrmap>[] | undefined>;
+    /**
+     * The SAML identity provider.
+     */
+    idp?: pulumi.Input<inputs.EaaApplicationSamlSettingsIdp | undefined>;
+    /**
+     * The SAML service provider.
+     */
+    sp?: pulumi.Input<inputs.EaaApplicationSamlSettingsSp | undefined>;
+    /**
+     * The SAML subject.
+     */
+    subject?: pulumi.Input<inputs.EaaApplicationSamlSettingsSubject | undefined>;
+}
+
+export interface EaaApplicationSamlSettingsAttrmap {
+    /**
+     * The attribute format.
+     */
+    fmt?: pulumi.Input<string | undefined>;
+    /**
+     * The attribute friendly name.
+     */
+    fname?: pulumi.Input<string | undefined>;
+    /**
+     * The attribute name.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * The attribute rule.
+     */
+    rule?: pulumi.Input<string | undefined>;
+    /**
+     * The attribute source.
+     */
+    src: pulumi.Input<string>;
+    /**
+     * The attribute value.
+     */
+    val?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationSamlSettingsIdp {
+    /**
+     * The identity provider entity ID. The server generates it when it isn't set.
+     */
+    entityId?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the identity provider uses a self-signed certificate.
+     */
+    selfSigned?: pulumi.Input<boolean | undefined>;
+    /**
+     * The signing algorithm.
+     */
+    signAlgo?: pulumi.Input<string | undefined>;
+    /**
+     * The signing certificate. The server generates it when `selfSigned` is true.
+     */
+    signCert?: pulumi.Input<string | undefined>;
+    /**
+     * The signing key, used when `selfSigned` is false. It is never read back.
+     */
+    signKey?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationSamlSettingsSp {
+    /**
+     * The assertion consumer service URL.
+     */
+    acsUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The destination URL.
+     */
+    dstUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The encryption algorithm.
+     */
+    encrAlgo?: pulumi.Input<string | undefined>;
+    /**
+     * The service provider entity ID.
+     */
+    entityId?: pulumi.Input<string | undefined>;
+    /**
+     * The request binding of the service provider: `post` or `redirect`.
+     */
+    respBind?: pulumi.Input<string | undefined>;
+    /**
+     * The single logout URL.
+     */
+    sloUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The token lifetime in seconds. It has no effect: the API does not support it for SAML.
+     */
+    tokenLife?: pulumi.Input<number | undefined>;
+}
+
+export interface EaaApplicationSamlSettingsSubject {
+    /**
+     * The subject format.
+     */
+    fmt?: pulumi.Input<string | undefined>;
+    /**
+     * The subject source.
+     */
+    src?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationServer {
+    /**
+     * Whether the origin uses TLS.
+     *
+     * @deprecated `origTls` is computed by the API and cannot be set directly. The API determines TLS settings based on the originProtocol value.
+     */
+    origTls?: pulumi.Input<boolean | undefined>;
+    /**
+     * The origin host.
+     */
+    originHost?: pulumi.Input<string | undefined>;
+    /**
+     * The origin port.
+     */
+    originPort?: pulumi.Input<number | undefined>;
+    /**
+     * The origin protocol.
+     */
+    originProtocol?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationService {
+    /**
+     * The access control rules of the service.
+     */
+    accessRules?: pulumi.Input<pulumi.Input<inputs.EaaApplicationServiceAccessRule>[] | undefined>;
+    /**
+     * The service type. Only `access` is supported.
+     */
+    serviceType: pulumi.Input<string>;
+    /**
+     * The status of the service: `on` or `off`.
+     */
+    status: pulumi.Input<string>;
+}
+
+export interface EaaApplicationServiceAccessRule {
+    /**
+     * The name of the rule.
+     */
+    name: pulumi.Input<string>;
+    /**
+     * The conditions of the rule.
+     */
+    rules?: pulumi.Input<pulumi.Input<inputs.EaaApplicationServiceAccessRuleRule>[] | undefined>;
+    /**
+     * The status of the rule: `on` or `off`.
+     */
+    status: pulumi.Input<string>;
+}
+
+export interface EaaApplicationServiceAccessRuleRule {
+    /**
+     * The operator: `==` or `!=`.
+     */
+    operator: pulumi.Input<string>;
+    /**
+     * The condition type.
+     */
+    type: pulumi.Input<string>;
+    /**
+     * The value to compare.
+     */
+    value: pulumi.Input<string>;
+}
+
+export interface EaaApplicationTunnelInternalHost {
+    /**
+     * The internal host.
+     */
+    host?: pulumi.Input<string | undefined>;
+    /**
+     * The port or port range, for example `22` or `80-443`.
+     */
+    portRange?: pulumi.Input<string | undefined>;
+    /**
+     * The protocol type.
+     */
+    protoType?: pulumi.Input<number | undefined>;
+}
+
+export interface EaaApplicationWsfedSettings {
+    /**
+     * WS-Federation attribute mappings.
+     */
+    attrmaps?: pulumi.Input<pulumi.Input<inputs.EaaApplicationWsfedSettingsAttrmap>[] | undefined>;
+    /**
+     * The WS-Federation identity provider.
+     */
+    idp?: pulumi.Input<inputs.EaaApplicationWsfedSettingsIdp | undefined>;
+    /**
+     * The WS-Federation service provider.
+     */
+    sp?: pulumi.Input<inputs.EaaApplicationWsfedSettingsSp | undefined>;
+    /**
+     * The WS-Federation subject.
+     */
+    subject?: pulumi.Input<inputs.EaaApplicationWsfedSettingsSubject | undefined>;
+}
+
+export interface EaaApplicationWsfedSettingsAttrmap {
+    /**
+     * The custom attribute format.
+     */
+    customFmt?: pulumi.Input<string | undefined>;
+    /**
+     * The attribute format.
+     */
+    fmt?: pulumi.Input<string | undefined>;
+    /**
+     * The attribute name.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The attribute rule.
+     */
+    rule?: pulumi.Input<string | undefined>;
+    /**
+     * The attribute source.
+     */
+    src?: pulumi.Input<string | undefined>;
+    /**
+     * The attribute value.
+     */
+    val?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationWsfedSettingsIdp {
+    /**
+     * The identity provider entity ID. The server generates it when it isn't set.
+     */
+    entityId?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the identity provider uses a self-signed certificate.
+     */
+    selfSigned?: pulumi.Input<boolean | undefined>;
+    /**
+     * The signing algorithm.
+     */
+    signAlgo?: pulumi.Input<string | undefined>;
+    /**
+     * The signing certificate. The server generates it when `selfSigned` is true.
+     */
+    signCert?: pulumi.Input<string | undefined>;
+    /**
+     * The signing key, used when `selfSigned` is false. It is never read back.
+     */
+    signKey?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaApplicationWsfedSettingsSp {
+    /**
+     * The destination URL.
+     */
+    dstUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The encryption algorithm.
+     */
+    encrAlgo?: pulumi.Input<string | undefined>;
+    /**
+     * The service provider entity ID.
+     */
+    entityId?: pulumi.Input<string | undefined>;
+    /**
+     * The response binding.
+     */
+    respBind?: pulumi.Input<string | undefined>;
+    /**
+     * The single logout URL.
+     */
+    sloUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The token lifetime in seconds.
+     */
+    tokenLife?: pulumi.Input<number | undefined>;
+}
+
+export interface EaaApplicationWsfedSettingsSubject {
+    /**
+     * The custom subject format.
+     */
+    customFmt?: pulumi.Input<string | undefined>;
+    /**
+     * The subject name ID format.
+     */
+    fmt?: pulumi.Input<string | undefined>;
+    /**
+     * The subject rule.
+     */
+    rule?: pulumi.Input<string | undefined>;
+    /**
+     * The subject source attribute.
+     */
+    src?: pulumi.Input<string | undefined>;
+    /**
+     * The subject value.
+     */
+    val?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCaCertificateApp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCaCertificateCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCaCertificateClientCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCaCertificateIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCaCertificateSamlCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCaCertificateSamlCustomSignCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaConnectorAdvancedSettings {
+    /**
+     * The networks the connector can reach, in CIDR notation, for example `10.0.0.0/16`.
+     */
+    networkInfos: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface EaaCustomAppCertificateApp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCustomAppCertificateCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCustomAppCertificateClientCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCustomAppCertificateDeployStatus {
+    /**
+     * The UUID URL of the logical POP. Null when the logical POP was removed.
+     */
+    logicalPopId?: pulumi.Input<string | undefined>;
+    /**
+     * The region of the POP. Null when the logical POP was removed.
+     */
+    popName?: pulumi.Input<string | undefined>;
+    /**
+     * The deployment status on the POP: `1` (in progress), `2` (completed), or `3` (failed).
+     */
+    status?: pulumi.Input<number | undefined>;
+}
+
+export interface EaaCustomAppCertificateIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCustomAppCertificateSamlCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
+}
+
+export interface EaaCustomAppCertificateSamlCustomSignCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the application or identity provider.
+     */
+    status?: pulumi.Input<number | undefined>;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl?: pulumi.Input<string | undefined>;
 }
 
 export interface EdgeHostNameTimeouts {
@@ -12797,9 +13619,9 @@ export interface GtmPropertyStateChangeNotificationWebhook {
 }
 
 export interface GtmPropertyStaticRrSet {
-    rdatas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    ttl?: pulumi.Input<number | undefined>;
-    type?: pulumi.Input<string | undefined>;
+    rdatas: pulumi.Input<pulumi.Input<string>[]>;
+    ttl: pulumi.Input<number>;
+    type: pulumi.Input<string>;
 }
 
 export interface GtmPropertyTrafficTarget {
@@ -13116,6 +13938,36 @@ export interface IamUserUserNotifications {
      * Products for which the user receives notifications for upgrades.
      */
     upgrades: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface ImagingPolicySetEnvironment {
+    /**
+     * The activations for Delivery Manager environments using this policy set.
+     */
+    activations?: pulumi.Input<pulumi.Input<inputs.ImagingPolicySetEnvironmentActivation>[] | undefined>;
+    /**
+     * Name of the Delivery Manager environment that uniquely identifies it within a workspace.
+     */
+    environmentName?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the Delivery Manager workspace that unifies all resources for your application or service.
+     */
+    workspaceName?: pulumi.Input<string | undefined>;
+}
+
+export interface ImagingPolicySetEnvironmentActivation {
+    /**
+     * The Delivery Manager activation's unique identifier.
+     */
+    activationId?: pulumi.Input<number | undefined>;
+    /**
+     * The network you activate on, either `AKAMAI_STAGING` for an isolated test network that mirrors the final deployment, or `AKAMAI_PRODUCTION` for the public-facing network, handling live traffic for your application or service.
+     */
+    network?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the Delivery Manager workspace that unifies all resources for your application or service.
+     */
+    workspaceName?: pulumi.Input<string | undefined>;
 }
 
 export interface MtlskeystoreClientCertificateAkamaiTimeouts {

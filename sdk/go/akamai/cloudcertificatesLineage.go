@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,7 +23,7 @@ type CloudcertificatesLineage struct {
 	CurrentProduction CloudcertificatesLineageCurrentProductionOutput `pulumi:"currentProduction"`
 	// Generation currently deployed to the staging network. Null if none has been promoted yet.
 	CurrentStaging CloudcertificatesLineageCurrentStagingOutput `pulumi:"currentStaging"`
-	// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+	// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
 	GeoClass pulumi.StringOutput `pulumi:"geoClass"`
 	// Akamai group ID under the contract.
 	GroupId pulumi.IntOutput `pulumi:"groupId"`
@@ -112,7 +112,7 @@ type cloudcertificatesLineageState struct {
 	CurrentProduction *CloudcertificatesLineageCurrentProduction `pulumi:"currentProduction"`
 	// Generation currently deployed to the staging network. Null if none has been promoted yet.
 	CurrentStaging *CloudcertificatesLineageCurrentStaging `pulumi:"currentStaging"`
-	// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+	// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
 	GeoClass *string `pulumi:"geoClass"`
 	// Akamai group ID under the contract.
 	GroupId *int `pulumi:"groupId"`
@@ -157,7 +157,7 @@ type CloudcertificatesLineageState struct {
 	CurrentProduction CloudcertificatesLineageCurrentProductionPtrInput
 	// Generation currently deployed to the staging network. Null if none has been promoted yet.
 	CurrentStaging CloudcertificatesLineageCurrentStagingPtrInput
-	// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+	// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
 	GeoClass pulumi.StringPtrInput
 	// Akamai group ID under the contract.
 	GroupId pulumi.IntPtrInput
@@ -206,7 +206,7 @@ func CloudcertificatesLineageExists(ctx *pulumi.Context,
 type cloudcertificatesLineageArgs struct {
 	// Akamai contract ID to associate with this lineage.
 	ContractId string `pulumi:"contractId"`
-	// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+	// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
 	GeoClass *string `pulumi:"geoClass"`
 	// Akamai group ID under the contract.
 	GroupId int `pulumi:"groupId"`
@@ -228,7 +228,7 @@ type cloudcertificatesLineageArgs struct {
 type CloudcertificatesLineageArgs struct {
 	// Akamai contract ID to associate with this lineage.
 	ContractId pulumi.StringInput
-	// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+	// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
 	GeoClass pulumi.StringPtrInput
 	// Akamai group ID under the contract.
 	GroupId pulumi.IntInput
@@ -357,7 +357,7 @@ func (o CloudcertificatesLineageOutput) CurrentStaging() CloudcertificatesLineag
 	}).(CloudcertificatesLineageCurrentStagingOutput)
 }
 
-// Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+// Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secureNetwork is `ENHANCED_TLS`.
 func (o CloudcertificatesLineageOutput) GeoClass() pulumi.StringOutput {
 	return o.ApplyT(func(v *CloudcertificatesLineage) pulumi.StringOutput { return v.GeoClass }).(pulumi.StringOutput)
 }

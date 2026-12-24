@@ -5,6 +5,7 @@ package com.pulumi.akamai.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -14,6 +15,13 @@ import javax.annotation.Nullable;
 public final class GetDatastreamDatasetFieldsArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetDatastreamDatasetFieldsArgs Empty = new GetDatastreamDatasetFieldsArgs();
+
+    @Import(name="deliveryManagerSupport")
+    private @Nullable Output<Boolean> deliveryManagerSupport;
+
+    public Optional<Output<Boolean>> deliveryManagerSupport() {
+        return Optional.ofNullable(this.deliveryManagerSupport);
+    }
 
     @Import(name="logType")
     private @Nullable Output<String> logType;
@@ -32,6 +40,7 @@ public final class GetDatastreamDatasetFieldsArgs extends com.pulumi.resources.I
     private GetDatastreamDatasetFieldsArgs() {}
 
     private GetDatastreamDatasetFieldsArgs(GetDatastreamDatasetFieldsArgs $) {
+        this.deliveryManagerSupport = $.deliveryManagerSupport;
         this.logType = $.logType;
         this.productId = $.productId;
     }
@@ -52,6 +61,15 @@ public final class GetDatastreamDatasetFieldsArgs extends com.pulumi.resources.I
 
         public Builder(GetDatastreamDatasetFieldsArgs defaults) {
             $ = new GetDatastreamDatasetFieldsArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder deliveryManagerSupport(@Nullable Output<Boolean> deliveryManagerSupport) {
+            $.deliveryManagerSupport = deliveryManagerSupport;
+            return this;
+        }
+
+        public Builder deliveryManagerSupport(Boolean deliveryManagerSupport) {
+            return deliveryManagerSupport(Output.of(deliveryManagerSupport));
         }
 
         public Builder logType(@Nullable Output<String> logType) {

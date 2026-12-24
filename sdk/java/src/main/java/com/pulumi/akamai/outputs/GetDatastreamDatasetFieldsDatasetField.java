@@ -36,6 +36,11 @@ public final class GetDatastreamDatasetFieldsDatasetField {
      * 
      */
     private String datasetFieldName;
+    /**
+     * @return The type of the data set field: `General`, `WebSocket`, or empty if the API omits it. Populated only when `deliveryManagerSupport = true`. A field is a WebSocket field when its type matches `WebSocket` case-insensitively, and a general field otherwise. List a `WebSocket` field in `websocketDatasetFields` of the `akamai.Datastream` resource. A field ID that general and WebSocket logs share is listed once for each type.
+     * 
+     */
+    private String datasetFieldType;
 
     private GetDatastreamDatasetFieldsDatasetField() {}
     /**
@@ -73,6 +78,13 @@ public final class GetDatastreamDatasetFieldsDatasetField {
     public String datasetFieldName() {
         return this.datasetFieldName;
     }
+    /**
+     * @return The type of the data set field: `General`, `WebSocket`, or empty if the API omits it. Populated only when `deliveryManagerSupport = true`. A field is a WebSocket field when its type matches `WebSocket` case-insensitively, and a general field otherwise. List a `WebSocket` field in `websocketDatasetFields` of the `akamai.Datastream` resource. A field ID that general and WebSocket logs share is listed once for each type.
+     * 
+     */
+    public String datasetFieldType() {
+        return this.datasetFieldType;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -88,6 +100,7 @@ public final class GetDatastreamDatasetFieldsDatasetField {
         private Integer datasetFieldId;
         private String datasetFieldJsonKey;
         private String datasetFieldName;
+        private String datasetFieldType;
         public Builder() {}
         public Builder(GetDatastreamDatasetFieldsDatasetField defaults) {
     	      Objects.requireNonNull(defaults);
@@ -96,6 +109,7 @@ public final class GetDatastreamDatasetFieldsDatasetField {
     	      this.datasetFieldId = defaults.datasetFieldId;
     	      this.datasetFieldJsonKey = defaults.datasetFieldJsonKey;
     	      this.datasetFieldName = defaults.datasetFieldName;
+    	      this.datasetFieldType = defaults.datasetFieldType;
         }
 
         @CustomType.Setter
@@ -138,6 +152,14 @@ public final class GetDatastreamDatasetFieldsDatasetField {
             this.datasetFieldName = datasetFieldName;
             return this;
         }
+        @CustomType.Setter
+        public Builder datasetFieldType(String datasetFieldType) {
+            if (datasetFieldType == null) {
+              throw new MissingRequiredPropertyException("GetDatastreamDatasetFieldsDatasetField", "datasetFieldType");
+            }
+            this.datasetFieldType = datasetFieldType;
+            return this;
+        }
         public GetDatastreamDatasetFieldsDatasetField build() {
             final var _resultValue = new GetDatastreamDatasetFieldsDatasetField();
             _resultValue.datasetFieldDescription = datasetFieldDescription;
@@ -145,6 +167,7 @@ public final class GetDatastreamDatasetFieldsDatasetField {
             _resultValue.datasetFieldId = datasetFieldId;
             _resultValue.datasetFieldJsonKey = datasetFieldJsonKey;
             _resultValue.datasetFieldName = datasetFieldName;
+            _resultValue.datasetFieldType = datasetFieldType;
             return _resultValue;
         }
     }

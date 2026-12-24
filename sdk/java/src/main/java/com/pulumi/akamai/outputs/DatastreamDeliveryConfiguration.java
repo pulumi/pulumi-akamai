@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DatastreamDeliveryConfiguration {
     /**
-     * @return A delimiter that you use to separate data set fields in log lines
+     * @return The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
      * 
      */
     private @Nullable String fieldDelimiter;
     /**
-     * @return The format in which logs will be received
+     * @return The format in which logs will be received: `STRUCTURED` or `JSON`.
      * 
      */
     private String format;
@@ -41,14 +41,14 @@ public final class DatastreamDeliveryConfiguration {
 
     private DatastreamDeliveryConfiguration() {}
     /**
-     * @return A delimiter that you use to separate data set fields in log lines
+     * @return The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
      * 
      */
     public Optional<String> fieldDelimiter() {
         return Optional.ofNullable(this.fieldDelimiter);
     }
     /**
-     * @return The format in which logs will be received
+     * @return The format in which logs will be received: `STRUCTURED` or `JSON`.
      * 
      */
     public String format() {
