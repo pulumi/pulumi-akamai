@@ -6,6 +6,7 @@ package com.pulumi.akamai.outputs;
 import com.pulumi.akamai.outputs.GetDatastreamDatasetFieldsDatasetField;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -15,6 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDatastreamDatasetFieldsResult {
     private List<GetDatastreamDatasetFieldsDatasetField> datasetFields;
+    private @Nullable Boolean deliveryManagerSupport;
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
@@ -26,6 +28,9 @@ public final class GetDatastreamDatasetFieldsResult {
     private GetDatastreamDatasetFieldsResult() {}
     public List<GetDatastreamDatasetFieldsDatasetField> datasetFields() {
         return this.datasetFields;
+    }
+    public Optional<Boolean> deliveryManagerSupport() {
+        return Optional.ofNullable(this.deliveryManagerSupport);
     }
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -51,6 +56,7 @@ public final class GetDatastreamDatasetFieldsResult {
     @CustomType.Builder
     public static final class Builder {
         private List<GetDatastreamDatasetFieldsDatasetField> datasetFields;
+        private @Nullable Boolean deliveryManagerSupport;
         private String id;
         private @Nullable String logType;
         private @Nullable String productId;
@@ -58,6 +64,7 @@ public final class GetDatastreamDatasetFieldsResult {
         public Builder(GetDatastreamDatasetFieldsResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.datasetFields = defaults.datasetFields;
+    	      this.deliveryManagerSupport = defaults.deliveryManagerSupport;
     	      this.id = defaults.id;
     	      this.logType = defaults.logType;
     	      this.productId = defaults.productId;
@@ -73,6 +80,12 @@ public final class GetDatastreamDatasetFieldsResult {
         }
         public Builder datasetFields(GetDatastreamDatasetFieldsDatasetField... datasetFields) {
             return datasetFields(List.of(datasetFields));
+        }
+        @CustomType.Setter
+        public Builder deliveryManagerSupport(@Nullable Boolean deliveryManagerSupport) {
+
+            this.deliveryManagerSupport = deliveryManagerSupport;
+            return this;
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -97,6 +110,7 @@ public final class GetDatastreamDatasetFieldsResult {
         public GetDatastreamDatasetFieldsResult build() {
             final var _resultValue = new GetDatastreamDatasetFieldsResult();
             _resultValue.datasetFields = datasetFields;
+            _resultValue.deliveryManagerSupport = deliveryManagerSupport;
             _resultValue.id = id;
             _resultValue.logType = logType;
             _resultValue.productId = productId;

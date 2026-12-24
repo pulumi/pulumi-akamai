@@ -27,7 +27,7 @@ class GetMtlskeystoreClientCertificateResult:
     """
     A collection of values returned by getMtlskeystoreClientCertificate.
     """
-    def __init__(__self__, certificate_id=None, certificate_name=None, created_by=None, created_date=None, current=None, geography=None, include_associated_properties=None, key_algorithm=None, notification_emails=None, previous=None, secure_network=None, signer=None, subject=None, versions=None):
+    def __init__(__self__, certificate_id=None, certificate_name=None, created_by=None, created_date=None, current=None, geography=None, include_associated_properties=None, include_associations=None, key_algorithm=None, notification_emails=None, previous=None, secure_network=None, signer=None, subject=None, versions=None):
         if certificate_id and not isinstance(certificate_id, int):
             raise TypeError("Expected argument 'certificate_id' to be a int")
         pulumi.set(__self__, "certificate_id", certificate_id)
@@ -49,6 +49,9 @@ class GetMtlskeystoreClientCertificateResult:
         if include_associated_properties and not isinstance(include_associated_properties, bool):
             raise TypeError("Expected argument 'include_associated_properties' to be a bool")
         pulumi.set(__self__, "include_associated_properties", include_associated_properties)
+        if include_associations and not isinstance(include_associations, bool):
+            raise TypeError("Expected argument 'include_associations' to be a bool")
+        pulumi.set(__self__, "include_associations", include_associations)
         if key_algorithm and not isinstance(key_algorithm, str):
             raise TypeError("Expected argument 'key_algorithm' to be a str")
         pulumi.set(__self__, "key_algorithm", key_algorithm)
@@ -107,6 +110,11 @@ class GetMtlskeystoreClientCertificateResult:
         return pulumi.get(self, "include_associated_properties")
 
     @_builtins.property
+    @pulumi.getter(name="includeAssociations")
+    def include_associations(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "include_associations")
+
+    @_builtins.property
     @pulumi.getter(name="keyAlgorithm")
     def key_algorithm(self) -> _builtins.str:
         return pulumi.get(self, "key_algorithm")
@@ -155,6 +163,7 @@ class AwaitableGetMtlskeystoreClientCertificateResult(GetMtlskeystoreClientCerti
             current=self.current,
             geography=self.geography,
             include_associated_properties=self.include_associated_properties,
+            include_associations=self.include_associations,
             key_algorithm=self.key_algorithm,
             notification_emails=self.notification_emails,
             previous=self.previous,
@@ -166,6 +175,7 @@ class AwaitableGetMtlskeystoreClientCertificateResult(GetMtlskeystoreClientCerti
 
 def get_mtlskeystore_client_certificate(certificate_id: Optional[_builtins.int] = None,
                                         include_associated_properties: Optional[_builtins.bool] = None,
+                                        include_associations: Optional[_builtins.bool] = None,
                                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMtlskeystoreClientCertificateResult:
     """
     Use this data source to access information about an existing resource.
@@ -173,6 +183,7 @@ def get_mtlskeystore_client_certificate(certificate_id: Optional[_builtins.int] 
     __args__ = dict()
     __args__['certificateId'] = certificate_id
     __args__['includeAssociatedProperties'] = include_associated_properties
+    __args__['includeAssociations'] = include_associations
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('akamai:index/getMtlskeystoreClientCertificate:getMtlskeystoreClientCertificate', __args__, opts=opts, typ=GetMtlskeystoreClientCertificateResult).value
 
@@ -184,6 +195,7 @@ def get_mtlskeystore_client_certificate(certificate_id: Optional[_builtins.int] 
         current=pulumi.get(__ret__, 'current'),
         geography=pulumi.get(__ret__, 'geography'),
         include_associated_properties=pulumi.get(__ret__, 'include_associated_properties'),
+        include_associations=pulumi.get(__ret__, 'include_associations'),
         key_algorithm=pulumi.get(__ret__, 'key_algorithm'),
         notification_emails=pulumi.get(__ret__, 'notification_emails'),
         previous=pulumi.get(__ret__, 'previous'),
@@ -193,6 +205,7 @@ def get_mtlskeystore_client_certificate(certificate_id: Optional[_builtins.int] 
         versions=pulumi.get(__ret__, 'versions'))
 def get_mtlskeystore_client_certificate_output(certificate_id: pulumi.Input[Optional[_builtins.int]] = None,
                                                include_associated_properties: pulumi.Input[Optional[_builtins.bool]] = None,
+                                               include_associations: pulumi.Input[Optional[_builtins.bool]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMtlskeystoreClientCertificateResult]:
     """
     Use this data source to access information about an existing resource.
@@ -200,6 +213,7 @@ def get_mtlskeystore_client_certificate_output(certificate_id: pulumi.Input[Opti
     __args__ = dict()
     __args__['certificateId'] = certificate_id
     __args__['includeAssociatedProperties'] = include_associated_properties
+    __args__['includeAssociations'] = include_associations
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('akamai:index/getMtlskeystoreClientCertificate:getMtlskeystoreClientCertificate', __args__, opts=opts, typ=GetMtlskeystoreClientCertificateResult)
     return __ret__.apply(lambda __response__: GetMtlskeystoreClientCertificateResult(
@@ -210,6 +224,7 @@ def get_mtlskeystore_client_certificate_output(certificate_id: pulumi.Input[Opti
         current=pulumi.get(__response__, 'current'),
         geography=pulumi.get(__response__, 'geography'),
         include_associated_properties=pulumi.get(__response__, 'include_associated_properties'),
+        include_associations=pulumi.get(__response__, 'include_associations'),
         key_algorithm=pulumi.get(__response__, 'key_algorithm'),
         notification_emails=pulumi.get(__response__, 'notification_emails'),
         previous=pulumi.get(__response__, 'previous'),

@@ -3,10 +3,12 @@
 
 package com.pulumi.akamai.outputs;
 
+import com.pulumi.akamai.outputs.GetCloudcertificatesActivationStatusError;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -17,14 +19,12 @@ public final class GetCloudcertificatesActivationStatusResult {
     private String activationStatus;
     private String activationType;
     private String createdBy;
-    private String errorTypes;
+    private List<GetCloudcertificatesActivationStatusError> errors;
     private Integer generationId;
-    private Integer inProgressHostnameCount;
     private Integer lineageId;
     private String modifiedBy;
     private Integer preEmptedBy;
     private String targetEnvironment;
-    private Integer totalHostnameCount;
 
     private GetCloudcertificatesActivationStatusResult() {}
     public String activationCreatedTime() {
@@ -45,14 +45,11 @@ public final class GetCloudcertificatesActivationStatusResult {
     public String createdBy() {
         return this.createdBy;
     }
-    public String errorTypes() {
-        return this.errorTypes;
+    public List<GetCloudcertificatesActivationStatusError> errors() {
+        return this.errors;
     }
     public Integer generationId() {
         return this.generationId;
-    }
-    public Integer inProgressHostnameCount() {
-        return this.inProgressHostnameCount;
     }
     public Integer lineageId() {
         return this.lineageId;
@@ -65,9 +62,6 @@ public final class GetCloudcertificatesActivationStatusResult {
     }
     public String targetEnvironment() {
         return this.targetEnvironment;
-    }
-    public Integer totalHostnameCount() {
-        return this.totalHostnameCount;
     }
 
     public static Builder builder() {
@@ -85,14 +79,12 @@ public final class GetCloudcertificatesActivationStatusResult {
         private String activationStatus;
         private String activationType;
         private String createdBy;
-        private String errorTypes;
+        private List<GetCloudcertificatesActivationStatusError> errors;
         private Integer generationId;
-        private Integer inProgressHostnameCount;
         private Integer lineageId;
         private String modifiedBy;
         private Integer preEmptedBy;
         private String targetEnvironment;
-        private Integer totalHostnameCount;
         public Builder() {}
         public Builder(GetCloudcertificatesActivationStatusResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -102,14 +94,12 @@ public final class GetCloudcertificatesActivationStatusResult {
     	      this.activationStatus = defaults.activationStatus;
     	      this.activationType = defaults.activationType;
     	      this.createdBy = defaults.createdBy;
-    	      this.errorTypes = defaults.errorTypes;
+    	      this.errors = defaults.errors;
     	      this.generationId = defaults.generationId;
-    	      this.inProgressHostnameCount = defaults.inProgressHostnameCount;
     	      this.lineageId = defaults.lineageId;
     	      this.modifiedBy = defaults.modifiedBy;
     	      this.preEmptedBy = defaults.preEmptedBy;
     	      this.targetEnvironment = defaults.targetEnvironment;
-    	      this.totalHostnameCount = defaults.totalHostnameCount;
         }
 
         @CustomType.Setter
@@ -161,12 +151,15 @@ public final class GetCloudcertificatesActivationStatusResult {
             return this;
         }
         @CustomType.Setter
-        public Builder errorTypes(String errorTypes) {
-            if (errorTypes == null) {
-              throw new MissingRequiredPropertyException("GetCloudcertificatesActivationStatusResult", "errorTypes");
+        public Builder errors(List<GetCloudcertificatesActivationStatusError> errors) {
+            if (errors == null) {
+              throw new MissingRequiredPropertyException("GetCloudcertificatesActivationStatusResult", "errors");
             }
-            this.errorTypes = errorTypes;
+            this.errors = errors;
             return this;
+        }
+        public Builder errors(GetCloudcertificatesActivationStatusError... errors) {
+            return errors(List.of(errors));
         }
         @CustomType.Setter
         public Builder generationId(Integer generationId) {
@@ -174,14 +167,6 @@ public final class GetCloudcertificatesActivationStatusResult {
               throw new MissingRequiredPropertyException("GetCloudcertificatesActivationStatusResult", "generationId");
             }
             this.generationId = generationId;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder inProgressHostnameCount(Integer inProgressHostnameCount) {
-            if (inProgressHostnameCount == null) {
-              throw new MissingRequiredPropertyException("GetCloudcertificatesActivationStatusResult", "inProgressHostnameCount");
-            }
-            this.inProgressHostnameCount = inProgressHostnameCount;
             return this;
         }
         @CustomType.Setter
@@ -216,14 +201,6 @@ public final class GetCloudcertificatesActivationStatusResult {
             this.targetEnvironment = targetEnvironment;
             return this;
         }
-        @CustomType.Setter
-        public Builder totalHostnameCount(Integer totalHostnameCount) {
-            if (totalHostnameCount == null) {
-              throw new MissingRequiredPropertyException("GetCloudcertificatesActivationStatusResult", "totalHostnameCount");
-            }
-            this.totalHostnameCount = totalHostnameCount;
-            return this;
-        }
         public GetCloudcertificatesActivationStatusResult build() {
             final var _resultValue = new GetCloudcertificatesActivationStatusResult();
             _resultValue.activationCreatedTime = activationCreatedTime;
@@ -232,14 +209,12 @@ public final class GetCloudcertificatesActivationStatusResult {
             _resultValue.activationStatus = activationStatus;
             _resultValue.activationType = activationType;
             _resultValue.createdBy = createdBy;
-            _resultValue.errorTypes = errorTypes;
+            _resultValue.errors = errors;
             _resultValue.generationId = generationId;
-            _resultValue.inProgressHostnameCount = inProgressHostnameCount;
             _resultValue.lineageId = lineageId;
             _resultValue.modifiedBy = modifiedBy;
             _resultValue.preEmptedBy = preEmptedBy;
             _resultValue.targetEnvironment = targetEnvironment;
-            _resultValue.totalHostnameCount = totalHostnameCount;
             return _resultValue;
         }
     }

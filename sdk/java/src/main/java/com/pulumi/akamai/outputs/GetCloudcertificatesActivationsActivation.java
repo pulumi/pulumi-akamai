@@ -3,10 +3,12 @@
 
 package com.pulumi.akamai.outputs;
 
+import com.pulumi.akamai.outputs.GetCloudcertificatesActivationsActivationError;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -27,7 +29,7 @@ public final class GetCloudcertificatesActivationsActivation {
      */
     private String activationModifiedTime;
     /**
-     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      * 
      */
     private String activationStatus;
@@ -42,20 +44,15 @@ public final class GetCloudcertificatesActivationsActivation {
      */
     private String createdBy;
     /**
-     * @return Error type information when the activation failed, or null otherwise.
+     * @return Errors recorded while processing the activation. Empty when there are none.
      * 
      */
-    private String errorTypes;
+    private List<GetCloudcertificatesActivationsActivationError> errors;
     /**
      * @return The unique identifier of the generation being activated.
      * 
      */
     private Integer generationId;
-    /**
-     * @return The number of hostnames still in progress for this activation, or null if not yet known.
-     * 
-     */
-    private Integer inProgressHostnameCount;
     /**
      * @return The unique identifier of the certificate lineage associated with the activation.
      * 
@@ -76,11 +73,6 @@ public final class GetCloudcertificatesActivationsActivation {
      * 
      */
     private String targetEnvironment;
-    /**
-     * @return The total number of hostnames being deployed as part of this activation, or null if not yet known.
-     * 
-     */
-    private Integer totalHostnameCount;
 
     private GetCloudcertificatesActivationsActivation() {}
     /**
@@ -105,7 +97,7 @@ public final class GetCloudcertificatesActivationsActivation {
         return this.activationModifiedTime;
     }
     /**
-     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      * 
      */
     public String activationStatus() {
@@ -126,11 +118,11 @@ public final class GetCloudcertificatesActivationsActivation {
         return this.createdBy;
     }
     /**
-     * @return Error type information when the activation failed, or null otherwise.
+     * @return Errors recorded while processing the activation. Empty when there are none.
      * 
      */
-    public String errorTypes() {
-        return this.errorTypes;
+    public List<GetCloudcertificatesActivationsActivationError> errors() {
+        return this.errors;
     }
     /**
      * @return The unique identifier of the generation being activated.
@@ -138,13 +130,6 @@ public final class GetCloudcertificatesActivationsActivation {
      */
     public Integer generationId() {
         return this.generationId;
-    }
-    /**
-     * @return The number of hostnames still in progress for this activation, or null if not yet known.
-     * 
-     */
-    public Integer inProgressHostnameCount() {
-        return this.inProgressHostnameCount;
     }
     /**
      * @return The unique identifier of the certificate lineage associated with the activation.
@@ -174,13 +159,6 @@ public final class GetCloudcertificatesActivationsActivation {
     public String targetEnvironment() {
         return this.targetEnvironment;
     }
-    /**
-     * @return The total number of hostnames being deployed as part of this activation, or null if not yet known.
-     * 
-     */
-    public Integer totalHostnameCount() {
-        return this.totalHostnameCount;
-    }
 
     public static Builder builder() {
         return new Builder();
@@ -197,14 +175,12 @@ public final class GetCloudcertificatesActivationsActivation {
         private String activationStatus;
         private String activationType;
         private String createdBy;
-        private String errorTypes;
+        private List<GetCloudcertificatesActivationsActivationError> errors;
         private Integer generationId;
-        private Integer inProgressHostnameCount;
         private Integer lineageId;
         private String modifiedBy;
         private Integer preEmptedBy;
         private String targetEnvironment;
-        private Integer totalHostnameCount;
         public Builder() {}
         public Builder(GetCloudcertificatesActivationsActivation defaults) {
     	      Objects.requireNonNull(defaults);
@@ -214,14 +190,12 @@ public final class GetCloudcertificatesActivationsActivation {
     	      this.activationStatus = defaults.activationStatus;
     	      this.activationType = defaults.activationType;
     	      this.createdBy = defaults.createdBy;
-    	      this.errorTypes = defaults.errorTypes;
+    	      this.errors = defaults.errors;
     	      this.generationId = defaults.generationId;
-    	      this.inProgressHostnameCount = defaults.inProgressHostnameCount;
     	      this.lineageId = defaults.lineageId;
     	      this.modifiedBy = defaults.modifiedBy;
     	      this.preEmptedBy = defaults.preEmptedBy;
     	      this.targetEnvironment = defaults.targetEnvironment;
-    	      this.totalHostnameCount = defaults.totalHostnameCount;
         }
 
         @CustomType.Setter
@@ -273,12 +247,15 @@ public final class GetCloudcertificatesActivationsActivation {
             return this;
         }
         @CustomType.Setter
-        public Builder errorTypes(String errorTypes) {
-            if (errorTypes == null) {
-              throw new MissingRequiredPropertyException("GetCloudcertificatesActivationsActivation", "errorTypes");
+        public Builder errors(List<GetCloudcertificatesActivationsActivationError> errors) {
+            if (errors == null) {
+              throw new MissingRequiredPropertyException("GetCloudcertificatesActivationsActivation", "errors");
             }
-            this.errorTypes = errorTypes;
+            this.errors = errors;
             return this;
+        }
+        public Builder errors(GetCloudcertificatesActivationsActivationError... errors) {
+            return errors(List.of(errors));
         }
         @CustomType.Setter
         public Builder generationId(Integer generationId) {
@@ -286,14 +263,6 @@ public final class GetCloudcertificatesActivationsActivation {
               throw new MissingRequiredPropertyException("GetCloudcertificatesActivationsActivation", "generationId");
             }
             this.generationId = generationId;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder inProgressHostnameCount(Integer inProgressHostnameCount) {
-            if (inProgressHostnameCount == null) {
-              throw new MissingRequiredPropertyException("GetCloudcertificatesActivationsActivation", "inProgressHostnameCount");
-            }
-            this.inProgressHostnameCount = inProgressHostnameCount;
             return this;
         }
         @CustomType.Setter
@@ -328,14 +297,6 @@ public final class GetCloudcertificatesActivationsActivation {
             this.targetEnvironment = targetEnvironment;
             return this;
         }
-        @CustomType.Setter
-        public Builder totalHostnameCount(Integer totalHostnameCount) {
-            if (totalHostnameCount == null) {
-              throw new MissingRequiredPropertyException("GetCloudcertificatesActivationsActivation", "totalHostnameCount");
-            }
-            this.totalHostnameCount = totalHostnameCount;
-            return this;
-        }
         public GetCloudcertificatesActivationsActivation build() {
             final var _resultValue = new GetCloudcertificatesActivationsActivation();
             _resultValue.activationCreatedTime = activationCreatedTime;
@@ -344,14 +305,12 @@ public final class GetCloudcertificatesActivationsActivation {
             _resultValue.activationStatus = activationStatus;
             _resultValue.activationType = activationType;
             _resultValue.createdBy = createdBy;
-            _resultValue.errorTypes = errorTypes;
+            _resultValue.errors = errors;
             _resultValue.generationId = generationId;
-            _resultValue.inProgressHostnameCount = inProgressHostnameCount;
             _resultValue.lineageId = lineageId;
             _resultValue.modifiedBy = modifiedBy;
             _resultValue.preEmptedBy = preEmptedBy;
             _resultValue.targetEnvironment = targetEnvironment;
-            _resultValue.totalHostnameCount = totalHostnameCount;
             return _resultValue;
         }
     }

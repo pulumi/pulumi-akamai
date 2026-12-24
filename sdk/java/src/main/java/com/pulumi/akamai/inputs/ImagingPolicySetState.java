@@ -3,9 +3,11 @@
 
 package com.pulumi.akamai.inputs;
 
+import com.pulumi.akamai.inputs.ImagingPolicySetEnvironmentArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -28,6 +30,21 @@ public final class ImagingPolicySetState extends com.pulumi.resources.ResourceAr
      */
     public Optional<Output<String>> contractId() {
         return Optional.ofNullable(this.contractId);
+    }
+
+    /**
+     * The Delivery Manager environments where this policy set is deployed.
+     * 
+     */
+    @Import(name="environments")
+    private @Nullable Output<List<ImagingPolicySetEnvironmentArgs>> environments;
+
+    /**
+     * @return The Delivery Manager environments where this policy set is deployed.
+     * 
+     */
+    public Optional<Output<List<ImagingPolicySetEnvironmentArgs>>> environments() {
+        return Optional.ofNullable(this.environments);
     }
 
     /**
@@ -79,6 +96,7 @@ public final class ImagingPolicySetState extends com.pulumi.resources.ResourceAr
 
     private ImagingPolicySetState(ImagingPolicySetState $) {
         this.contractId = $.contractId;
+        this.environments = $.environments;
         this.name = $.name;
         this.region = $.region;
         this.type = $.type;
@@ -121,6 +139,37 @@ public final class ImagingPolicySetState extends com.pulumi.resources.ResourceAr
          */
         public Builder contractId(String contractId) {
             return contractId(Output.of(contractId));
+        }
+
+        /**
+         * @param environments The Delivery Manager environments where this policy set is deployed.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder environments(@Nullable Output<List<ImagingPolicySetEnvironmentArgs>> environments) {
+            $.environments = environments;
+            return this;
+        }
+
+        /**
+         * @param environments The Delivery Manager environments where this policy set is deployed.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder environments(List<ImagingPolicySetEnvironmentArgs> environments) {
+            return environments(Output.of(environments));
+        }
+
+        /**
+         * @param environments The Delivery Manager environments where this policy set is deployed.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder environments(ImagingPolicySetEnvironmentArgs... environments) {
+            return environments(List.of(environments));
         }
 
         /**

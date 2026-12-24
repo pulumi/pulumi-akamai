@@ -19,14 +19,6 @@ public final class GetCPSEnrollmentsEnrollmentNetworkConfiguration {
      */
     private List<GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthentication> clientMutualAuthentications;
     /**
-     * @return Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
-     * 
-     * @deprecated Use enableForAllSans instead.
-     * 
-     */
-    @Deprecated
-    private Boolean cloneDnsNames;
-    /**
      * @return TLS versions which are disallowed
      * 
      */
@@ -74,16 +66,6 @@ public final class GetCPSEnrollmentsEnrollmentNetworkConfiguration {
      */
     public List<GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthentication> clientMutualAuthentications() {
         return this.clientMutualAuthentications;
-    }
-    /**
-     * @return Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
-     * 
-     * @deprecated Use enableForAllSans instead.
-     * 
-     */
-    @Deprecated
-    public Boolean cloneDnsNames() {
-        return this.cloneDnsNames;
     }
     /**
      * @return TLS versions which are disallowed
@@ -152,7 +134,6 @@ public final class GetCPSEnrollmentsEnrollmentNetworkConfiguration {
     @CustomType.Builder
     public static final class Builder {
         private List<GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthentication> clientMutualAuthentications;
-        private Boolean cloneDnsNames;
         private List<String> disallowedTlsVersions;
         private List<String> dnsNames;
         private Boolean enableForAllSans;
@@ -165,7 +146,6 @@ public final class GetCPSEnrollmentsEnrollmentNetworkConfiguration {
         public Builder(GetCPSEnrollmentsEnrollmentNetworkConfiguration defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.clientMutualAuthentications = defaults.clientMutualAuthentications;
-    	      this.cloneDnsNames = defaults.cloneDnsNames;
     	      this.disallowedTlsVersions = defaults.disallowedTlsVersions;
     	      this.dnsNames = defaults.dnsNames;
     	      this.enableForAllSans = defaults.enableForAllSans;
@@ -186,14 +166,6 @@ public final class GetCPSEnrollmentsEnrollmentNetworkConfiguration {
         }
         public Builder clientMutualAuthentications(GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthentication... clientMutualAuthentications) {
             return clientMutualAuthentications(List.of(clientMutualAuthentications));
-        }
-        @CustomType.Setter
-        public Builder cloneDnsNames(Boolean cloneDnsNames) {
-            if (cloneDnsNames == null) {
-              throw new MissingRequiredPropertyException("GetCPSEnrollmentsEnrollmentNetworkConfiguration", "cloneDnsNames");
-            }
-            this.cloneDnsNames = cloneDnsNames;
-            return this;
         }
         @CustomType.Setter
         public Builder disallowedTlsVersions(List<String> disallowedTlsVersions) {
@@ -268,7 +240,6 @@ public final class GetCPSEnrollmentsEnrollmentNetworkConfiguration {
         public GetCPSEnrollmentsEnrollmentNetworkConfiguration build() {
             final var _resultValue = new GetCPSEnrollmentsEnrollmentNetworkConfiguration();
             _resultValue.clientMutualAuthentications = clientMutualAuthentications;
-            _resultValue.cloneDnsNames = cloneDnsNames;
             _resultValue.disallowedTlsVersions = disallowedTlsVersions;
             _resultValue.dnsNames = dnsNames;
             _resultValue.enableForAllSans = enableForAllSans;

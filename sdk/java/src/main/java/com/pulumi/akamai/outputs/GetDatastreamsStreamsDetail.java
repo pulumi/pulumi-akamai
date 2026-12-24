@@ -4,8 +4,10 @@
 package com.pulumi.akamai.outputs;
 
 import com.pulumi.akamai.outputs.GetDatastreamsStreamsDetailAppSecConfig;
+import com.pulumi.akamai.outputs.GetDatastreamsStreamsDetailEnvironment;
 import com.pulumi.akamai.outputs.GetDatastreamsStreamsDetailProperty;
 import com.pulumi.akamai.outputs.GetDatastreamsStreamsDetailServiceId;
+import com.pulumi.akamai.outputs.GetDatastreamsStreamsDetailZone;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
@@ -35,6 +37,11 @@ public final class GetDatastreamsStreamsDetail {
      * 
      */
     private String createdDate;
+    /**
+     * @return List of environments associated with the stream. Populated only when `deliveryManagerSupport = true`.
+     * 
+     */
+    private List<GetDatastreamsStreamsDetailEnvironment> environments;
     /**
      * @return Identifies the group where the stream is created.
      * 
@@ -100,6 +107,11 @@ public final class GetDatastreamsStreamsDetail {
      * 
      */
     private Integer streamVersion;
+    /**
+     * @return Edge DNS zones associated with an EDNS stream.
+     * 
+     */
+    private List<GetDatastreamsStreamsDetailZone> zones;
 
     private GetDatastreamsStreamsDetail() {}
     /**
@@ -129,6 +141,13 @@ public final class GetDatastreamsStreamsDetail {
      */
     public String createdDate() {
         return this.createdDate;
+    }
+    /**
+     * @return List of environments associated with the stream. Populated only when `deliveryManagerSupport = true`.
+     * 
+     */
+    public List<GetDatastreamsStreamsDetailEnvironment> environments() {
+        return this.environments;
     }
     /**
      * @return Identifies the group where the stream is created.
@@ -221,6 +240,13 @@ public final class GetDatastreamsStreamsDetail {
     public Integer streamVersion() {
         return this.streamVersion;
     }
+    /**
+     * @return Edge DNS zones associated with an EDNS stream.
+     * 
+     */
+    public List<GetDatastreamsStreamsDetailZone> zones() {
+        return this.zones;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -235,6 +261,7 @@ public final class GetDatastreamsStreamsDetail {
         private String contractId;
         private String createdBy;
         private String createdDate;
+        private List<GetDatastreamsStreamsDetailEnvironment> environments;
         private Integer groupId;
         private String integrationType;
         private Integer latestVersion;
@@ -248,6 +275,7 @@ public final class GetDatastreamsStreamsDetail {
         private String streamName;
         private String streamStatus;
         private Integer streamVersion;
+        private List<GetDatastreamsStreamsDetailZone> zones;
         public Builder() {}
         public Builder(GetDatastreamsStreamsDetail defaults) {
     	      Objects.requireNonNull(defaults);
@@ -255,6 +283,7 @@ public final class GetDatastreamsStreamsDetail {
     	      this.contractId = defaults.contractId;
     	      this.createdBy = defaults.createdBy;
     	      this.createdDate = defaults.createdDate;
+    	      this.environments = defaults.environments;
     	      this.groupId = defaults.groupId;
     	      this.integrationType = defaults.integrationType;
     	      this.latestVersion = defaults.latestVersion;
@@ -268,6 +297,7 @@ public final class GetDatastreamsStreamsDetail {
     	      this.streamName = defaults.streamName;
     	      this.streamStatus = defaults.streamStatus;
     	      this.streamVersion = defaults.streamVersion;
+    	      this.zones = defaults.zones;
         }
 
         @CustomType.Setter
@@ -304,6 +334,17 @@ public final class GetDatastreamsStreamsDetail {
             }
             this.createdDate = createdDate;
             return this;
+        }
+        @CustomType.Setter
+        public Builder environments(List<GetDatastreamsStreamsDetailEnvironment> environments) {
+            if (environments == null) {
+              throw new MissingRequiredPropertyException("GetDatastreamsStreamsDetail", "environments");
+            }
+            this.environments = environments;
+            return this;
+        }
+        public Builder environments(GetDatastreamsStreamsDetailEnvironment... environments) {
+            return environments(List.of(environments));
         }
         @CustomType.Setter
         public Builder groupId(Integer groupId) {
@@ -415,12 +456,24 @@ public final class GetDatastreamsStreamsDetail {
             this.streamVersion = streamVersion;
             return this;
         }
+        @CustomType.Setter
+        public Builder zones(List<GetDatastreamsStreamsDetailZone> zones) {
+            if (zones == null) {
+              throw new MissingRequiredPropertyException("GetDatastreamsStreamsDetail", "zones");
+            }
+            this.zones = zones;
+            return this;
+        }
+        public Builder zones(GetDatastreamsStreamsDetailZone... zones) {
+            return zones(List.of(zones));
+        }
         public GetDatastreamsStreamsDetail build() {
             final var _resultValue = new GetDatastreamsStreamsDetail();
             _resultValue.appSecConfigs = appSecConfigs;
             _resultValue.contractId = contractId;
             _resultValue.createdBy = createdBy;
             _resultValue.createdDate = createdDate;
+            _resultValue.environments = environments;
             _resultValue.groupId = groupId;
             _resultValue.integrationType = integrationType;
             _resultValue.latestVersion = latestVersion;
@@ -434,6 +487,7 @@ public final class GetDatastreamsStreamsDetail {
             _resultValue.streamName = streamName;
             _resultValue.streamStatus = streamStatus;
             _resultValue.streamVersion = streamVersion;
+            _resultValue.zones = zones;
             return _resultValue;
         }
     }

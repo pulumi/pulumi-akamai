@@ -19,7 +19,16 @@ namespace Pulumi.Akamai.Inputs
         public Input<string> Name { get; set; } = null!;
 
         [Input("secret", required: true)]
-        public Input<string> Secret { get; set; } = null!;
+        private Input<string>? _secret;
+        public Input<string>? Secret
+        {
+            get => _secret;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _secret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public DnsZoneTsigKeyArgs()
         {

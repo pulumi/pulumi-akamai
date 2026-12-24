@@ -18,7 +18,7 @@ public final class ClientlistListItem {
      */
     private @Nullable String description;
     /**
-     * @return The item expiration date.
+     * @return The item expiration date in ISO 8601 date-time format, e.g., &#39;2028-09-06T15:58:39.225Z&#39; or &#39;2028-09-06T15:58:39.225+00:00&#39;.
      * 
      */
     private @Nullable String expirationDate;
@@ -52,7 +52,7 @@ public final class ClientlistListItem {
         return Optional.ofNullable(this.description);
     }
     /**
-     * @return The item expiration date.
+     * @return The item expiration date in ISO 8601 date-time format, e.g., &#39;2028-09-06T15:58:39.225Z&#39; or &#39;2028-09-06T15:58:39.225+00:00&#39;.
      * 
      */
     public Optional<String> expirationDate() {

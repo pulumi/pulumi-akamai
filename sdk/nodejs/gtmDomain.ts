@@ -145,7 +145,7 @@ export class GtmDomain extends pulumi.CustomResource {
             resourceInputs["contract"] = args?.contract;
             resourceInputs["defaultErrorPenalty"] = args?.defaultErrorPenalty;
             resourceInputs["defaultSslClientCertificate"] = args?.defaultSslClientCertificate;
-            resourceInputs["defaultSslClientPrivateKey"] = args?.defaultSslClientPrivateKey;
+            resourceInputs["defaultSslClientPrivateKey"] = args?.defaultSslClientPrivateKey ? pulumi.secret(args.defaultSslClientPrivateKey) : undefined;
             resourceInputs["defaultTimeoutPenalty"] = args?.defaultTimeoutPenalty;
             resourceInputs["emailNotificationLists"] = args?.emailNotificationLists;
             resourceInputs["endUserMappingEnabled"] = args?.endUserMappingEnabled;
@@ -180,6 +180,8 @@ export class GtmDomain extends pulumi.CustomResource {
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const aliasOpts = { aliases: [{ type: "akamai:trafficmanagement/gtmDomain:GtmDomain" }] };
         opts = pulumi.mergeOptions(opts, aliasOpts);
+        const secretOpts = { additionalSecretOutputs: ["defaultSslClientPrivateKey"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(GtmDomain.__pulumiType, name, resourceInputs, opts);
     }
 }

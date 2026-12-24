@@ -383,7 +383,7 @@ class ClientlistActivation(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def comments(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def comments(self) -> pulumi.Output[_builtins.str]:
         """
         A brief description for the activation.
         """
@@ -407,7 +407,7 @@ class ClientlistActivation(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="notificationRecipients")
-    def notification_recipients(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+    def notification_recipients(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
         Users to notify via email.
         """
@@ -415,7 +415,7 @@ class ClientlistActivation(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="siebelTicketId")
-    def siebel_ticket_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def siebel_ticket_id(self) -> pulumi.Output[_builtins.str]:
         """
         Identifies the Siebel ticket, if the activation is linked to one.
         """

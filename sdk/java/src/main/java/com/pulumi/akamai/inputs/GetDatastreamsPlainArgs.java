@@ -4,6 +4,7 @@
 package com.pulumi.akamai.inputs;
 
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
@@ -14,6 +15,13 @@ import javax.annotation.Nullable;
 public final class GetDatastreamsPlainArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetDatastreamsPlainArgs Empty = new GetDatastreamsPlainArgs();
+
+    @Import(name="deliveryManagerSupport")
+    private @Nullable Boolean deliveryManagerSupport;
+
+    public Optional<Boolean> deliveryManagerSupport() {
+        return Optional.ofNullable(this.deliveryManagerSupport);
+    }
 
     @Import(name="groupId")
     private @Nullable Integer groupId;
@@ -32,6 +40,7 @@ public final class GetDatastreamsPlainArgs extends com.pulumi.resources.InvokeAr
     private GetDatastreamsPlainArgs() {}
 
     private GetDatastreamsPlainArgs(GetDatastreamsPlainArgs $) {
+        this.deliveryManagerSupport = $.deliveryManagerSupport;
         this.groupId = $.groupId;
         this.logType = $.logType;
     }
@@ -52,6 +61,11 @@ public final class GetDatastreamsPlainArgs extends com.pulumi.resources.InvokeAr
 
         public Builder(GetDatastreamsPlainArgs defaults) {
             $ = new GetDatastreamsPlainArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder deliveryManagerSupport(@Nullable Boolean deliveryManagerSupport) {
+            $.deliveryManagerSupport = deliveryManagerSupport;
+            return this;
         }
 
         public Builder groupId(@Nullable Integer groupId) {

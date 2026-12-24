@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -16,7 +16,7 @@ type ClientlistActivation struct {
 	pulumi.CustomResourceState
 
 	// A brief description for the activation.
-	Comments pulumi.StringPtrOutput `pulumi:"comments"`
+	Comments pulumi.StringOutput `pulumi:"comments"`
 	// The client list unique identifier.
 	ListId pulumi.StringOutput `pulumi:"listId"`
 	// The network environment where you activate your client list: either STAGING or PRODUCTION.
@@ -24,7 +24,7 @@ type ClientlistActivation struct {
 	// Users to notify via email.
 	NotificationRecipients pulumi.StringArrayOutput `pulumi:"notificationRecipients"`
 	// Identifies the Siebel ticket, if the activation is linked to one.
-	SiebelTicketId pulumi.StringPtrOutput `pulumi:"siebelTicketId"`
+	SiebelTicketId pulumi.StringOutput `pulumi:"siebelTicketId"`
 	// The current activation status, either ACTIVE, INACTIVE, MODIFIED, PENDING_ACTIVATION, PENDING_DEACTIVATION, or FAILED.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The client list version.
@@ -232,8 +232,8 @@ func (o ClientlistActivationOutput) ToClientlistActivationOutputWithContext(ctx 
 }
 
 // A brief description for the activation.
-func (o ClientlistActivationOutput) Comments() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ClientlistActivation) pulumi.StringPtrOutput { return v.Comments }).(pulumi.StringPtrOutput)
+func (o ClientlistActivationOutput) Comments() pulumi.StringOutput {
+	return o.ApplyT(func(v *ClientlistActivation) pulumi.StringOutput { return v.Comments }).(pulumi.StringOutput)
 }
 
 // The client list unique identifier.
@@ -252,8 +252,8 @@ func (o ClientlistActivationOutput) NotificationRecipients() pulumi.StringArrayO
 }
 
 // Identifies the Siebel ticket, if the activation is linked to one.
-func (o ClientlistActivationOutput) SiebelTicketId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ClientlistActivation) pulumi.StringPtrOutput { return v.SiebelTicketId }).(pulumi.StringPtrOutput)
+func (o ClientlistActivationOutput) SiebelTicketId() pulumi.StringOutput {
+	return o.ApplyT(func(v *ClientlistActivation) pulumi.StringOutput { return v.SiebelTicketId }).(pulumi.StringOutput)
 }
 
 // The current activation status, either ACTIVE, INACTIVE, MODIFIED, PENDING_ACTIVATION, PENDING_DEACTIVATION, or FAILED.

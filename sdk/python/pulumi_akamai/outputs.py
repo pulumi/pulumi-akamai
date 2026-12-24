@@ -23,6 +23,13 @@ __all__ = [
     'AppsecAdvancedSettingsAsePenaltyBoxQualificationExclusions',
     'AppsecAdvancedSettingsUrlEvasionDefenseRule',
     'AppsecAdvancedSettingsUrlEvasionDefenseRuleCondition',
+    'AppsecBehavioralDdosProfileBypassCondition',
+    'AppsecBehavioralDdosProfileException',
+    'AppsecBehavioralDdosProfileSensitivityOverride',
+    'AppsecBehavioralDdosProfileSuspend',
+    'AppsecClientsideProtectionConfigurationEdgeInjection',
+    'AppsecClientsideProtectionConfigurationEdgeTestParameters',
+    'AppsecClientsideProtectionConfigurationInjectionCriteria',
     'AppsecUrlProtectionPolicyApiDefinition',
     'AppsecUrlProtectionPolicyBypassCondition',
     'AppsecUrlProtectionPolicyHostnamePath',
@@ -36,7 +43,9 @@ __all__ = [
     'CloudAccessKeyNetworkConfiguration',
     'CloudAccessKeyTimeouts',
     'CloudcertificatesActivationProduction',
+    'CloudcertificatesActivationProductionError',
     'CloudcertificatesActivationStaging',
+    'CloudcertificatesActivationStagingError',
     'CloudcertificatesActivationTimeouts',
     'CloudcertificatesLineageCurrentProduction',
     'CloudcertificatesLineageCurrentProductionAlgorithms',
@@ -99,6 +108,43 @@ __all__ = [
     'DnsZoneOutboundZoneTransfer',
     'DnsZoneOutboundZoneTransferTsigKey',
     'DnsZoneTsigKey',
+    'EaaApplicationAdvancedSettingsGenerated',
+    'EaaApplicationAppAuthentication',
+    'EaaApplicationAppAuthenticationAppDirectory',
+    'EaaApplicationAppAuthenticationAppDirectoryAppGroup',
+    'EaaApplicationOidcSettings',
+    'EaaApplicationOidcSettingsOidcClient',
+    'EaaApplicationOidcSettingsOidcClientClaim',
+    'EaaApplicationOidcclient',
+    'EaaApplicationSamlSettings',
+    'EaaApplicationSamlSettingsAttrmap',
+    'EaaApplicationSamlSettingsIdp',
+    'EaaApplicationSamlSettingsSp',
+    'EaaApplicationSamlSettingsSubject',
+    'EaaApplicationServer',
+    'EaaApplicationService',
+    'EaaApplicationServiceAccessRule',
+    'EaaApplicationServiceAccessRuleRule',
+    'EaaApplicationTunnelInternalHost',
+    'EaaApplicationWsfedSettings',
+    'EaaApplicationWsfedSettingsAttrmap',
+    'EaaApplicationWsfedSettingsIdp',
+    'EaaApplicationWsfedSettingsSp',
+    'EaaApplicationWsfedSettingsSubject',
+    'EaaCaCertificateApp',
+    'EaaCaCertificateCertIdp',
+    'EaaCaCertificateClientCertIdp',
+    'EaaCaCertificateIdp',
+    'EaaCaCertificateSamlCertIdp',
+    'EaaCaCertificateSamlCustomSignCertIdp',
+    'EaaConnectorAdvancedSettings',
+    'EaaCustomAppCertificateApp',
+    'EaaCustomAppCertificateCertIdp',
+    'EaaCustomAppCertificateClientCertIdp',
+    'EaaCustomAppCertificateDeployStatus',
+    'EaaCustomAppCertificateIdp',
+    'EaaCustomAppCertificateSamlCertIdp',
+    'EaaCustomAppCertificateSamlCustomSignCertIdp',
     'EdgeHostNameTimeouts',
     'EdgeWorkerTimeouts',
     'EdgeWorkersActivationTimeouts',
@@ -129,6 +175,8 @@ __all__ = [
     'IamApiClientPurgeOptionsCpCodeAccess',
     'IamCidrBlockActions',
     'IamUserUserNotifications',
+    'ImagingPolicySetEnvironment',
+    'ImagingPolicySetEnvironmentActivation',
     'MtlskeystoreClientCertificateAkamaiTimeouts',
     'MtlskeystoreClientCertificateAkamaiVersion',
     'MtlskeystoreClientCertificateAkamaiVersionCertificateBlock',
@@ -183,9 +231,23 @@ __all__ = [
     'GetAppSecIPGeoIpControlResult',
     'GetAppsecAdvancedSettingsUrlEvasionDefenseRuleResult',
     'GetAppsecAdvancedSettingsUrlEvasionDefenseRuleConditionResult',
+    'GetAppsecBehavioralDdosActionsBehavioralDdosActionResult',
+    'GetAppsecBehavioralDdosProfileBypassConditionResult',
+    'GetAppsecBehavioralDdosProfileExceptionResult',
+    'GetAppsecBehavioralDdosProfileSensitivityOverrideResult',
+    'GetAppsecBehavioralDdosProfileSuspendResult',
+    'GetAppsecBehavioralDdosProfilesBehavioralDdosProfileResult',
+    'GetAppsecBehavioralDdosProfilesBehavioralDdosProfileBypassConditionResult',
+    'GetAppsecBehavioralDdosProfilesBehavioralDdosProfileExceptionResult',
+    'GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSensitivityOverrideResult',
+    'GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSuspendResult',
+    'GetAppsecClientsideProtectionConfigurationEdgeInjectionResult',
+    'GetAppsecClientsideProtectionConfigurationEdgeTestParametersResult',
+    'GetAppsecClientsideProtectionConfigurationInjectionCriteriaResult',
     'GetAppsecCustomRulesUsageRuleResult',
     'GetAppsecCustomRulesUsageRulePolicyResult',
     'GetAppsecRapidRulesRapidRuleResult',
+    'GetAppsecScriptBehaviorRulesRuleResult',
     'GetAppsecUrlProtectionPoliciesActionsUrlProtectionPoliciesActionResult',
     'GetAppsecUrlProtectionPoliciesUrlProtectionPolicyResult',
     'GetAppsecUrlProtectionPoliciesUrlProtectionPolicyApiDefinitionResult',
@@ -222,11 +284,16 @@ __all__ = [
     'GetCloudaccessKeyGroupResult',
     'GetCloudaccessKeyNetworkConfigurationResult',
     'GetCloudaccessKeyPropertiesPropertyResult',
+    'GetCloudaccessKeyVersionAssociationsAssociationResult',
+    'GetCloudaccessKeyVersionAssociationsAssociationEnvironmentResult',
+    'GetCloudaccessKeyVersionAssociationsAssociationPropertyResult',
     'GetCloudaccessKeyVersionsAccessKeyVersionResult',
     'GetCloudaccessKeysAccessKeyResult',
     'GetCloudaccessKeysAccessKeyGroupResult',
     'GetCloudaccessKeysAccessKeyNetworkConfigurationResult',
+    'GetCloudcertificatesActivationStatusErrorResult',
     'GetCloudcertificatesActivationsActivationResult',
+    'GetCloudcertificatesActivationsActivationErrorResult',
     'GetCloudcertificatesActivityActivityResult',
     'GetCloudcertificatesArchivedGenerationsGenerationResult',
     'GetCloudcertificatesArchivedGenerationsGenerationAlgorithmsResult',
@@ -335,12 +402,28 @@ __all__ = [
     'GetDatastreamDatasetFieldsDatasetFieldResult',
     'GetDatastreamsStreamsDetailResult',
     'GetDatastreamsStreamsDetailAppSecConfigResult',
+    'GetDatastreamsStreamsDetailEnvironmentResult',
     'GetDatastreamsStreamsDetailPropertyResult',
     'GetDatastreamsStreamsDetailServiceIdResult',
+    'GetDatastreamsStreamsDetailZoneResult',
+    'GetEaaAppCategoriesAppcategoryResult',
+    'GetEaaApplicationsAppResult',
+    'GetEaaConnectorsConnectorResult',
+    'GetEaaIdpsIdpResult',
+    'GetEaaIdpsIdpDirectoryResult',
+    'GetEaaIdpsIdpDirectoryGroupResult',
+    'GetEaaPopsPopResult',
+    'GetEaaTlsCipherSuitesCipherSuiteResult',
     'GetEdgeHostnameEdgeHostnameResult',
+    'GetEdgeHostnameEdgeHostnameDeliveryPolicyResult',
+    'GetEdgeHostnameEdgeHostnameDeliveryPolicyPolicyAttributeResult',
     'GetEdgeHostnameEdgeHostnameUseCaseResult',
     'GetEdgeHostnamesEdgeHostnameResult',
+    'GetEdgeHostnamesEdgeHostnameDeliveryPolicyResult',
+    'GetEdgeHostnamesEdgeHostnameDeliveryPolicyPolicyAttributeResult',
     'GetEdgeHostnamesEdgeHostnameUseCaseResult',
+    'GetEdgeworkersEnvironmentEdgeworkerLocationsLocationResult',
+    'GetEdgeworkersEnvironmentsEnvironmentResult',
     'GetGroupsGroupResult',
     'GetGtmAsmapAssignmentResult',
     'GetGtmAsmapDefaultDatacenterResult',
@@ -520,6 +603,9 @@ __all__ = [
     'GetImagingPolicyVideoPolicyVariableEnumOptionResult',
     'GetMtlskeystoreAccountCaCertificatesCertificateResult',
     'GetMtlskeystoreClientCertificateCurrentResult',
+    'GetMtlskeystoreClientCertificateCurrentAssociationsResult',
+    'GetMtlskeystoreClientCertificateCurrentAssociationsEnvironmentResult',
+    'GetMtlskeystoreClientCertificateCurrentAssociationsPropertyResult',
     'GetMtlskeystoreClientCertificateCurrentCertificateBlockResult',
     'GetMtlskeystoreClientCertificateCurrentCsrBlockResult',
     'GetMtlskeystoreClientCertificateCurrentPropertyResult',
@@ -527,6 +613,9 @@ __all__ = [
     'GetMtlskeystoreClientCertificateCurrentValidationErrorResult',
     'GetMtlskeystoreClientCertificateCurrentValidationWarningResult',
     'GetMtlskeystoreClientCertificatePreviousResult',
+    'GetMtlskeystoreClientCertificatePreviousAssociationsResult',
+    'GetMtlskeystoreClientCertificatePreviousAssociationsEnvironmentResult',
+    'GetMtlskeystoreClientCertificatePreviousAssociationsPropertyResult',
     'GetMtlskeystoreClientCertificatePreviousCertificateBlockResult',
     'GetMtlskeystoreClientCertificatePreviousCsrBlockResult',
     'GetMtlskeystoreClientCertificatePreviousPropertyResult',
@@ -534,6 +623,9 @@ __all__ = [
     'GetMtlskeystoreClientCertificatePreviousValidationErrorResult',
     'GetMtlskeystoreClientCertificatePreviousValidationWarningResult',
     'GetMtlskeystoreClientCertificateVersionResult',
+    'GetMtlskeystoreClientCertificateVersionAssociationsResult',
+    'GetMtlskeystoreClientCertificateVersionAssociationsEnvironmentResult',
+    'GetMtlskeystoreClientCertificateVersionAssociationsPropertyResult',
     'GetMtlskeystoreClientCertificateVersionCertificateBlockResult',
     'GetMtlskeystoreClientCertificateVersionCsrBlockResult',
     'GetMtlskeystoreClientCertificateVersionPropertyResult',
@@ -541,6 +633,7 @@ __all__ = [
     'GetMtlskeystoreClientCertificateVersionValidationErrorResult',
     'GetMtlskeystoreClientCertificateVersionValidationWarningResult',
     'GetMtlskeystoreClientCertificatesCertificateResult',
+    'GetMtlskeystoreClientCertificatesCertificateVersionResult',
     'GetMtlstruststoreCaSetActivationsActivationResult',
     'GetMtlstruststoreCaSetActivitiesActivityResult',
     'GetMtlstruststoreCaSetAssociationsEnrollmentResult',
@@ -1312,6 +1405,476 @@ class AppsecAdvancedSettingsUrlEvasionDefenseRuleCondition(dict):
 
 
 @pulumi.output_type
+class AppsecBehavioralDdosProfileBypassCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "checkIps":
+            suggest = "check_ips"
+        elif key == "nameWildcard":
+            suggest = "name_wildcard"
+        elif key == "positiveMatch":
+            suggest = "positive_match"
+        elif key == "valueCaseSensitive":
+            suggest = "value_case_sensitive"
+        elif key == "valueWildcard":
+            suggest = "value_wildcard"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppsecBehavioralDdosProfileBypassCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppsecBehavioralDdosProfileBypassCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppsecBehavioralDdosProfileBypassCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 check_ips: Optional[_builtins.str] = None,
+                 index: Optional[_builtins.int] = None,
+                 name_wildcard: Optional[_builtins.bool] = None,
+                 names: Optional[Sequence[_builtins.str]] = None,
+                 positive_match: Optional[_builtins.bool] = None,
+                 value_case_sensitive: Optional[_builtins.bool] = None,
+                 value_wildcard: Optional[_builtins.bool] = None,
+                 values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str type: Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+        :param _builtins.str check_ips: Which IP to check for NetworkListCondition (e.g., connecting, xff).
+        :param _builtins.int index: Position of this condition in the list.
+        :param _builtins.bool name_wildcard: Whether to use wildcard matching for names.
+        :param Sequence[_builtins.str] names: List of names to match (e.g., header names).
+        :param _builtins.bool positive_match: Whether this is a positive match (true) or negative match (false).
+        :param _builtins.bool value_case_sensitive: Whether value matching is case sensitive.
+        :param _builtins.bool value_wildcard: Whether to use wildcard matching for values.
+        :param Sequence[_builtins.str] values: List of values to match.
+        """
+        pulumi.set(__self__, "type", type)
+        if check_ips is not None:
+            pulumi.set(__self__, "check_ips", check_ips)
+        if index is not None:
+            pulumi.set(__self__, "index", index)
+        if name_wildcard is not None:
+            pulumi.set(__self__, "name_wildcard", name_wildcard)
+        if names is not None:
+            pulumi.set(__self__, "names", names)
+        if positive_match is not None:
+            pulumi.set(__self__, "positive_match", positive_match)
+        if value_case_sensitive is not None:
+            pulumi.set(__self__, "value_case_sensitive", value_case_sensitive)
+        if value_wildcard is not None:
+            pulumi.set(__self__, "value_wildcard", value_wildcard)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="checkIps")
+    def check_ips(self) -> Optional[_builtins.str]:
+        """
+        Which IP to check for NetworkListCondition (e.g., connecting, xff).
+        """
+        return pulumi.get(self, "check_ips")
+
+    @_builtins.property
+    @pulumi.getter
+    def index(self) -> Optional[_builtins.int]:
+        """
+        Position of this condition in the list.
+        """
+        return pulumi.get(self, "index")
+
+    @_builtins.property
+    @pulumi.getter(name="nameWildcard")
+    def name_wildcard(self) -> Optional[_builtins.bool]:
+        """
+        Whether to use wildcard matching for names.
+        """
+        return pulumi.get(self, "name_wildcard")
+
+    @_builtins.property
+    @pulumi.getter
+    def names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of names to match (e.g., header names).
+        """
+        return pulumi.get(self, "names")
+
+    @_builtins.property
+    @pulumi.getter(name="positiveMatch")
+    def positive_match(self) -> Optional[_builtins.bool]:
+        """
+        Whether this is a positive match (true) or negative match (false).
+        """
+        return pulumi.get(self, "positive_match")
+
+    @_builtins.property
+    @pulumi.getter(name="valueCaseSensitive")
+    def value_case_sensitive(self) -> Optional[_builtins.bool]:
+        """
+        Whether value matching is case sensitive.
+        """
+        return pulumi.get(self, "value_case_sensitive")
+
+    @_builtins.property
+    @pulumi.getter(name="valueWildcard")
+    def value_wildcard(self) -> Optional[_builtins.bool]:
+        """
+        Whether to use wildcard matching for values.
+        """
+        return pulumi.get(self, "value_wildcard")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of values to match.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class AppsecBehavioralDdosProfileException(dict):
+    def __init__(__self__, *,
+                 hosts: Optional[Sequence[_builtins.str]] = None,
+                 paths: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] hosts: List of hostnames to exclude.
+        :param Sequence[_builtins.str] paths: List of paths to exclude.
+        """
+        if hosts is not None:
+            pulumi.set(__self__, "hosts", hosts)
+        if paths is not None:
+            pulumi.set(__self__, "paths", paths)
+
+    @_builtins.property
+    @pulumi.getter
+    def hosts(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of hostnames to exclude.
+        """
+        return pulumi.get(self, "hosts")
+
+    @_builtins.property
+    @pulumi.getter
+    def paths(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of paths to exclude.
+        """
+        return pulumi.get(self, "paths")
+
+
+@pulumi.output_type
+class AppsecBehavioralDdosProfileSensitivityOverride(dict):
+    def __init__(__self__, *,
+                 host: _builtins.str,
+                 sensitivity: _builtins.str,
+                 path: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str host: Hostname for the sensitivity override.
+        :param _builtins.str sensitivity: Sensitivity level override (CONSERVATIVE, MODERATE, STRICT).
+        :param _builtins.str path: Path for the sensitivity override.
+        """
+        pulumi.set(__self__, "host", host)
+        pulumi.set(__self__, "sensitivity", sensitivity)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> _builtins.str:
+        """
+        Hostname for the sensitivity override.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def sensitivity(self) -> _builtins.str:
+        """
+        Sensitivity level override (CONSERVATIVE, MODERATE, STRICT).
+        """
+        return pulumi.get(self, "sensitivity")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> Optional[_builtins.str]:
+        """
+        Path for the sensitivity override.
+        """
+        return pulumi.get(self, "path")
+
+
+@pulumi.output_type
+class AppsecBehavioralDdosProfileSuspend(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromDate":
+            suggest = "from_date"
+        elif key == "toDate":
+            suggest = "to_date"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppsecBehavioralDdosProfileSuspend. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppsecBehavioralDdosProfileSuspend.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppsecBehavioralDdosProfileSuspend.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 from_date: _builtins.str,
+                 hostnames: Sequence[_builtins.str],
+                 to_date: _builtins.str):
+        """
+        :param _builtins.str from_date: Start of the suspension window (ISO-8601 string, e.g. 2026-09-07T01:01:15Z).
+        :param Sequence[_builtins.str] hostnames: List of hostnames to suspend.
+        :param _builtins.str to_date: End of the suspension window (ISO-8601 string, e.g. 2026-10-21T01:01:15Z).
+        """
+        pulumi.set(__self__, "from_date", from_date)
+        pulumi.set(__self__, "hostnames", hostnames)
+        pulumi.set(__self__, "to_date", to_date)
+
+    @_builtins.property
+    @pulumi.getter(name="fromDate")
+    def from_date(self) -> _builtins.str:
+        """
+        Start of the suspension window (ISO-8601 string, e.g. 2026-09-07T01:01:15Z).
+        """
+        return pulumi.get(self, "from_date")
+
+    @_builtins.property
+    @pulumi.getter
+    def hostnames(self) -> Sequence[_builtins.str]:
+        """
+        List of hostnames to suspend.
+        """
+        return pulumi.get(self, "hostnames")
+
+    @_builtins.property
+    @pulumi.getter(name="toDate")
+    def to_date(self) -> _builtins.str:
+        """
+        End of the suspension window (ISO-8601 string, e.g. 2026-10-21T01:01:15Z).
+        """
+        return pulumi.get(self, "to_date")
+
+
+@pulumi.output_type
+class AppsecClientsideProtectionConfigurationEdgeInjection(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "loadScriptAsync":
+            suggest = "load_script_async"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppsecClientsideProtectionConfigurationEdgeInjection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppsecClientsideProtectionConfigurationEdgeInjection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppsecClientsideProtectionConfigurationEdgeInjection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 load_script_async: _builtins.bool):
+        """
+        :param _builtins.bool load_script_async: Whether to load the protection script asynchronously.
+        """
+        pulumi.set(__self__, "load_script_async", load_script_async)
+
+    @_builtins.property
+    @pulumi.getter(name="loadScriptAsync")
+    def load_script_async(self) -> _builtins.bool:
+        """
+        Whether to load the protection script asynchronously.
+        """
+        return pulumi.get(self, "load_script_async")
+
+
+@pulumi.output_type
+class AppsecClientsideProtectionConfigurationEdgeTestParameters(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "disableInjectionKey":
+            suggest = "disable_injection_key"
+        elif key == "disableInjectionValue":
+            suggest = "disable_injection_value"
+        elif key == "forceInjectionKey":
+            suggest = "force_injection_key"
+        elif key == "forceInjectionValue":
+            suggest = "force_injection_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppsecClientsideProtectionConfigurationEdgeTestParameters. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppsecClientsideProtectionConfigurationEdgeTestParameters.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppsecClientsideProtectionConfigurationEdgeTestParameters.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 disable_injection_key: _builtins.str,
+                 disable_injection_value: _builtins.str,
+                 force_injection_key: _builtins.str,
+                 force_injection_value: _builtins.str):
+        """
+        :param _builtins.str disable_injection_key: Query string key used to disable script injection.
+        :param _builtins.str disable_injection_value: Query string value used to disable script injection.
+        :param _builtins.str force_injection_key: Query string key used to force script injection.
+        :param _builtins.str force_injection_value: Query string value used to force script injection.
+        """
+        pulumi.set(__self__, "disable_injection_key", disable_injection_key)
+        pulumi.set(__self__, "disable_injection_value", disable_injection_value)
+        pulumi.set(__self__, "force_injection_key", force_injection_key)
+        pulumi.set(__self__, "force_injection_value", force_injection_value)
+
+    @_builtins.property
+    @pulumi.getter(name="disableInjectionKey")
+    def disable_injection_key(self) -> _builtins.str:
+        """
+        Query string key used to disable script injection.
+        """
+        return pulumi.get(self, "disable_injection_key")
+
+    @_builtins.property
+    @pulumi.getter(name="disableInjectionValue")
+    def disable_injection_value(self) -> _builtins.str:
+        """
+        Query string value used to disable script injection.
+        """
+        return pulumi.get(self, "disable_injection_value")
+
+    @_builtins.property
+    @pulumi.getter(name="forceInjectionKey")
+    def force_injection_key(self) -> _builtins.str:
+        """
+        Query string key used to force script injection.
+        """
+        return pulumi.get(self, "force_injection_key")
+
+    @_builtins.property
+    @pulumi.getter(name="forceInjectionValue")
+    def force_injection_value(self) -> _builtins.str:
+        """
+        Query string value used to force script injection.
+        """
+        return pulumi.get(self, "force_injection_value")
+
+
+@pulumi.output_type
+class AppsecClientsideProtectionConfigurationInjectionCriteria(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "injectionPercent":
+            suggest = "injection_percent"
+        elif key == "injectionPathExcludes":
+            suggest = "injection_path_excludes"
+        elif key == "injectionPathIncludes":
+            suggest = "injection_path_includes"
+        elif key == "injectionPolicy":
+            suggest = "injection_policy"
+        elif key == "scriptTagAttributes":
+            suggest = "script_tag_attributes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AppsecClientsideProtectionConfigurationInjectionCriteria. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AppsecClientsideProtectionConfigurationInjectionCriteria.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AppsecClientsideProtectionConfigurationInjectionCriteria.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 injection_percent: _builtins.int,
+                 injection_path_excludes: Optional[_builtins.str] = None,
+                 injection_path_includes: Optional[_builtins.str] = None,
+                 injection_policy: Optional[_builtins.str] = None,
+                 script_tag_attributes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.int injection_percent: Percentage of requests that receive script injection (0-100).
+        :param _builtins.str injection_path_excludes: Paths where script injection is disabled.
+        :param _builtins.str injection_path_includes: Paths where script injection is enabled.
+        :param _builtins.str injection_policy: Controls where in the page the script is injected.
+        :param Sequence[_builtins.str] script_tag_attributes: Custom HTML attributes to add to the injected script tag.
+        """
+        pulumi.set(__self__, "injection_percent", injection_percent)
+        if injection_path_excludes is not None:
+            pulumi.set(__self__, "injection_path_excludes", injection_path_excludes)
+        if injection_path_includes is not None:
+            pulumi.set(__self__, "injection_path_includes", injection_path_includes)
+        if injection_policy is not None:
+            pulumi.set(__self__, "injection_policy", injection_policy)
+        if script_tag_attributes is not None:
+            pulumi.set(__self__, "script_tag_attributes", script_tag_attributes)
+
+    @_builtins.property
+    @pulumi.getter(name="injectionPercent")
+    def injection_percent(self) -> _builtins.int:
+        """
+        Percentage of requests that receive script injection (0-100).
+        """
+        return pulumi.get(self, "injection_percent")
+
+    @_builtins.property
+    @pulumi.getter(name="injectionPathExcludes")
+    def injection_path_excludes(self) -> Optional[_builtins.str]:
+        """
+        Paths where script injection is disabled.
+        """
+        return pulumi.get(self, "injection_path_excludes")
+
+    @_builtins.property
+    @pulumi.getter(name="injectionPathIncludes")
+    def injection_path_includes(self) -> Optional[_builtins.str]:
+        """
+        Paths where script injection is enabled.
+        """
+        return pulumi.get(self, "injection_path_includes")
+
+    @_builtins.property
+    @pulumi.getter(name="injectionPolicy")
+    def injection_policy(self) -> Optional[_builtins.str]:
+        """
+        Controls where in the page the script is injected.
+        """
+        return pulumi.get(self, "injection_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="scriptTagAttributes")
+    def script_tag_attributes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Custom HTML attributes to add to the injected script tag.
+        """
+        return pulumi.get(self, "script_tag_attributes")
+
+
+@pulumi.output_type
 class AppsecUrlProtectionPolicyApiDefinition(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1788,7 +2351,7 @@ class ClientlistListItem(dict):
                  values: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str description: A description of the item.
-        :param _builtins.str expiration_date: The item expiration date.
+        :param _builtins.str expiration_date: The item expiration date in ISO 8601 date-time format, e.g., '2028-09-06T15:58:39.225Z' or '2028-09-06T15:58:39.225+00:00'.
         :param _builtins.str key: Key of the item (e.g. request header name). Applicable only for REQUEST_HEADER_NAME_VALUE list type.
         :param Sequence[_builtins.str] tags: The item tags.
         :param _builtins.str value: Value of the item (e.g. IP address, AS Number, GEO, domain, TLS fingerprint, file hash, user ID). Not applicable for REQUEST_HEADER_NAME_VALUE list type.
@@ -1819,7 +2382,7 @@ class ClientlistListItem(dict):
     @pulumi.getter(name="expirationDate")
     def expiration_date(self) -> Optional[_builtins.str]:
         """
-        The item expiration date.
+        The item expiration date in ISO 8601 date-time format, e.g., '2028-09-06T15:58:39.225Z' or '2028-09-06T15:58:39.225+00:00'.
         """
         return pulumi.get(self, "expiration_date")
 
@@ -2141,18 +2704,12 @@ class CloudcertificatesActivationProduction(dict):
             suggest = "activation_type"
         elif key == "createdBy":
             suggest = "created_by"
-        elif key == "errorTypes":
-            suggest = "error_types"
         elif key == "generationId":
             suggest = "generation_id"
-        elif key == "inProgressHostnameCount":
-            suggest = "in_progress_hostname_count"
         elif key == "modifiedBy":
             suggest = "modified_by"
         elif key == "preEmptedBy":
             suggest = "pre_empted_by"
-        elif key == "totalHostnameCount":
-            suggest = "total_hostname_count"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in CloudcertificatesActivationProduction. Access the value via the '{suggest}' property getter instead.")
@@ -2172,25 +2729,21 @@ class CloudcertificatesActivationProduction(dict):
                  activation_status: Optional[_builtins.str] = None,
                  activation_type: Optional[_builtins.str] = None,
                  created_by: Optional[_builtins.str] = None,
-                 error_types: Optional[_builtins.str] = None,
+                 errors: Optional[Sequence['outputs.CloudcertificatesActivationProductionError']] = None,
                  generation_id: Optional[_builtins.int] = None,
-                 in_progress_hostname_count: Optional[_builtins.int] = None,
                  modified_by: Optional[_builtins.str] = None,
-                 pre_empted_by: Optional[_builtins.int] = None,
-                 total_hostname_count: Optional[_builtins.int] = None):
+                 pre_empted_by: Optional[_builtins.int] = None):
         """
         :param _builtins.str activation_created_time: The time the activation request was created.
         :param _builtins.int activation_id: Unique identifier of the activation request.
         :param _builtins.str activation_modified_time: The time the activation request was last modified.
-        :param _builtins.str activation_status: The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+        :param _builtins.str activation_status: The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
         :param _builtins.str activation_type: The type of the activation operation. Always `PROMOTE` for this resource.
         :param _builtins.str created_by: The user who created the activation request.
-        :param _builtins.str error_types: Error type information when the activation failed, or null otherwise.
+        :param Sequence['CloudcertificatesActivationProductionErrorArgs'] errors: Errors recorded while processing the activation. Empty when there are none.
         :param _builtins.int generation_id: Unique identifier of the generation actually tracked as active on the PRODUCTION network.
-        :param _builtins.int in_progress_hostname_count: The number of hostnames still in progress for this activation, or null if not yet known.
         :param _builtins.str modified_by: The user who last modified the activation request.
         :param _builtins.int pre_empted_by: The activation request that pre-empted (superseded) this one, or null if this activation was not pre-empted.
-        :param _builtins.int total_hostname_count: The total number of hostnames being deployed as part of this activation, or null if not yet known.
         """
         if activation_created_time is not None:
             pulumi.set(__self__, "activation_created_time", activation_created_time)
@@ -2204,18 +2757,14 @@ class CloudcertificatesActivationProduction(dict):
             pulumi.set(__self__, "activation_type", activation_type)
         if created_by is not None:
             pulumi.set(__self__, "created_by", created_by)
-        if error_types is not None:
-            pulumi.set(__self__, "error_types", error_types)
+        if errors is not None:
+            pulumi.set(__self__, "errors", errors)
         if generation_id is not None:
             pulumi.set(__self__, "generation_id", generation_id)
-        if in_progress_hostname_count is not None:
-            pulumi.set(__self__, "in_progress_hostname_count", in_progress_hostname_count)
         if modified_by is not None:
             pulumi.set(__self__, "modified_by", modified_by)
         if pre_empted_by is not None:
             pulumi.set(__self__, "pre_empted_by", pre_empted_by)
-        if total_hostname_count is not None:
-            pulumi.set(__self__, "total_hostname_count", total_hostname_count)
 
     @_builtins.property
     @pulumi.getter(name="activationCreatedTime")
@@ -2245,7 +2794,7 @@ class CloudcertificatesActivationProduction(dict):
     @pulumi.getter(name="activationStatus")
     def activation_status(self) -> Optional[_builtins.str]:
         """
-        The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+        The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
         """
         return pulumi.get(self, "activation_status")
 
@@ -2266,12 +2815,12 @@ class CloudcertificatesActivationProduction(dict):
         return pulumi.get(self, "created_by")
 
     @_builtins.property
-    @pulumi.getter(name="errorTypes")
-    def error_types(self) -> Optional[_builtins.str]:
+    @pulumi.getter
+    def errors(self) -> Optional[Sequence['outputs.CloudcertificatesActivationProductionError']]:
         """
-        Error type information when the activation failed, or null otherwise.
+        Errors recorded while processing the activation. Empty when there are none.
         """
-        return pulumi.get(self, "error_types")
+        return pulumi.get(self, "errors")
 
     @_builtins.property
     @pulumi.getter(name="generationId")
@@ -2280,14 +2829,6 @@ class CloudcertificatesActivationProduction(dict):
         Unique identifier of the generation actually tracked as active on the PRODUCTION network.
         """
         return pulumi.get(self, "generation_id")
-
-    @_builtins.property
-    @pulumi.getter(name="inProgressHostnameCount")
-    def in_progress_hostname_count(self) -> Optional[_builtins.int]:
-        """
-        The number of hostnames still in progress for this activation, or null if not yet known.
-        """
-        return pulumi.get(self, "in_progress_hostname_count")
 
     @_builtins.property
     @pulumi.getter(name="modifiedBy")
@@ -2305,13 +2846,36 @@ class CloudcertificatesActivationProduction(dict):
         """
         return pulumi.get(self, "pre_empted_by")
 
+
+@pulumi.output_type
+class CloudcertificatesActivationProductionError(dict):
+    def __init__(__self__, *,
+                 message: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str message: Error message information when the activation failed.
+        :param _builtins.str type: Error type information when the activation failed.
+        """
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
     @_builtins.property
-    @pulumi.getter(name="totalHostnameCount")
-    def total_hostname_count(self) -> Optional[_builtins.int]:
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
         """
-        The total number of hostnames being deployed as part of this activation, or null if not yet known.
+        Error message information when the activation failed.
         """
-        return pulumi.get(self, "total_hostname_count")
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Error type information when the activation failed.
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type
@@ -2331,18 +2895,12 @@ class CloudcertificatesActivationStaging(dict):
             suggest = "activation_type"
         elif key == "createdBy":
             suggest = "created_by"
-        elif key == "errorTypes":
-            suggest = "error_types"
         elif key == "generationId":
             suggest = "generation_id"
-        elif key == "inProgressHostnameCount":
-            suggest = "in_progress_hostname_count"
         elif key == "modifiedBy":
             suggest = "modified_by"
         elif key == "preEmptedBy":
             suggest = "pre_empted_by"
-        elif key == "totalHostnameCount":
-            suggest = "total_hostname_count"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in CloudcertificatesActivationStaging. Access the value via the '{suggest}' property getter instead.")
@@ -2362,25 +2920,21 @@ class CloudcertificatesActivationStaging(dict):
                  activation_status: Optional[_builtins.str] = None,
                  activation_type: Optional[_builtins.str] = None,
                  created_by: Optional[_builtins.str] = None,
-                 error_types: Optional[_builtins.str] = None,
+                 errors: Optional[Sequence['outputs.CloudcertificatesActivationStagingError']] = None,
                  generation_id: Optional[_builtins.int] = None,
-                 in_progress_hostname_count: Optional[_builtins.int] = None,
                  modified_by: Optional[_builtins.str] = None,
-                 pre_empted_by: Optional[_builtins.int] = None,
-                 total_hostname_count: Optional[_builtins.int] = None):
+                 pre_empted_by: Optional[_builtins.int] = None):
         """
         :param _builtins.str activation_created_time: The time the activation request was created.
         :param _builtins.int activation_id: Unique identifier of the activation request.
         :param _builtins.str activation_modified_time: The time the activation request was last modified.
-        :param _builtins.str activation_status: The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+        :param _builtins.str activation_status: The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
         :param _builtins.str activation_type: The type of the activation operation. Always `PROMOTE` for this resource.
         :param _builtins.str created_by: The user who created the activation request.
-        :param _builtins.str error_types: Error type information when the activation failed, or null otherwise.
+        :param Sequence['CloudcertificatesActivationStagingErrorArgs'] errors: Errors recorded while processing the activation. Empty when there are none.
         :param _builtins.int generation_id: Unique identifier of the generation actually tracked as active on the STAGING network.
-        :param _builtins.int in_progress_hostname_count: The number of hostnames still in progress for this activation, or null if not yet known.
         :param _builtins.str modified_by: The user who last modified the activation request.
         :param _builtins.int pre_empted_by: The activation request that pre-empted (superseded) this one, or null if this activation was not pre-empted.
-        :param _builtins.int total_hostname_count: The total number of hostnames being deployed as part of this activation, or null if not yet known.
         """
         if activation_created_time is not None:
             pulumi.set(__self__, "activation_created_time", activation_created_time)
@@ -2394,18 +2948,14 @@ class CloudcertificatesActivationStaging(dict):
             pulumi.set(__self__, "activation_type", activation_type)
         if created_by is not None:
             pulumi.set(__self__, "created_by", created_by)
-        if error_types is not None:
-            pulumi.set(__self__, "error_types", error_types)
+        if errors is not None:
+            pulumi.set(__self__, "errors", errors)
         if generation_id is not None:
             pulumi.set(__self__, "generation_id", generation_id)
-        if in_progress_hostname_count is not None:
-            pulumi.set(__self__, "in_progress_hostname_count", in_progress_hostname_count)
         if modified_by is not None:
             pulumi.set(__self__, "modified_by", modified_by)
         if pre_empted_by is not None:
             pulumi.set(__self__, "pre_empted_by", pre_empted_by)
-        if total_hostname_count is not None:
-            pulumi.set(__self__, "total_hostname_count", total_hostname_count)
 
     @_builtins.property
     @pulumi.getter(name="activationCreatedTime")
@@ -2435,7 +2985,7 @@ class CloudcertificatesActivationStaging(dict):
     @pulumi.getter(name="activationStatus")
     def activation_status(self) -> Optional[_builtins.str]:
         """
-        The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+        The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
         """
         return pulumi.get(self, "activation_status")
 
@@ -2456,12 +3006,12 @@ class CloudcertificatesActivationStaging(dict):
         return pulumi.get(self, "created_by")
 
     @_builtins.property
-    @pulumi.getter(name="errorTypes")
-    def error_types(self) -> Optional[_builtins.str]:
+    @pulumi.getter
+    def errors(self) -> Optional[Sequence['outputs.CloudcertificatesActivationStagingError']]:
         """
-        Error type information when the activation failed, or null otherwise.
+        Errors recorded while processing the activation. Empty when there are none.
         """
-        return pulumi.get(self, "error_types")
+        return pulumi.get(self, "errors")
 
     @_builtins.property
     @pulumi.getter(name="generationId")
@@ -2470,14 +3020,6 @@ class CloudcertificatesActivationStaging(dict):
         Unique identifier of the generation actually tracked as active on the STAGING network.
         """
         return pulumi.get(self, "generation_id")
-
-    @_builtins.property
-    @pulumi.getter(name="inProgressHostnameCount")
-    def in_progress_hostname_count(self) -> Optional[_builtins.int]:
-        """
-        The number of hostnames still in progress for this activation, or null if not yet known.
-        """
-        return pulumi.get(self, "in_progress_hostname_count")
 
     @_builtins.property
     @pulumi.getter(name="modifiedBy")
@@ -2495,13 +3037,36 @@ class CloudcertificatesActivationStaging(dict):
         """
         return pulumi.get(self, "pre_empted_by")
 
+
+@pulumi.output_type
+class CloudcertificatesActivationStagingError(dict):
+    def __init__(__self__, *,
+                 message: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str message: Error message information when the activation failed.
+        :param _builtins.str type: Error type information when the activation failed.
+        """
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
     @_builtins.property
-    @pulumi.getter(name="totalHostnameCount")
-    def total_hostname_count(self) -> Optional[_builtins.int]:
+    @pulumi.getter
+    def message(self) -> Optional[_builtins.str]:
         """
-        The total number of hostnames being deployed as part of this activation, or null if not yet known.
+        Error message information when the activation failed.
         """
-        return pulumi.get(self, "total_hostname_count")
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Error type information when the activation failed.
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type
@@ -5662,8 +6227,6 @@ class CpsDvEnrollmentNetworkConfiguration(dict):
         suggest = None
         if key == "clientMutualAuthentication":
             suggest = "client_mutual_authentication"
-        elif key == "cloneDnsNames":
-            suggest = "clone_dns_names"
         elif key == "disallowedTlsVersions":
             suggest = "disallowed_tls_versions"
         elif key == "dnsNames":
@@ -5693,7 +6256,6 @@ class CpsDvEnrollmentNetworkConfiguration(dict):
     def __init__(__self__, *,
                  geography: _builtins.str,
                  client_mutual_authentication: Optional['outputs.CpsDvEnrollmentNetworkConfigurationClientMutualAuthentication'] = None,
-                 clone_dns_names: Optional[_builtins.bool] = None,
                  disallowed_tls_versions: Optional[Sequence[_builtins.str]] = None,
                  dns_names: Optional[Sequence[_builtins.str]] = None,
                  enable_for_all_sans: Optional[_builtins.bool] = None,
@@ -5704,10 +6266,9 @@ class CpsDvEnrollmentNetworkConfiguration(dict):
         """
         :param _builtins.str geography: Geography type used for enrollment
         :param 'CpsDvEnrollmentNetworkConfigurationClientMutualAuthenticationArgs' client_mutual_authentication: The trust chain configuration used for client mutual authentication
-        :param _builtins.bool clone_dns_names: Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
         :param Sequence[_builtins.str] disallowed_tls_versions: TLS versions which are disallowed
-        :param Sequence[_builtins.str] dns_names: Explicit DNS names for traffic direction when enable_for_all_sans or clone_dns_names is false.
-        :param _builtins.bool enable_for_all_sans: When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated clone_dns_names attribute. Cannot be used together with clone_dns_names.
+        :param Sequence[_builtins.str] dns_names: Explicit DNS names for traffic direction when enable_for_all_sans is false.
+        :param _builtins.bool enable_for_all_sans: When true (default), traffic is directed using all SANs listed in the enrollment.
         :param _builtins.str must_have_ciphers: Mandatory Ciphers which are included for enrollment. Default is 'ak-akamai-2020q1'
         :param _builtins.str ocsp_stapling: Enable OCSP stapling. Default is 'on'
         :param _builtins.str preferred_ciphers: Preferred Ciphers which are included for enrollment. Default is 'ak-akamai-2020q1'
@@ -5716,8 +6277,6 @@ class CpsDvEnrollmentNetworkConfiguration(dict):
         pulumi.set(__self__, "geography", geography)
         if client_mutual_authentication is not None:
             pulumi.set(__self__, "client_mutual_authentication", client_mutual_authentication)
-        if clone_dns_names is not None:
-            pulumi.set(__self__, "clone_dns_names", clone_dns_names)
         if disallowed_tls_versions is not None:
             pulumi.set(__self__, "disallowed_tls_versions", disallowed_tls_versions)
         if dns_names is not None:
@@ -5750,15 +6309,6 @@ class CpsDvEnrollmentNetworkConfiguration(dict):
         return pulumi.get(self, "client_mutual_authentication")
 
     @_builtins.property
-    @pulumi.getter(name="cloneDnsNames")
-    @_utilities.deprecated("""Use enable_for_all_sans instead.""")
-    def clone_dns_names(self) -> Optional[_builtins.bool]:
-        """
-        Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-        """
-        return pulumi.get(self, "clone_dns_names")
-
-    @_builtins.property
     @pulumi.getter(name="disallowedTlsVersions")
     def disallowed_tls_versions(self) -> Optional[Sequence[_builtins.str]]:
         """
@@ -5770,7 +6320,7 @@ class CpsDvEnrollmentNetworkConfiguration(dict):
     @pulumi.getter(name="dnsNames")
     def dns_names(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Explicit DNS names for traffic direction when enable_for_all_sans or clone_dns_names is false.
+        Explicit DNS names for traffic direction when enable_for_all_sans is false.
         """
         return pulumi.get(self, "dns_names")
 
@@ -5778,7 +6328,7 @@ class CpsDvEnrollmentNetworkConfiguration(dict):
     @pulumi.getter(name="enableForAllSans")
     def enable_for_all_sans(self) -> Optional[_builtins.bool]:
         """
-        When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated clone_dns_names attribute. Cannot be used together with clone_dns_names.
+        When true (default), traffic is directed using all SANs listed in the enrollment.
         """
         return pulumi.get(self, "enable_for_all_sans")
 
@@ -6476,8 +7026,6 @@ class CpsThirdPartyEnrollmentNetworkConfiguration(dict):
         suggest = None
         if key == "clientMutualAuthentication":
             suggest = "client_mutual_authentication"
-        elif key == "cloneDnsNames":
-            suggest = "clone_dns_names"
         elif key == "disallowedTlsVersions":
             suggest = "disallowed_tls_versions"
         elif key == "dnsNames":
@@ -6507,7 +7055,6 @@ class CpsThirdPartyEnrollmentNetworkConfiguration(dict):
     def __init__(__self__, *,
                  geography: _builtins.str,
                  client_mutual_authentication: Optional['outputs.CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthentication'] = None,
-                 clone_dns_names: Optional[_builtins.bool] = None,
                  disallowed_tls_versions: Optional[Sequence[_builtins.str]] = None,
                  dns_names: Optional[Sequence[_builtins.str]] = None,
                  enable_for_all_sans: Optional[_builtins.bool] = None,
@@ -6518,10 +7065,9 @@ class CpsThirdPartyEnrollmentNetworkConfiguration(dict):
         """
         :param _builtins.str geography: Geography type used for enrollment
         :param 'CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthenticationArgs' client_mutual_authentication: The trust chain configuration used for client mutual authentication
-        :param _builtins.bool clone_dns_names: Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
         :param Sequence[_builtins.str] disallowed_tls_versions: TLS versions which are disallowed
-        :param Sequence[_builtins.str] dns_names: Explicit DNS names for traffic direction when enable_for_all_sans or clone_dns_names is false.
-        :param _builtins.bool enable_for_all_sans: When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated clone_dns_names attribute. Cannot be used together with clone_dns_names.
+        :param Sequence[_builtins.str] dns_names: Explicit DNS names for traffic direction when enable_for_all_sans is false.
+        :param _builtins.bool enable_for_all_sans: When true (default), traffic is directed using all SANs listed in the enrollment.
         :param _builtins.str must_have_ciphers: Mandatory Ciphers which are included for enrollment. Default is 'ak-akamai-2020q1'
         :param _builtins.str ocsp_stapling: Enable OCSP stapling. Default is 'on'
         :param _builtins.str preferred_ciphers: Preferred Ciphers which are included for enrollment. Default is 'ak-akamai-2020q1'
@@ -6530,8 +7076,6 @@ class CpsThirdPartyEnrollmentNetworkConfiguration(dict):
         pulumi.set(__self__, "geography", geography)
         if client_mutual_authentication is not None:
             pulumi.set(__self__, "client_mutual_authentication", client_mutual_authentication)
-        if clone_dns_names is not None:
-            pulumi.set(__self__, "clone_dns_names", clone_dns_names)
         if disallowed_tls_versions is not None:
             pulumi.set(__self__, "disallowed_tls_versions", disallowed_tls_versions)
         if dns_names is not None:
@@ -6564,15 +7108,6 @@ class CpsThirdPartyEnrollmentNetworkConfiguration(dict):
         return pulumi.get(self, "client_mutual_authentication")
 
     @_builtins.property
-    @pulumi.getter(name="cloneDnsNames")
-    @_utilities.deprecated("""Use enable_for_all_sans instead.""")
-    def clone_dns_names(self) -> Optional[_builtins.bool]:
-        """
-        Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-        """
-        return pulumi.get(self, "clone_dns_names")
-
-    @_builtins.property
     @pulumi.getter(name="disallowedTlsVersions")
     def disallowed_tls_versions(self) -> Optional[Sequence[_builtins.str]]:
         """
@@ -6584,7 +7119,7 @@ class CpsThirdPartyEnrollmentNetworkConfiguration(dict):
     @pulumi.getter(name="dnsNames")
     def dns_names(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Explicit DNS names for traffic direction when enable_for_all_sans or clone_dns_names is false.
+        Explicit DNS names for traffic direction when enable_for_all_sans is false.
         """
         return pulumi.get(self, "dns_names")
 
@@ -6592,7 +7127,7 @@ class CpsThirdPartyEnrollmentNetworkConfiguration(dict):
     @pulumi.getter(name="enableForAllSans")
     def enable_for_all_sans(self) -> Optional[_builtins.bool]:
         """
-        When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated clone_dns_names attribute. Cannot be used together with clone_dns_names.
+        When true (default), traffic is directed using all SANs listed in the enrollment.
         """
         return pulumi.get(self, "enable_for_all_sans")
 
@@ -7250,9 +7785,9 @@ class DatastreamDeliveryConfiguration(dict):
                  upload_file_prefix: Optional[_builtins.str] = None,
                  upload_file_suffix: Optional[_builtins.str] = None):
         """
-        :param _builtins.str format: The format in which logs will be received
+        :param _builtins.str format: The format in which logs will be received: `STRUCTURED` or `JSON`.
         :param 'DatastreamDeliveryConfigurationFrequencyArgs' frequency: The frequency of collecting logs from each uploader and sending these logs to a destination
-        :param _builtins.str field_delimiter: A delimiter that you use to separate data set fields in log lines
+        :param _builtins.str field_delimiter: The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
         :param _builtins.str upload_file_prefix: The prefix of the log file sent to a destination. Applies only to file-based connectors such as S3 and Azure. Not used by HTTP-based connectors.
         :param _builtins.str upload_file_suffix: The suffix of the log file sent to a destination. Applies only to file-based connectors such as S3 and Azure. Not used by HTTP-based connectors.
         """
@@ -7269,7 +7804,7 @@ class DatastreamDeliveryConfiguration(dict):
     @pulumi.getter
     def format(self) -> _builtins.str:
         """
-        The format in which logs will be received
+        The format in which logs will be received: `STRUCTURED` or `JSON`.
         """
         return pulumi.get(self, "format")
 
@@ -7285,7 +7820,7 @@ class DatastreamDeliveryConfiguration(dict):
     @pulumi.getter(name="fieldDelimiter")
     def field_delimiter(self) -> Optional[_builtins.str]:
         """
-        A delimiter that you use to separate data set fields in log lines
+        The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
         """
         return pulumi.get(self, "field_delimiter")
 
@@ -9101,6 +9636,2611 @@ class DnsZoneTsigKey(dict):
 
 
 @pulumi.output_type
+class EaaApplicationAdvancedSettingsGenerated(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "edgeCookieKey":
+            suggest = "edge_cookie_key"
+        elif key == "g2oKey":
+            suggest = "g2o_key"
+        elif key == "g2oNonce":
+            suggest = "g2o_nonce"
+        elif key == "slaObjectUrl":
+            suggest = "sla_object_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationAdvancedSettingsGenerated. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationAdvancedSettingsGenerated.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationAdvancedSettingsGenerated.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 edge_cookie_key: Optional[_builtins.str] = None,
+                 g2o_key: Optional[_builtins.str] = None,
+                 g2o_nonce: Optional[_builtins.str] = None,
+                 sla_object_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str edge_cookie_key: The edge authentication cookie key.
+        :param _builtins.str g2o_key: The G2O key.
+        :param _builtins.str g2o_nonce: The G2O nonce.
+        :param _builtins.str sla_object_url: The SLA object URL.
+        """
+        if edge_cookie_key is not None:
+            pulumi.set(__self__, "edge_cookie_key", edge_cookie_key)
+        if g2o_key is not None:
+            pulumi.set(__self__, "g2o_key", g2o_key)
+        if g2o_nonce is not None:
+            pulumi.set(__self__, "g2o_nonce", g2o_nonce)
+        if sla_object_url is not None:
+            pulumi.set(__self__, "sla_object_url", sla_object_url)
+
+    @_builtins.property
+    @pulumi.getter(name="edgeCookieKey")
+    def edge_cookie_key(self) -> Optional[_builtins.str]:
+        """
+        The edge authentication cookie key.
+        """
+        return pulumi.get(self, "edge_cookie_key")
+
+    @_builtins.property
+    @pulumi.getter(name="g2oKey")
+    def g2o_key(self) -> Optional[_builtins.str]:
+        """
+        The G2O key.
+        """
+        return pulumi.get(self, "g2o_key")
+
+    @_builtins.property
+    @pulumi.getter(name="g2oNonce")
+    def g2o_nonce(self) -> Optional[_builtins.str]:
+        """
+        The G2O nonce.
+        """
+        return pulumi.get(self, "g2o_nonce")
+
+    @_builtins.property
+    @pulumi.getter(name="slaObjectUrl")
+    def sla_object_url(self) -> Optional[_builtins.str]:
+        """
+        The SLA object URL.
+        """
+        return pulumi.get(self, "sla_object_url")
+
+
+@pulumi.output_type
+class EaaApplicationAppAuthentication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "appDirectories":
+            suggest = "app_directories"
+        elif key == "appIdp":
+            suggest = "app_idp"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationAppAuthentication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationAppAuthentication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationAppAuthentication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 app_directories: Optional[Sequence['outputs.EaaApplicationAppAuthenticationAppDirectory']] = None,
+                 app_idp: Optional[_builtins.str] = None):
+        """
+        :param Sequence['EaaApplicationAppAuthenticationAppDirectoryArgs'] app_directories: The directories of the identity provider assigned to the application.
+        :param _builtins.str app_idp: The name of the identity provider.
+        """
+        if app_directories is not None:
+            pulumi.set(__self__, "app_directories", app_directories)
+        if app_idp is not None:
+            pulumi.set(__self__, "app_idp", app_idp)
+
+    @_builtins.property
+    @pulumi.getter(name="appDirectories")
+    def app_directories(self) -> Optional[Sequence['outputs.EaaApplicationAppAuthenticationAppDirectory']]:
+        """
+        The directories of the identity provider assigned to the application.
+        """
+        return pulumi.get(self, "app_directories")
+
+    @_builtins.property
+    @pulumi.getter(name="appIdp")
+    def app_idp(self) -> Optional[_builtins.str]:
+        """
+        The name of the identity provider.
+        """
+        return pulumi.get(self, "app_idp")
+
+
+@pulumi.output_type
+class EaaApplicationAppAuthenticationAppDirectory(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "appGroups":
+            suggest = "app_groups"
+        elif key == "enableMfa":
+            suggest = "enable_mfa"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationAppAuthenticationAppDirectory. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationAppAuthenticationAppDirectory.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationAppAuthenticationAppDirectory.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 app_groups: Optional[Sequence['outputs.EaaApplicationAppAuthenticationAppDirectoryAppGroup']] = None,
+                 enable_mfa: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the directory.
+        :param Sequence['EaaApplicationAppAuthenticationAppDirectoryAppGroupArgs'] app_groups: The groups of the directory assigned to the application. When it's empty, all groups of the directory are assigned with `enable_mfa` `inherit`.
+        :param _builtins.str enable_mfa: Whether multi-factor authentication is enforced: `inherit`, `enable` or `disable`.
+        """
+        pulumi.set(__self__, "name", name)
+        if app_groups is not None:
+            pulumi.set(__self__, "app_groups", app_groups)
+        if enable_mfa is not None:
+            pulumi.set(__self__, "enable_mfa", enable_mfa)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the directory.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="appGroups")
+    def app_groups(self) -> Optional[Sequence['outputs.EaaApplicationAppAuthenticationAppDirectoryAppGroup']]:
+        """
+        The groups of the directory assigned to the application. When it's empty, all groups of the directory are assigned with `enable_mfa` `inherit`.
+        """
+        return pulumi.get(self, "app_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="enableMfa")
+    def enable_mfa(self) -> Optional[_builtins.str]:
+        """
+        Whether multi-factor authentication is enforced: `inherit`, `enable` or `disable`.
+        """
+        return pulumi.get(self, "enable_mfa")
+
+
+@pulumi.output_type
+class EaaApplicationAppAuthenticationAppDirectoryAppGroup(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "enableMfa":
+            suggest = "enable_mfa"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationAppAuthenticationAppDirectoryAppGroup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationAppAuthenticationAppDirectoryAppGroup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationAppAuthenticationAppDirectoryAppGroup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 enable_mfa: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the group.
+        :param _builtins.str enable_mfa: Whether multi-factor authentication is enforced: `inherit`, `enable` or `disable`.
+        """
+        pulumi.set(__self__, "name", name)
+        if enable_mfa is not None:
+            pulumi.set(__self__, "enable_mfa", enable_mfa)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the group.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="enableMfa")
+    def enable_mfa(self) -> Optional[_builtins.str]:
+        """
+        Whether multi-factor authentication is enforced: `inherit`, `enable` or `disable`.
+        """
+        return pulumi.get(self, "enable_mfa")
+
+
+@pulumi.output_type
+class EaaApplicationOidcSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authorizationEndpoint":
+            suggest = "authorization_endpoint"
+        elif key == "certsUri":
+            suggest = "certs_uri"
+        elif key == "checkSessionIframe":
+            suggest = "check_session_iframe"
+        elif key == "discoveryUrl":
+            suggest = "discovery_url"
+        elif key == "endSessionEndpoint":
+            suggest = "end_session_endpoint"
+        elif key == "jwksUri":
+            suggest = "jwks_uri"
+        elif key == "oidcClients":
+            suggest = "oidc_clients"
+        elif key == "openidMetadata":
+            suggest = "openid_metadata"
+        elif key == "tokenEndpoint":
+            suggest = "token_endpoint"
+        elif key == "userinfoEndpoint":
+            suggest = "userinfo_endpoint"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationOidcSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationOidcSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationOidcSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 authorization_endpoint: Optional[_builtins.str] = None,
+                 certs_uri: Optional[_builtins.str] = None,
+                 check_session_iframe: Optional[_builtins.str] = None,
+                 discovery_url: Optional[_builtins.str] = None,
+                 end_session_endpoint: Optional[_builtins.str] = None,
+                 jwks_uri: Optional[_builtins.str] = None,
+                 oidc_clients: Optional[Sequence['outputs.EaaApplicationOidcSettingsOidcClient']] = None,
+                 openid_metadata: Optional[_builtins.str] = None,
+                 token_endpoint: Optional[_builtins.str] = None,
+                 userinfo_endpoint: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str authorization_endpoint: The authorization endpoint URL. The server generates it from the identity provider.
+        :param _builtins.str certs_uri: The certificates URI. The server generates it from the identity provider.
+        :param _builtins.str check_session_iframe: The check session iframe URL. The server generates it from the identity provider.
+        :param _builtins.str discovery_url: The discovery URL. The server generates it from the identity provider.
+        :param _builtins.str end_session_endpoint: The end session endpoint URL. The server generates it from the identity provider.
+        :param _builtins.str jwks_uri: The JSON Web Key Set URI. The server generates it from the identity provider.
+        :param Sequence['EaaApplicationOidcSettingsOidcClientArgs'] oidc_clients: OpenID Connect client configurations. They have no effect.
+        :param _builtins.str openid_metadata: The OpenID metadata URL. The server generates it from the identity provider.
+        :param _builtins.str token_endpoint: The token endpoint URL. The server generates it from the identity provider.
+        :param _builtins.str userinfo_endpoint: The user info endpoint URL. The server generates it from the identity provider.
+        """
+        if authorization_endpoint is not None:
+            pulumi.set(__self__, "authorization_endpoint", authorization_endpoint)
+        if certs_uri is not None:
+            pulumi.set(__self__, "certs_uri", certs_uri)
+        if check_session_iframe is not None:
+            pulumi.set(__self__, "check_session_iframe", check_session_iframe)
+        if discovery_url is not None:
+            pulumi.set(__self__, "discovery_url", discovery_url)
+        if end_session_endpoint is not None:
+            pulumi.set(__self__, "end_session_endpoint", end_session_endpoint)
+        if jwks_uri is not None:
+            pulumi.set(__self__, "jwks_uri", jwks_uri)
+        if oidc_clients is not None:
+            pulumi.set(__self__, "oidc_clients", oidc_clients)
+        if openid_metadata is not None:
+            pulumi.set(__self__, "openid_metadata", openid_metadata)
+        if token_endpoint is not None:
+            pulumi.set(__self__, "token_endpoint", token_endpoint)
+        if userinfo_endpoint is not None:
+            pulumi.set(__self__, "userinfo_endpoint", userinfo_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationEndpoint")
+    def authorization_endpoint(self) -> Optional[_builtins.str]:
+        """
+        The authorization endpoint URL. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "authorization_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="certsUri")
+    def certs_uri(self) -> Optional[_builtins.str]:
+        """
+        The certificates URI. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "certs_uri")
+
+    @_builtins.property
+    @pulumi.getter(name="checkSessionIframe")
+    def check_session_iframe(self) -> Optional[_builtins.str]:
+        """
+        The check session iframe URL. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "check_session_iframe")
+
+    @_builtins.property
+    @pulumi.getter(name="discoveryUrl")
+    def discovery_url(self) -> Optional[_builtins.str]:
+        """
+        The discovery URL. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "discovery_url")
+
+    @_builtins.property
+    @pulumi.getter(name="endSessionEndpoint")
+    def end_session_endpoint(self) -> Optional[_builtins.str]:
+        """
+        The end session endpoint URL. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "end_session_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="jwksUri")
+    def jwks_uri(self) -> Optional[_builtins.str]:
+        """
+        The JSON Web Key Set URI. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "jwks_uri")
+
+    @_builtins.property
+    @pulumi.getter(name="oidcClients")
+    @_utilities.deprecated("""This block has no effect: the EAA API manages OpenID Connect clients separately. Use the computed oidcclients attribute to see the application's clients.""")
+    def oidc_clients(self) -> Optional[Sequence['outputs.EaaApplicationOidcSettingsOidcClient']]:
+        """
+        OpenID Connect client configurations. They have no effect.
+        """
+        return pulumi.get(self, "oidc_clients")
+
+    @_builtins.property
+    @pulumi.getter(name="openidMetadata")
+    def openid_metadata(self) -> Optional[_builtins.str]:
+        """
+        The OpenID metadata URL. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "openid_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpoint")
+    def token_endpoint(self) -> Optional[_builtins.str]:
+        """
+        The token endpoint URL. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "token_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="userinfoEndpoint")
+    def userinfo_endpoint(self) -> Optional[_builtins.str]:
+        """
+        The user info endpoint URL. The server generates it from the identity provider.
+        """
+        return pulumi.get(self, "userinfo_endpoint")
+
+
+@pulumi.output_type
+class EaaApplicationOidcSettingsOidcClient(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "clientName":
+            suggest = "client_name"
+        elif key == "implicitGrant":
+            suggest = "implicit_grant"
+        elif key == "javascriptOrigins":
+            suggest = "javascript_origins"
+        elif key == "logoutSessionRequired":
+            suggest = "logout_session_required"
+        elif key == "logoutUrl":
+            suggest = "logout_url"
+        elif key == "postLogoutRedirectUris":
+            suggest = "post_logout_redirect_uris"
+        elif key == "redirectUris":
+            suggest = "redirect_uris"
+        elif key == "responseTypes":
+            suggest = "response_types"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationOidcSettingsOidcClient. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationOidcSettingsOidcClient.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationOidcSettingsOidcClient.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 claims: Optional[Sequence['outputs.EaaApplicationOidcSettingsOidcClientClaim']] = None,
+                 client_id: Optional[_builtins.str] = None,
+                 client_name: Optional[_builtins.str] = None,
+                 implicit_grant: Optional[_builtins.bool] = None,
+                 javascript_origins: Optional[Sequence[_builtins.str]] = None,
+                 logout_session_required: Optional[_builtins.bool] = None,
+                 logout_url: Optional[_builtins.str] = None,
+                 metadata: Optional[_builtins.str] = None,
+                 post_logout_redirect_uris: Optional[Sequence[_builtins.str]] = None,
+                 redirect_uris: Optional[Sequence[_builtins.str]] = None,
+                 response_types: Optional[Sequence[_builtins.str]] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param Sequence['EaaApplicationOidcSettingsOidcClientClaimArgs'] claims: The claims of the client.
+        :param _builtins.str client_id: The client ID.
+        :param _builtins.str client_name: The client name.
+        :param _builtins.bool implicit_grant: Whether the implicit grant is enabled.
+        :param Sequence[_builtins.str] javascript_origins: The JavaScript origins.
+        :param _builtins.bool logout_session_required: Whether the logout session is required.
+        :param _builtins.str logout_url: The logout URL.
+        :param _builtins.str metadata: The client metadata.
+        :param Sequence[_builtins.str] post_logout_redirect_uris: The post-logout redirect URIs.
+        :param Sequence[_builtins.str] redirect_uris: The redirect URIs.
+        :param Sequence[_builtins.str] response_types: The response types.
+        :param _builtins.str type: The client type.
+        """
+        if claims is not None:
+            pulumi.set(__self__, "claims", claims)
+        if client_id is not None:
+            pulumi.set(__self__, "client_id", client_id)
+        if client_name is not None:
+            pulumi.set(__self__, "client_name", client_name)
+        if implicit_grant is not None:
+            pulumi.set(__self__, "implicit_grant", implicit_grant)
+        if javascript_origins is not None:
+            pulumi.set(__self__, "javascript_origins", javascript_origins)
+        if logout_session_required is not None:
+            pulumi.set(__self__, "logout_session_required", logout_session_required)
+        if logout_url is not None:
+            pulumi.set(__self__, "logout_url", logout_url)
+        if metadata is not None:
+            pulumi.set(__self__, "metadata", metadata)
+        if post_logout_redirect_uris is not None:
+            pulumi.set(__self__, "post_logout_redirect_uris", post_logout_redirect_uris)
+        if redirect_uris is not None:
+            pulumi.set(__self__, "redirect_uris", redirect_uris)
+        if response_types is not None:
+            pulumi.set(__self__, "response_types", response_types)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def claims(self) -> Optional[Sequence['outputs.EaaApplicationOidcSettingsOidcClientClaim']]:
+        """
+        The claims of the client.
+        """
+        return pulumi.get(self, "claims")
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> Optional[_builtins.str]:
+        """
+        The client ID.
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientName")
+    def client_name(self) -> Optional[_builtins.str]:
+        """
+        The client name.
+        """
+        return pulumi.get(self, "client_name")
+
+    @_builtins.property
+    @pulumi.getter(name="implicitGrant")
+    def implicit_grant(self) -> Optional[_builtins.bool]:
+        """
+        Whether the implicit grant is enabled.
+        """
+        return pulumi.get(self, "implicit_grant")
+
+    @_builtins.property
+    @pulumi.getter(name="javascriptOrigins")
+    def javascript_origins(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The JavaScript origins.
+        """
+        return pulumi.get(self, "javascript_origins")
+
+    @_builtins.property
+    @pulumi.getter(name="logoutSessionRequired")
+    def logout_session_required(self) -> Optional[_builtins.bool]:
+        """
+        Whether the logout session is required.
+        """
+        return pulumi.get(self, "logout_session_required")
+
+    @_builtins.property
+    @pulumi.getter(name="logoutUrl")
+    def logout_url(self) -> Optional[_builtins.str]:
+        """
+        The logout URL.
+        """
+        return pulumi.get(self, "logout_url")
+
+    @_builtins.property
+    @pulumi.getter
+    def metadata(self) -> Optional[_builtins.str]:
+        """
+        The client metadata.
+        """
+        return pulumi.get(self, "metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="postLogoutRedirectUris")
+    def post_logout_redirect_uris(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The post-logout redirect URIs.
+        """
+        return pulumi.get(self, "post_logout_redirect_uris")
+
+    @_builtins.property
+    @pulumi.getter(name="redirectUris")
+    def redirect_uris(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The redirect URIs.
+        """
+        return pulumi.get(self, "redirect_uris")
+
+    @_builtins.property
+    @pulumi.getter(name="responseTypes")
+    def response_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The response types.
+        """
+        return pulumi.get(self, "response_types")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The client type.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class EaaApplicationOidcSettingsOidcClientClaim(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 rule: Optional[_builtins.str] = None,
+                 scope: Optional[_builtins.str] = None,
+                 src: Optional[_builtins.str] = None,
+                 val: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The claim name.
+        :param _builtins.str rule: The claim rule.
+        :param _builtins.str scope: The claim scope.
+        :param _builtins.str src: The claim source.
+        :param _builtins.str val: The claim value.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if rule is not None:
+            pulumi.set(__self__, "rule", rule)
+        if scope is not None:
+            pulumi.set(__self__, "scope", scope)
+        if src is not None:
+            pulumi.set(__self__, "src", src)
+        if val is not None:
+            pulumi.set(__self__, "val", val)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The claim name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def rule(self) -> Optional[_builtins.str]:
+        """
+        The claim rule.
+        """
+        return pulumi.get(self, "rule")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> Optional[_builtins.str]:
+        """
+        The claim scope.
+        """
+        return pulumi.get(self, "scope")
+
+    @_builtins.property
+    @pulumi.getter
+    def src(self) -> Optional[_builtins.str]:
+        """
+        The claim source.
+        """
+        return pulumi.get(self, "src")
+
+    @_builtins.property
+    @pulumi.getter
+    def val(self) -> Optional[_builtins.str]:
+        """
+        The claim value.
+        """
+        return pulumi.get(self, "val")
+
+
+@pulumi.output_type
+class EaaApplicationOidcclient(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationOidcclient. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationOidcclient.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationOidcclient.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the OpenID Connect client.
+        :param _builtins.str uuid_url: The UUID of the OpenID Connect client.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the OpenID Connect client.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID of the OpenID Connect client.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaApplicationSamlSettings(dict):
+    def __init__(__self__, *,
+                 attrmaps: Optional[Sequence['outputs.EaaApplicationSamlSettingsAttrmap']] = None,
+                 idp: Optional['outputs.EaaApplicationSamlSettingsIdp'] = None,
+                 sp: Optional['outputs.EaaApplicationSamlSettingsSp'] = None,
+                 subject: Optional['outputs.EaaApplicationSamlSettingsSubject'] = None):
+        """
+        :param Sequence['EaaApplicationSamlSettingsAttrmapArgs'] attrmaps: SAML attribute mappings.
+        :param 'EaaApplicationSamlSettingsIdpArgs' idp: The SAML identity provider.
+        :param 'EaaApplicationSamlSettingsSpArgs' sp: The SAML service provider.
+        :param 'EaaApplicationSamlSettingsSubjectArgs' subject: The SAML subject.
+        """
+        if attrmaps is not None:
+            pulumi.set(__self__, "attrmaps", attrmaps)
+        if idp is not None:
+            pulumi.set(__self__, "idp", idp)
+        if sp is not None:
+            pulumi.set(__self__, "sp", sp)
+        if subject is not None:
+            pulumi.set(__self__, "subject", subject)
+
+    @_builtins.property
+    @pulumi.getter
+    def attrmaps(self) -> Optional[Sequence['outputs.EaaApplicationSamlSettingsAttrmap']]:
+        """
+        SAML attribute mappings.
+        """
+        return pulumi.get(self, "attrmaps")
+
+    @_builtins.property
+    @pulumi.getter
+    def idp(self) -> Optional['outputs.EaaApplicationSamlSettingsIdp']:
+        """
+        The SAML identity provider.
+        """
+        return pulumi.get(self, "idp")
+
+    @_builtins.property
+    @pulumi.getter
+    def sp(self) -> Optional['outputs.EaaApplicationSamlSettingsSp']:
+        """
+        The SAML service provider.
+        """
+        return pulumi.get(self, "sp")
+
+    @_builtins.property
+    @pulumi.getter
+    def subject(self) -> Optional['outputs.EaaApplicationSamlSettingsSubject']:
+        """
+        The SAML subject.
+        """
+        return pulumi.get(self, "subject")
+
+
+@pulumi.output_type
+class EaaApplicationSamlSettingsAttrmap(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 src: _builtins.str,
+                 fmt: Optional[_builtins.str] = None,
+                 fname: Optional[_builtins.str] = None,
+                 rule: Optional[_builtins.str] = None,
+                 val: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The attribute name.
+        :param _builtins.str src: The attribute source.
+        :param _builtins.str fmt: The attribute format.
+        :param _builtins.str fname: The attribute friendly name.
+        :param _builtins.str rule: The attribute rule.
+        :param _builtins.str val: The attribute value.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "src", src)
+        if fmt is not None:
+            pulumi.set(__self__, "fmt", fmt)
+        if fname is not None:
+            pulumi.set(__self__, "fname", fname)
+        if rule is not None:
+            pulumi.set(__self__, "rule", rule)
+        if val is not None:
+            pulumi.set(__self__, "val", val)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The attribute name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def src(self) -> _builtins.str:
+        """
+        The attribute source.
+        """
+        return pulumi.get(self, "src")
+
+    @_builtins.property
+    @pulumi.getter
+    def fmt(self) -> Optional[_builtins.str]:
+        """
+        The attribute format.
+        """
+        return pulumi.get(self, "fmt")
+
+    @_builtins.property
+    @pulumi.getter
+    def fname(self) -> Optional[_builtins.str]:
+        """
+        The attribute friendly name.
+        """
+        return pulumi.get(self, "fname")
+
+    @_builtins.property
+    @pulumi.getter
+    def rule(self) -> Optional[_builtins.str]:
+        """
+        The attribute rule.
+        """
+        return pulumi.get(self, "rule")
+
+    @_builtins.property
+    @pulumi.getter
+    def val(self) -> Optional[_builtins.str]:
+        """
+        The attribute value.
+        """
+        return pulumi.get(self, "val")
+
+
+@pulumi.output_type
+class EaaApplicationSamlSettingsIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "entityId":
+            suggest = "entity_id"
+        elif key == "selfSigned":
+            suggest = "self_signed"
+        elif key == "signAlgo":
+            suggest = "sign_algo"
+        elif key == "signCert":
+            suggest = "sign_cert"
+        elif key == "signKey":
+            suggest = "sign_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationSamlSettingsIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationSamlSettingsIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationSamlSettingsIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 entity_id: Optional[_builtins.str] = None,
+                 self_signed: Optional[_builtins.bool] = None,
+                 sign_algo: Optional[_builtins.str] = None,
+                 sign_cert: Optional[_builtins.str] = None,
+                 sign_key: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str entity_id: The identity provider entity ID. The server generates it when it isn't set.
+        :param _builtins.bool self_signed: Whether the identity provider uses a self-signed certificate.
+        :param _builtins.str sign_algo: The signing algorithm.
+        :param _builtins.str sign_cert: The signing certificate. The server generates it when `self_signed` is true.
+        :param _builtins.str sign_key: The signing key, used when `self_signed` is false. It is never read back.
+        """
+        if entity_id is not None:
+            pulumi.set(__self__, "entity_id", entity_id)
+        if self_signed is not None:
+            pulumi.set(__self__, "self_signed", self_signed)
+        if sign_algo is not None:
+            pulumi.set(__self__, "sign_algo", sign_algo)
+        if sign_cert is not None:
+            pulumi.set(__self__, "sign_cert", sign_cert)
+        if sign_key is not None:
+            pulumi.set(__self__, "sign_key", sign_key)
+
+    @_builtins.property
+    @pulumi.getter(name="entityId")
+    def entity_id(self) -> Optional[_builtins.str]:
+        """
+        The identity provider entity ID. The server generates it when it isn't set.
+        """
+        return pulumi.get(self, "entity_id")
+
+    @_builtins.property
+    @pulumi.getter(name="selfSigned")
+    def self_signed(self) -> Optional[_builtins.bool]:
+        """
+        Whether the identity provider uses a self-signed certificate.
+        """
+        return pulumi.get(self, "self_signed")
+
+    @_builtins.property
+    @pulumi.getter(name="signAlgo")
+    def sign_algo(self) -> Optional[_builtins.str]:
+        """
+        The signing algorithm.
+        """
+        return pulumi.get(self, "sign_algo")
+
+    @_builtins.property
+    @pulumi.getter(name="signCert")
+    def sign_cert(self) -> Optional[_builtins.str]:
+        """
+        The signing certificate. The server generates it when `self_signed` is true.
+        """
+        return pulumi.get(self, "sign_cert")
+
+    @_builtins.property
+    @pulumi.getter(name="signKey")
+    def sign_key(self) -> Optional[_builtins.str]:
+        """
+        The signing key, used when `self_signed` is false. It is never read back.
+        """
+        return pulumi.get(self, "sign_key")
+
+
+@pulumi.output_type
+class EaaApplicationSamlSettingsSp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "acsUrl":
+            suggest = "acs_url"
+        elif key == "dstUrl":
+            suggest = "dst_url"
+        elif key == "encrAlgo":
+            suggest = "encr_algo"
+        elif key == "entityId":
+            suggest = "entity_id"
+        elif key == "respBind":
+            suggest = "resp_bind"
+        elif key == "sloUrl":
+            suggest = "slo_url"
+        elif key == "tokenLife":
+            suggest = "token_life"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationSamlSettingsSp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationSamlSettingsSp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationSamlSettingsSp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 acs_url: Optional[_builtins.str] = None,
+                 dst_url: Optional[_builtins.str] = None,
+                 encr_algo: Optional[_builtins.str] = None,
+                 entity_id: Optional[_builtins.str] = None,
+                 resp_bind: Optional[_builtins.str] = None,
+                 slo_url: Optional[_builtins.str] = None,
+                 token_life: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str acs_url: The assertion consumer service URL.
+        :param _builtins.str dst_url: The destination URL.
+        :param _builtins.str encr_algo: The encryption algorithm.
+        :param _builtins.str entity_id: The service provider entity ID.
+        :param _builtins.str resp_bind: The request binding of the service provider: `post` or `redirect`.
+        :param _builtins.str slo_url: The single logout URL.
+        :param _builtins.int token_life: The token lifetime in seconds. It has no effect: the API does not support it for SAML.
+        """
+        if acs_url is not None:
+            pulumi.set(__self__, "acs_url", acs_url)
+        if dst_url is not None:
+            pulumi.set(__self__, "dst_url", dst_url)
+        if encr_algo is not None:
+            pulumi.set(__self__, "encr_algo", encr_algo)
+        if entity_id is not None:
+            pulumi.set(__self__, "entity_id", entity_id)
+        if resp_bind is not None:
+            pulumi.set(__self__, "resp_bind", resp_bind)
+        if slo_url is not None:
+            pulumi.set(__self__, "slo_url", slo_url)
+        if token_life is not None:
+            pulumi.set(__self__, "token_life", token_life)
+
+    @_builtins.property
+    @pulumi.getter(name="acsUrl")
+    def acs_url(self) -> Optional[_builtins.str]:
+        """
+        The assertion consumer service URL.
+        """
+        return pulumi.get(self, "acs_url")
+
+    @_builtins.property
+    @pulumi.getter(name="dstUrl")
+    def dst_url(self) -> Optional[_builtins.str]:
+        """
+        The destination URL.
+        """
+        return pulumi.get(self, "dst_url")
+
+    @_builtins.property
+    @pulumi.getter(name="encrAlgo")
+    def encr_algo(self) -> Optional[_builtins.str]:
+        """
+        The encryption algorithm.
+        """
+        return pulumi.get(self, "encr_algo")
+
+    @_builtins.property
+    @pulumi.getter(name="entityId")
+    def entity_id(self) -> Optional[_builtins.str]:
+        """
+        The service provider entity ID.
+        """
+        return pulumi.get(self, "entity_id")
+
+    @_builtins.property
+    @pulumi.getter(name="respBind")
+    def resp_bind(self) -> Optional[_builtins.str]:
+        """
+        The request binding of the service provider: `post` or `redirect`.
+        """
+        return pulumi.get(self, "resp_bind")
+
+    @_builtins.property
+    @pulumi.getter(name="sloUrl")
+    def slo_url(self) -> Optional[_builtins.str]:
+        """
+        The single logout URL.
+        """
+        return pulumi.get(self, "slo_url")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenLife")
+    def token_life(self) -> Optional[_builtins.int]:
+        """
+        The token lifetime in seconds. It has no effect: the API does not support it for SAML.
+        """
+        return pulumi.get(self, "token_life")
+
+
+@pulumi.output_type
+class EaaApplicationSamlSettingsSubject(dict):
+    def __init__(__self__, *,
+                 fmt: Optional[_builtins.str] = None,
+                 src: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str fmt: The subject format.
+        :param _builtins.str src: The subject source.
+        """
+        if fmt is not None:
+            pulumi.set(__self__, "fmt", fmt)
+        if src is not None:
+            pulumi.set(__self__, "src", src)
+
+    @_builtins.property
+    @pulumi.getter
+    def fmt(self) -> Optional[_builtins.str]:
+        """
+        The subject format.
+        """
+        return pulumi.get(self, "fmt")
+
+    @_builtins.property
+    @pulumi.getter
+    def src(self) -> Optional[_builtins.str]:
+        """
+        The subject source.
+        """
+        return pulumi.get(self, "src")
+
+
+@pulumi.output_type
+class EaaApplicationServer(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "origTls":
+            suggest = "orig_tls"
+        elif key == "originHost":
+            suggest = "origin_host"
+        elif key == "originPort":
+            suggest = "origin_port"
+        elif key == "originProtocol":
+            suggest = "origin_protocol"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationServer. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationServer.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationServer.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 orig_tls: Optional[_builtins.bool] = None,
+                 origin_host: Optional[_builtins.str] = None,
+                 origin_port: Optional[_builtins.int] = None,
+                 origin_protocol: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool orig_tls: Whether the origin uses TLS.
+        :param _builtins.str origin_host: The origin host.
+        :param _builtins.int origin_port: The origin port.
+        :param _builtins.str origin_protocol: The origin protocol.
+        """
+        if orig_tls is not None:
+            pulumi.set(__self__, "orig_tls", orig_tls)
+        if origin_host is not None:
+            pulumi.set(__self__, "origin_host", origin_host)
+        if origin_port is not None:
+            pulumi.set(__self__, "origin_port", origin_port)
+        if origin_protocol is not None:
+            pulumi.set(__self__, "origin_protocol", origin_protocol)
+
+    @_builtins.property
+    @pulumi.getter(name="origTls")
+    @_utilities.deprecated("""`orig_tls` is computed by the API and cannot be set directly. The API determines TLS settings based on the origin_protocol value.""")
+    def orig_tls(self) -> Optional[_builtins.bool]:
+        """
+        Whether the origin uses TLS.
+        """
+        return pulumi.get(self, "orig_tls")
+
+    @_builtins.property
+    @pulumi.getter(name="originHost")
+    def origin_host(self) -> Optional[_builtins.str]:
+        """
+        The origin host.
+        """
+        return pulumi.get(self, "origin_host")
+
+    @_builtins.property
+    @pulumi.getter(name="originPort")
+    def origin_port(self) -> Optional[_builtins.int]:
+        """
+        The origin port.
+        """
+        return pulumi.get(self, "origin_port")
+
+    @_builtins.property
+    @pulumi.getter(name="originProtocol")
+    def origin_protocol(self) -> Optional[_builtins.str]:
+        """
+        The origin protocol.
+        """
+        return pulumi.get(self, "origin_protocol")
+
+
+@pulumi.output_type
+class EaaApplicationService(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceType":
+            suggest = "service_type"
+        elif key == "accessRules":
+            suggest = "access_rules"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationService. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationService.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationService.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_type: _builtins.str,
+                 status: _builtins.str,
+                 access_rules: Optional[Sequence['outputs.EaaApplicationServiceAccessRule']] = None):
+        """
+        :param _builtins.str service_type: The service type. Only `access` is supported.
+        :param _builtins.str status: The status of the service: `on` or `off`.
+        :param Sequence['EaaApplicationServiceAccessRuleArgs'] access_rules: The access control rules of the service.
+        """
+        pulumi.set(__self__, "service_type", service_type)
+        pulumi.set(__self__, "status", status)
+        if access_rules is not None:
+            pulumi.set(__self__, "access_rules", access_rules)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        The service type. Only `access` is supported.
+        """
+        return pulumi.get(self, "service_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The status of the service: `on` or `off`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="accessRules")
+    def access_rules(self) -> Optional[Sequence['outputs.EaaApplicationServiceAccessRule']]:
+        """
+        The access control rules of the service.
+        """
+        return pulumi.get(self, "access_rules")
+
+
+@pulumi.output_type
+class EaaApplicationServiceAccessRule(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 status: _builtins.str,
+                 rules: Optional[Sequence['outputs.EaaApplicationServiceAccessRuleRule']] = None):
+        """
+        :param _builtins.str name: The name of the rule.
+        :param _builtins.str status: The status of the rule: `on` or `off`.
+        :param Sequence['EaaApplicationServiceAccessRuleRuleArgs'] rules: The conditions of the rule.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "status", status)
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the rule.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The status of the rule: `on` or `off`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.EaaApplicationServiceAccessRuleRule']]:
+        """
+        The conditions of the rule.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class EaaApplicationServiceAccessRuleRule(dict):
+    def __init__(__self__, *,
+                 operator: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str operator: The operator: `==` or `!=`.
+        :param _builtins.str type: The condition type.
+        :param _builtins.str value: The value to compare.
+        """
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        The operator: `==` or `!=`.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The condition type.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value to compare.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class EaaApplicationTunnelInternalHost(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "portRange":
+            suggest = "port_range"
+        elif key == "protoType":
+            suggest = "proto_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationTunnelInternalHost. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationTunnelInternalHost.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationTunnelInternalHost.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 host: Optional[_builtins.str] = None,
+                 port_range: Optional[_builtins.str] = None,
+                 proto_type: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str host: The internal host.
+        :param _builtins.str port_range: The port or port range, for example `22` or `80-443`.
+        :param _builtins.int proto_type: The protocol type.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if port_range is not None:
+            pulumi.set(__self__, "port_range", port_range)
+        if proto_type is not None:
+            pulumi.set(__self__, "proto_type", proto_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        The internal host.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter(name="portRange")
+    def port_range(self) -> Optional[_builtins.str]:
+        """
+        The port or port range, for example `22` or `80-443`.
+        """
+        return pulumi.get(self, "port_range")
+
+    @_builtins.property
+    @pulumi.getter(name="protoType")
+    def proto_type(self) -> Optional[_builtins.int]:
+        """
+        The protocol type.
+        """
+        return pulumi.get(self, "proto_type")
+
+
+@pulumi.output_type
+class EaaApplicationWsfedSettings(dict):
+    def __init__(__self__, *,
+                 attrmaps: Optional[Sequence['outputs.EaaApplicationWsfedSettingsAttrmap']] = None,
+                 idp: Optional['outputs.EaaApplicationWsfedSettingsIdp'] = None,
+                 sp: Optional['outputs.EaaApplicationWsfedSettingsSp'] = None,
+                 subject: Optional['outputs.EaaApplicationWsfedSettingsSubject'] = None):
+        """
+        :param Sequence['EaaApplicationWsfedSettingsAttrmapArgs'] attrmaps: WS-Federation attribute mappings.
+        :param 'EaaApplicationWsfedSettingsIdpArgs' idp: The WS-Federation identity provider.
+        :param 'EaaApplicationWsfedSettingsSpArgs' sp: The WS-Federation service provider.
+        :param 'EaaApplicationWsfedSettingsSubjectArgs' subject: The WS-Federation subject.
+        """
+        if attrmaps is not None:
+            pulumi.set(__self__, "attrmaps", attrmaps)
+        if idp is not None:
+            pulumi.set(__self__, "idp", idp)
+        if sp is not None:
+            pulumi.set(__self__, "sp", sp)
+        if subject is not None:
+            pulumi.set(__self__, "subject", subject)
+
+    @_builtins.property
+    @pulumi.getter
+    def attrmaps(self) -> Optional[Sequence['outputs.EaaApplicationWsfedSettingsAttrmap']]:
+        """
+        WS-Federation attribute mappings.
+        """
+        return pulumi.get(self, "attrmaps")
+
+    @_builtins.property
+    @pulumi.getter
+    def idp(self) -> Optional['outputs.EaaApplicationWsfedSettingsIdp']:
+        """
+        The WS-Federation identity provider.
+        """
+        return pulumi.get(self, "idp")
+
+    @_builtins.property
+    @pulumi.getter
+    def sp(self) -> Optional['outputs.EaaApplicationWsfedSettingsSp']:
+        """
+        The WS-Federation service provider.
+        """
+        return pulumi.get(self, "sp")
+
+    @_builtins.property
+    @pulumi.getter
+    def subject(self) -> Optional['outputs.EaaApplicationWsfedSettingsSubject']:
+        """
+        The WS-Federation subject.
+        """
+        return pulumi.get(self, "subject")
+
+
+@pulumi.output_type
+class EaaApplicationWsfedSettingsAttrmap(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "customFmt":
+            suggest = "custom_fmt"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationWsfedSettingsAttrmap. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationWsfedSettingsAttrmap.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationWsfedSettingsAttrmap.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 custom_fmt: Optional[_builtins.str] = None,
+                 fmt: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 rule: Optional[_builtins.str] = None,
+                 src: Optional[_builtins.str] = None,
+                 val: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str custom_fmt: The custom attribute format.
+        :param _builtins.str fmt: The attribute format.
+        :param _builtins.str name: The attribute name.
+        :param _builtins.str rule: The attribute rule.
+        :param _builtins.str src: The attribute source.
+        :param _builtins.str val: The attribute value.
+        """
+        if custom_fmt is not None:
+            pulumi.set(__self__, "custom_fmt", custom_fmt)
+        if fmt is not None:
+            pulumi.set(__self__, "fmt", fmt)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if rule is not None:
+            pulumi.set(__self__, "rule", rule)
+        if src is not None:
+            pulumi.set(__self__, "src", src)
+        if val is not None:
+            pulumi.set(__self__, "val", val)
+
+    @_builtins.property
+    @pulumi.getter(name="customFmt")
+    def custom_fmt(self) -> Optional[_builtins.str]:
+        """
+        The custom attribute format.
+        """
+        return pulumi.get(self, "custom_fmt")
+
+    @_builtins.property
+    @pulumi.getter
+    def fmt(self) -> Optional[_builtins.str]:
+        """
+        The attribute format.
+        """
+        return pulumi.get(self, "fmt")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The attribute name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def rule(self) -> Optional[_builtins.str]:
+        """
+        The attribute rule.
+        """
+        return pulumi.get(self, "rule")
+
+    @_builtins.property
+    @pulumi.getter
+    def src(self) -> Optional[_builtins.str]:
+        """
+        The attribute source.
+        """
+        return pulumi.get(self, "src")
+
+    @_builtins.property
+    @pulumi.getter
+    def val(self) -> Optional[_builtins.str]:
+        """
+        The attribute value.
+        """
+        return pulumi.get(self, "val")
+
+
+@pulumi.output_type
+class EaaApplicationWsfedSettingsIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "entityId":
+            suggest = "entity_id"
+        elif key == "selfSigned":
+            suggest = "self_signed"
+        elif key == "signAlgo":
+            suggest = "sign_algo"
+        elif key == "signCert":
+            suggest = "sign_cert"
+        elif key == "signKey":
+            suggest = "sign_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationWsfedSettingsIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationWsfedSettingsIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationWsfedSettingsIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 entity_id: Optional[_builtins.str] = None,
+                 self_signed: Optional[_builtins.bool] = None,
+                 sign_algo: Optional[_builtins.str] = None,
+                 sign_cert: Optional[_builtins.str] = None,
+                 sign_key: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str entity_id: The identity provider entity ID. The server generates it when it isn't set.
+        :param _builtins.bool self_signed: Whether the identity provider uses a self-signed certificate.
+        :param _builtins.str sign_algo: The signing algorithm.
+        :param _builtins.str sign_cert: The signing certificate. The server generates it when `self_signed` is true.
+        :param _builtins.str sign_key: The signing key, used when `self_signed` is false. It is never read back.
+        """
+        if entity_id is not None:
+            pulumi.set(__self__, "entity_id", entity_id)
+        if self_signed is not None:
+            pulumi.set(__self__, "self_signed", self_signed)
+        if sign_algo is not None:
+            pulumi.set(__self__, "sign_algo", sign_algo)
+        if sign_cert is not None:
+            pulumi.set(__self__, "sign_cert", sign_cert)
+        if sign_key is not None:
+            pulumi.set(__self__, "sign_key", sign_key)
+
+    @_builtins.property
+    @pulumi.getter(name="entityId")
+    def entity_id(self) -> Optional[_builtins.str]:
+        """
+        The identity provider entity ID. The server generates it when it isn't set.
+        """
+        return pulumi.get(self, "entity_id")
+
+    @_builtins.property
+    @pulumi.getter(name="selfSigned")
+    def self_signed(self) -> Optional[_builtins.bool]:
+        """
+        Whether the identity provider uses a self-signed certificate.
+        """
+        return pulumi.get(self, "self_signed")
+
+    @_builtins.property
+    @pulumi.getter(name="signAlgo")
+    def sign_algo(self) -> Optional[_builtins.str]:
+        """
+        The signing algorithm.
+        """
+        return pulumi.get(self, "sign_algo")
+
+    @_builtins.property
+    @pulumi.getter(name="signCert")
+    def sign_cert(self) -> Optional[_builtins.str]:
+        """
+        The signing certificate. The server generates it when `self_signed` is true.
+        """
+        return pulumi.get(self, "sign_cert")
+
+    @_builtins.property
+    @pulumi.getter(name="signKey")
+    def sign_key(self) -> Optional[_builtins.str]:
+        """
+        The signing key, used when `self_signed` is false. It is never read back.
+        """
+        return pulumi.get(self, "sign_key")
+
+
+@pulumi.output_type
+class EaaApplicationWsfedSettingsSp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dstUrl":
+            suggest = "dst_url"
+        elif key == "encrAlgo":
+            suggest = "encr_algo"
+        elif key == "entityId":
+            suggest = "entity_id"
+        elif key == "respBind":
+            suggest = "resp_bind"
+        elif key == "sloUrl":
+            suggest = "slo_url"
+        elif key == "tokenLife":
+            suggest = "token_life"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationWsfedSettingsSp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationWsfedSettingsSp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationWsfedSettingsSp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dst_url: Optional[_builtins.str] = None,
+                 encr_algo: Optional[_builtins.str] = None,
+                 entity_id: Optional[_builtins.str] = None,
+                 resp_bind: Optional[_builtins.str] = None,
+                 slo_url: Optional[_builtins.str] = None,
+                 token_life: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str dst_url: The destination URL.
+        :param _builtins.str encr_algo: The encryption algorithm.
+        :param _builtins.str entity_id: The service provider entity ID.
+        :param _builtins.str resp_bind: The response binding.
+        :param _builtins.str slo_url: The single logout URL.
+        :param _builtins.int token_life: The token lifetime in seconds.
+        """
+        if dst_url is not None:
+            pulumi.set(__self__, "dst_url", dst_url)
+        if encr_algo is not None:
+            pulumi.set(__self__, "encr_algo", encr_algo)
+        if entity_id is not None:
+            pulumi.set(__self__, "entity_id", entity_id)
+        if resp_bind is not None:
+            pulumi.set(__self__, "resp_bind", resp_bind)
+        if slo_url is not None:
+            pulumi.set(__self__, "slo_url", slo_url)
+        if token_life is not None:
+            pulumi.set(__self__, "token_life", token_life)
+
+    @_builtins.property
+    @pulumi.getter(name="dstUrl")
+    def dst_url(self) -> Optional[_builtins.str]:
+        """
+        The destination URL.
+        """
+        return pulumi.get(self, "dst_url")
+
+    @_builtins.property
+    @pulumi.getter(name="encrAlgo")
+    def encr_algo(self) -> Optional[_builtins.str]:
+        """
+        The encryption algorithm.
+        """
+        return pulumi.get(self, "encr_algo")
+
+    @_builtins.property
+    @pulumi.getter(name="entityId")
+    def entity_id(self) -> Optional[_builtins.str]:
+        """
+        The service provider entity ID.
+        """
+        return pulumi.get(self, "entity_id")
+
+    @_builtins.property
+    @pulumi.getter(name="respBind")
+    def resp_bind(self) -> Optional[_builtins.str]:
+        """
+        The response binding.
+        """
+        return pulumi.get(self, "resp_bind")
+
+    @_builtins.property
+    @pulumi.getter(name="sloUrl")
+    def slo_url(self) -> Optional[_builtins.str]:
+        """
+        The single logout URL.
+        """
+        return pulumi.get(self, "slo_url")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenLife")
+    def token_life(self) -> Optional[_builtins.int]:
+        """
+        The token lifetime in seconds.
+        """
+        return pulumi.get(self, "token_life")
+
+
+@pulumi.output_type
+class EaaApplicationWsfedSettingsSubject(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "customFmt":
+            suggest = "custom_fmt"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaApplicationWsfedSettingsSubject. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaApplicationWsfedSettingsSubject.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaApplicationWsfedSettingsSubject.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 custom_fmt: Optional[_builtins.str] = None,
+                 fmt: Optional[_builtins.str] = None,
+                 rule: Optional[_builtins.str] = None,
+                 src: Optional[_builtins.str] = None,
+                 val: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str custom_fmt: The custom subject format.
+        :param _builtins.str fmt: The subject name ID format.
+        :param _builtins.str rule: The subject rule.
+        :param _builtins.str src: The subject source attribute.
+        :param _builtins.str val: The subject value.
+        """
+        if custom_fmt is not None:
+            pulumi.set(__self__, "custom_fmt", custom_fmt)
+        if fmt is not None:
+            pulumi.set(__self__, "fmt", fmt)
+        if rule is not None:
+            pulumi.set(__self__, "rule", rule)
+        if src is not None:
+            pulumi.set(__self__, "src", src)
+        if val is not None:
+            pulumi.set(__self__, "val", val)
+
+    @_builtins.property
+    @pulumi.getter(name="customFmt")
+    def custom_fmt(self) -> Optional[_builtins.str]:
+        """
+        The custom subject format.
+        """
+        return pulumi.get(self, "custom_fmt")
+
+    @_builtins.property
+    @pulumi.getter
+    def fmt(self) -> Optional[_builtins.str]:
+        """
+        The subject name ID format.
+        """
+        return pulumi.get(self, "fmt")
+
+    @_builtins.property
+    @pulumi.getter
+    def rule(self) -> Optional[_builtins.str]:
+        """
+        The subject rule.
+        """
+        return pulumi.get(self, "rule")
+
+    @_builtins.property
+    @pulumi.getter
+    def src(self) -> Optional[_builtins.str]:
+        """
+        The subject source attribute.
+        """
+        return pulumi.get(self, "src")
+
+    @_builtins.property
+    @pulumi.getter
+    def val(self) -> Optional[_builtins.str]:
+        """
+        The subject value.
+        """
+        return pulumi.get(self, "val")
+
+
+@pulumi.output_type
+class EaaCaCertificateApp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCaCertificateApp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCaCertificateApp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCaCertificateApp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCaCertificateCertIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCaCertificateCertIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCaCertificateCertIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCaCertificateCertIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCaCertificateClientCertIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCaCertificateClientCertIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCaCertificateClientCertIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCaCertificateClientCertIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCaCertificateIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCaCertificateIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCaCertificateIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCaCertificateIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCaCertificateSamlCertIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCaCertificateSamlCertIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCaCertificateSamlCertIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCaCertificateSamlCertIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCaCertificateSamlCustomSignCertIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCaCertificateSamlCustomSignCertIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCaCertificateSamlCustomSignCertIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCaCertificateSamlCustomSignCertIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaConnectorAdvancedSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "networkInfos":
+            suggest = "network_infos"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaConnectorAdvancedSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaConnectorAdvancedSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaConnectorAdvancedSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 network_infos: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] network_infos: The networks the connector can reach, in CIDR notation, for example `10.0.0.0/16`.
+        """
+        pulumi.set(__self__, "network_infos", network_infos)
+
+    @_builtins.property
+    @pulumi.getter(name="networkInfos")
+    def network_infos(self) -> Sequence[_builtins.str]:
+        """
+        The networks the connector can reach, in CIDR notation, for example `10.0.0.0/16`.
+        """
+        return pulumi.get(self, "network_infos")
+
+
+@pulumi.output_type
+class EaaCustomAppCertificateApp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCustomAppCertificateApp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCustomAppCertificateApp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCustomAppCertificateApp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCustomAppCertificateCertIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCustomAppCertificateCertIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCustomAppCertificateCertIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCustomAppCertificateCertIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCustomAppCertificateClientCertIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCustomAppCertificateClientCertIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCustomAppCertificateClientCertIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCustomAppCertificateClientCertIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCustomAppCertificateDeployStatus(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "logicalPopId":
+            suggest = "logical_pop_id"
+        elif key == "popName":
+            suggest = "pop_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCustomAppCertificateDeployStatus. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCustomAppCertificateDeployStatus.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCustomAppCertificateDeployStatus.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 logical_pop_id: Optional[_builtins.str] = None,
+                 pop_name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str logical_pop_id: The UUID URL of the logical POP. Null when the logical POP was removed.
+        :param _builtins.str pop_name: The region of the POP. Null when the logical POP was removed.
+        :param _builtins.int status: The deployment status on the POP: `1` (in progress), `2` (completed), or `3` (failed).
+        """
+        if logical_pop_id is not None:
+            pulumi.set(__self__, "logical_pop_id", logical_pop_id)
+        if pop_name is not None:
+            pulumi.set(__self__, "pop_name", pop_name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="logicalPopId")
+    def logical_pop_id(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the logical POP. Null when the logical POP was removed.
+        """
+        return pulumi.get(self, "logical_pop_id")
+
+    @_builtins.property
+    @pulumi.getter(name="popName")
+    def pop_name(self) -> Optional[_builtins.str]:
+        """
+        The region of the POP. Null when the logical POP was removed.
+        """
+        return pulumi.get(self, "pop_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The deployment status on the POP: `1` (in progress), `2` (completed), or `3` (failed).
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class EaaCustomAppCertificateIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCustomAppCertificateIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCustomAppCertificateIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCustomAppCertificateIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCustomAppCertificateSamlCertIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCustomAppCertificateSamlCertIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCustomAppCertificateSamlCertIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCustomAppCertificateSamlCertIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class EaaCustomAppCertificateSamlCustomSignCertIdp(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "uuidUrl":
+            suggest = "uuid_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EaaCustomAppCertificateSamlCustomSignCertIdp. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EaaCustomAppCertificateSamlCustomSignCertIdp.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EaaCustomAppCertificateSamlCustomSignCertIdp.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.int] = None,
+                 uuid_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: The name of the application or identity provider.
+        :param _builtins.int status: The status of the application or identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the application or identity provider.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if uuid_url is not None:
+            pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the application or identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.int]:
+        """
+        The status of the application or identity provider.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> Optional[_builtins.str]:
+        """
+        The UUID URL of the application or identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
 class EdgeHostNameTimeouts(dict):
     def __init__(__self__, *,
                  default: Optional[_builtins.str] = None):
@@ -9795,29 +12935,26 @@ class GtmPropertyStateChangeNotificationWebhook(dict):
 @pulumi.output_type
 class GtmPropertyStaticRrSet(dict):
     def __init__(__self__, *,
-                 rdatas: Optional[Sequence[_builtins.str]] = None,
-                 ttl: Optional[_builtins.int] = None,
-                 type: Optional[_builtins.str] = None):
-        if rdatas is not None:
-            pulumi.set(__self__, "rdatas", rdatas)
-        if ttl is not None:
-            pulumi.set(__self__, "ttl", ttl)
-        if type is not None:
-            pulumi.set(__self__, "type", type)
+                 rdatas: Sequence[_builtins.str],
+                 ttl: _builtins.int,
+                 type: _builtins.str):
+        pulumi.set(__self__, "rdatas", rdatas)
+        pulumi.set(__self__, "ttl", ttl)
+        pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def rdatas(self) -> Optional[Sequence[_builtins.str]]:
+    def rdatas(self) -> Sequence[_builtins.str]:
         return pulumi.get(self, "rdatas")
 
     @_builtins.property
     @pulumi.getter
-    def ttl(self) -> Optional[_builtins.int]:
+    def ttl(self) -> _builtins.int:
         return pulumi.get(self, "ttl")
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> _builtins.str:
         return pulumi.get(self, "type")
 
 
@@ -11066,6 +14203,130 @@ class IamUserUserNotifications(dict):
         Enables notifications for group administrators when the user creates other new users.
         """
         return pulumi.get(self, "new_user_notification")
+
+
+@pulumi.output_type
+class ImagingPolicySetEnvironment(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "environmentName":
+            suggest = "environment_name"
+        elif key == "workspaceName":
+            suggest = "workspace_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ImagingPolicySetEnvironment. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ImagingPolicySetEnvironment.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ImagingPolicySetEnvironment.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 activations: Optional[Sequence['outputs.ImagingPolicySetEnvironmentActivation']] = None,
+                 environment_name: Optional[_builtins.str] = None,
+                 workspace_name: Optional[_builtins.str] = None):
+        """
+        :param Sequence['ImagingPolicySetEnvironmentActivationArgs'] activations: The activations for Delivery Manager environments using this policy set.
+        :param _builtins.str environment_name: Name of the Delivery Manager environment that uniquely identifies it within a workspace.
+        :param _builtins.str workspace_name: Name of the Delivery Manager workspace that unifies all resources for your application or service.
+        """
+        if activations is not None:
+            pulumi.set(__self__, "activations", activations)
+        if environment_name is not None:
+            pulumi.set(__self__, "environment_name", environment_name)
+        if workspace_name is not None:
+            pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def activations(self) -> Optional[Sequence['outputs.ImagingPolicySetEnvironmentActivation']]:
+        """
+        The activations for Delivery Manager environments using this policy set.
+        """
+        return pulumi.get(self, "activations")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentName")
+    def environment_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the Delivery Manager environment that uniquely identifies it within a workspace.
+        """
+        return pulumi.get(self, "environment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the Delivery Manager workspace that unifies all resources for your application or service.
+        """
+        return pulumi.get(self, "workspace_name")
+
+
+@pulumi.output_type
+class ImagingPolicySetEnvironmentActivation(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "activationId":
+            suggest = "activation_id"
+        elif key == "workspaceName":
+            suggest = "workspace_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ImagingPolicySetEnvironmentActivation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ImagingPolicySetEnvironmentActivation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ImagingPolicySetEnvironmentActivation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 activation_id: Optional[_builtins.int] = None,
+                 network: Optional[_builtins.str] = None,
+                 workspace_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int activation_id: The Delivery Manager activation's unique identifier.
+        :param _builtins.str network: The network you activate on, either `AKAMAI_STAGING` for an isolated test network that mirrors the final deployment, or `AKAMAI_PRODUCTION` for the public-facing network, handling live traffic for your application or service.
+        :param _builtins.str workspace_name: Name of the Delivery Manager workspace that unifies all resources for your application or service.
+        """
+        if activation_id is not None:
+            pulumi.set(__self__, "activation_id", activation_id)
+        if network is not None:
+            pulumi.set(__self__, "network", network)
+        if workspace_name is not None:
+            pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="activationId")
+    def activation_id(self) -> Optional[_builtins.int]:
+        """
+        The Delivery Manager activation's unique identifier.
+        """
+        return pulumi.get(self, "activation_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def network(self) -> Optional[_builtins.str]:
+        """
+        The network you activate on, either `AKAMAI_STAGING` for an isolated test network that mirrors the final deployment, or `AKAMAI_PRODUCTION` for the public-facing network, handling live traffic for your application or service.
+        """
+        return pulumi.get(self, "network")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the Delivery Manager workspace that unifies all resources for your application or service.
+        """
+        return pulumi.get(self, "workspace_name")
 
 
 @pulumi.output_type
@@ -14719,6 +17980,801 @@ class GetAppsecAdvancedSettingsUrlEvasionDefenseRuleConditionResult(dict):
 
 
 @pulumi.output_type
+class GetAppsecBehavioralDdosActionsBehavioralDdosActionResult(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 behavioral_ddos_profile_id: _builtins.int,
+                 hostname_count: _builtins.int,
+                 profile_name: _builtins.str,
+                 sensitivity: _builtins.str):
+        """
+        :param _builtins.str action: Action applied when the Behavioral DDoS profile is triggered.
+        :param _builtins.int behavioral_ddos_profile_id: Unique identifier of the Behavioral DDoS profile.
+        :param _builtins.int hostname_count: Number of hostnames protected by the Behavioral DDoS profile.
+        :param _builtins.str profile_name: Name of the Behavioral DDoS profile.
+        :param _builtins.str sensitivity: Sensitivity level of the Behavioral DDoS profile.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "behavioral_ddos_profile_id", behavioral_ddos_profile_id)
+        pulumi.set(__self__, "hostname_count", hostname_count)
+        pulumi.set(__self__, "profile_name", profile_name)
+        pulumi.set(__self__, "sensitivity", sensitivity)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        Action applied when the Behavioral DDoS profile is triggered.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="behavioralDdosProfileId")
+    def behavioral_ddos_profile_id(self) -> _builtins.int:
+        """
+        Unique identifier of the Behavioral DDoS profile.
+        """
+        return pulumi.get(self, "behavioral_ddos_profile_id")
+
+    @_builtins.property
+    @pulumi.getter(name="hostnameCount")
+    def hostname_count(self) -> _builtins.int:
+        """
+        Number of hostnames protected by the Behavioral DDoS profile.
+        """
+        return pulumi.get(self, "hostname_count")
+
+    @_builtins.property
+    @pulumi.getter(name="profileName")
+    def profile_name(self) -> _builtins.str:
+        """
+        Name of the Behavioral DDoS profile.
+        """
+        return pulumi.get(self, "profile_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def sensitivity(self) -> _builtins.str:
+        """
+        Sensitivity level of the Behavioral DDoS profile.
+        """
+        return pulumi.get(self, "sensitivity")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfileBypassConditionResult(dict):
+    def __init__(__self__, *,
+                 check_ips: _builtins.str,
+                 index: _builtins.int,
+                 name_wildcard: _builtins.bool,
+                 names: Sequence[_builtins.str],
+                 positive_match: _builtins.bool,
+                 type: _builtins.str,
+                 value_case_sensitive: _builtins.bool,
+                 value_wildcard: _builtins.bool,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str check_ips: Which IP to check for NetworkListCondition (e.g., connecting, xff).
+        :param _builtins.int index: Position of this condition in the list.
+        :param _builtins.bool name_wildcard: Whether to use wildcard matching for names.
+        :param Sequence[_builtins.str] names: List of names to match.
+        :param _builtins.bool positive_match: Whether this is a positive match (true) or negative match (false).
+        :param _builtins.str type: Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+        :param _builtins.bool value_case_sensitive: Whether value matching is case sensitive.
+        :param _builtins.bool value_wildcard: Whether to use wildcard matching for values.
+        :param Sequence[_builtins.str] values: List of values to match.
+        """
+        pulumi.set(__self__, "check_ips", check_ips)
+        pulumi.set(__self__, "index", index)
+        pulumi.set(__self__, "name_wildcard", name_wildcard)
+        pulumi.set(__self__, "names", names)
+        pulumi.set(__self__, "positive_match", positive_match)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value_case_sensitive", value_case_sensitive)
+        pulumi.set(__self__, "value_wildcard", value_wildcard)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter(name="checkIps")
+    def check_ips(self) -> _builtins.str:
+        """
+        Which IP to check for NetworkListCondition (e.g., connecting, xff).
+        """
+        return pulumi.get(self, "check_ips")
+
+    @_builtins.property
+    @pulumi.getter
+    def index(self) -> _builtins.int:
+        """
+        Position of this condition in the list.
+        """
+        return pulumi.get(self, "index")
+
+    @_builtins.property
+    @pulumi.getter(name="nameWildcard")
+    def name_wildcard(self) -> _builtins.bool:
+        """
+        Whether to use wildcard matching for names.
+        """
+        return pulumi.get(self, "name_wildcard")
+
+    @_builtins.property
+    @pulumi.getter
+    def names(self) -> Sequence[_builtins.str]:
+        """
+        List of names to match.
+        """
+        return pulumi.get(self, "names")
+
+    @_builtins.property
+    @pulumi.getter(name="positiveMatch")
+    def positive_match(self) -> _builtins.bool:
+        """
+        Whether this is a positive match (true) or negative match (false).
+        """
+        return pulumi.get(self, "positive_match")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valueCaseSensitive")
+    def value_case_sensitive(self) -> _builtins.bool:
+        """
+        Whether value matching is case sensitive.
+        """
+        return pulumi.get(self, "value_case_sensitive")
+
+    @_builtins.property
+    @pulumi.getter(name="valueWildcard")
+    def value_wildcard(self) -> _builtins.bool:
+        """
+        Whether to use wildcard matching for values.
+        """
+        return pulumi.get(self, "value_wildcard")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        List of values to match.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfileExceptionResult(dict):
+    def __init__(__self__, *,
+                 hosts: Sequence[_builtins.str],
+                 paths: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] hosts: List of hostnames to exclude.
+        :param Sequence[_builtins.str] paths: List of paths to exclude.
+        """
+        pulumi.set(__self__, "hosts", hosts)
+        pulumi.set(__self__, "paths", paths)
+
+    @_builtins.property
+    @pulumi.getter
+    def hosts(self) -> Sequence[_builtins.str]:
+        """
+        List of hostnames to exclude.
+        """
+        return pulumi.get(self, "hosts")
+
+    @_builtins.property
+    @pulumi.getter
+    def paths(self) -> Sequence[_builtins.str]:
+        """
+        List of paths to exclude.
+        """
+        return pulumi.get(self, "paths")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfileSensitivityOverrideResult(dict):
+    def __init__(__self__, *,
+                 host: _builtins.str,
+                 path: _builtins.str,
+                 sensitivity: _builtins.str):
+        """
+        :param _builtins.str host: Hostname for the sensitivity override.
+        :param _builtins.str path: Path for the sensitivity override.
+        :param _builtins.str sensitivity: Sensitivity level override.
+        """
+        pulumi.set(__self__, "host", host)
+        pulumi.set(__self__, "path", path)
+        pulumi.set(__self__, "sensitivity", sensitivity)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> _builtins.str:
+        """
+        Hostname for the sensitivity override.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        Path for the sensitivity override.
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def sensitivity(self) -> _builtins.str:
+        """
+        Sensitivity level override.
+        """
+        return pulumi.get(self, "sensitivity")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfileSuspendResult(dict):
+    def __init__(__self__, *,
+                 from_date: _builtins.str,
+                 hostnames: Sequence[_builtins.str],
+                 to_date: _builtins.str):
+        """
+        :param _builtins.str from_date: Start of the suspension window (ISO-8601 string).
+        :param Sequence[_builtins.str] hostnames: Hostnames to suspend.
+        :param _builtins.str to_date: End of the suspension window (ISO-8601 string).
+        """
+        pulumi.set(__self__, "from_date", from_date)
+        pulumi.set(__self__, "hostnames", hostnames)
+        pulumi.set(__self__, "to_date", to_date)
+
+    @_builtins.property
+    @pulumi.getter(name="fromDate")
+    def from_date(self) -> _builtins.str:
+        """
+        Start of the suspension window (ISO-8601 string).
+        """
+        return pulumi.get(self, "from_date")
+
+    @_builtins.property
+    @pulumi.getter
+    def hostnames(self) -> Sequence[_builtins.str]:
+        """
+        Hostnames to suspend.
+        """
+        return pulumi.get(self, "hostnames")
+
+    @_builtins.property
+    @pulumi.getter(name="toDate")
+    def to_date(self) -> _builtins.str:
+        """
+        End of the suspension window (ISO-8601 string).
+        """
+        return pulumi.get(self, "to_date")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfilesBehavioralDdosProfileResult(dict):
+    def __init__(__self__, *,
+                 behavioral_ddos_profile_id: _builtins.int,
+                 bypass_conditions: Sequence['outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileBypassConditionResult'],
+                 config_id: _builtins.int,
+                 create_date: _builtins.str,
+                 created_by: _builtins.str,
+                 description: _builtins.str,
+                 exceptions: Sequence['outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileExceptionResult'],
+                 hostnames: Sequence[_builtins.str],
+                 name: _builtins.str,
+                 sensitivity: _builtins.str,
+                 sensitivity_overrides: Sequence['outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSensitivityOverrideResult'],
+                 suspend: 'outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSuspendResult',
+                 update_date: _builtins.str,
+                 updated_by: _builtins.str,
+                 used: _builtins.bool):
+        """
+        :param _builtins.int behavioral_ddos_profile_id: Unique identifier of the Behavioral DDoS profile.
+        :param Sequence['GetAppsecBehavioralDdosProfilesBehavioralDdosProfileBypassConditionArgs'] bypass_conditions: List of bypass conditions for the profile.
+        :param _builtins.int config_id: Unique identifier of the security configuration.
+        :param _builtins.str create_date: Timestamp when the profile was created.
+        :param _builtins.str created_by: User who created the profile.
+        :param _builtins.str description: Description of the Behavioral DDoS profile.
+        :param Sequence['GetAppsecBehavioralDdosProfilesBehavioralDdosProfileExceptionArgs'] exceptions: List of host/path exceptions.
+        :param Sequence[_builtins.str] hostnames: List of hostnames the profile applies to.
+        :param _builtins.str name: Name of the Behavioral DDoS profile.
+        :param _builtins.str sensitivity: Sensitivity level of the Behavioral DDoS profile.
+        :param Sequence['GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSensitivityOverrideArgs'] sensitivity_overrides: List of per-host sensitivity overrides.
+        :param 'GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSuspendArgs' suspend: Scheduled suspension window.
+        :param _builtins.str update_date: Timestamp when the profile was last updated.
+        :param _builtins.str updated_by: User who last updated the profile.
+        :param _builtins.bool used: Whether the profile is in use.
+        """
+        pulumi.set(__self__, "behavioral_ddos_profile_id", behavioral_ddos_profile_id)
+        pulumi.set(__self__, "bypass_conditions", bypass_conditions)
+        pulumi.set(__self__, "config_id", config_id)
+        pulumi.set(__self__, "create_date", create_date)
+        pulumi.set(__self__, "created_by", created_by)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "exceptions", exceptions)
+        pulumi.set(__self__, "hostnames", hostnames)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "sensitivity", sensitivity)
+        pulumi.set(__self__, "sensitivity_overrides", sensitivity_overrides)
+        pulumi.set(__self__, "suspend", suspend)
+        pulumi.set(__self__, "update_date", update_date)
+        pulumi.set(__self__, "updated_by", updated_by)
+        pulumi.set(__self__, "used", used)
+
+    @_builtins.property
+    @pulumi.getter(name="behavioralDdosProfileId")
+    def behavioral_ddos_profile_id(self) -> _builtins.int:
+        """
+        Unique identifier of the Behavioral DDoS profile.
+        """
+        return pulumi.get(self, "behavioral_ddos_profile_id")
+
+    @_builtins.property
+    @pulumi.getter(name="bypassConditions")
+    def bypass_conditions(self) -> Sequence['outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileBypassConditionResult']:
+        """
+        List of bypass conditions for the profile.
+        """
+        return pulumi.get(self, "bypass_conditions")
+
+    @_builtins.property
+    @pulumi.getter(name="configId")
+    def config_id(self) -> _builtins.int:
+        """
+        Unique identifier of the security configuration.
+        """
+        return pulumi.get(self, "config_id")
+
+    @_builtins.property
+    @pulumi.getter(name="createDate")
+    def create_date(self) -> _builtins.str:
+        """
+        Timestamp when the profile was created.
+        """
+        return pulumi.get(self, "create_date")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        User who created the profile.
+        """
+        return pulumi.get(self, "created_by")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Description of the Behavioral DDoS profile.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def exceptions(self) -> Sequence['outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileExceptionResult']:
+        """
+        List of host/path exceptions.
+        """
+        return pulumi.get(self, "exceptions")
+
+    @_builtins.property
+    @pulumi.getter
+    def hostnames(self) -> Sequence[_builtins.str]:
+        """
+        List of hostnames the profile applies to.
+        """
+        return pulumi.get(self, "hostnames")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the Behavioral DDoS profile.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def sensitivity(self) -> _builtins.str:
+        """
+        Sensitivity level of the Behavioral DDoS profile.
+        """
+        return pulumi.get(self, "sensitivity")
+
+    @_builtins.property
+    @pulumi.getter(name="sensitivityOverrides")
+    def sensitivity_overrides(self) -> Sequence['outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSensitivityOverrideResult']:
+        """
+        List of per-host sensitivity overrides.
+        """
+        return pulumi.get(self, "sensitivity_overrides")
+
+    @_builtins.property
+    @pulumi.getter
+    def suspend(self) -> 'outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSuspendResult':
+        """
+        Scheduled suspension window.
+        """
+        return pulumi.get(self, "suspend")
+
+    @_builtins.property
+    @pulumi.getter(name="updateDate")
+    def update_date(self) -> _builtins.str:
+        """
+        Timestamp when the profile was last updated.
+        """
+        return pulumi.get(self, "update_date")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedBy")
+    def updated_by(self) -> _builtins.str:
+        """
+        User who last updated the profile.
+        """
+        return pulumi.get(self, "updated_by")
+
+    @_builtins.property
+    @pulumi.getter
+    def used(self) -> _builtins.bool:
+        """
+        Whether the profile is in use.
+        """
+        return pulumi.get(self, "used")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfilesBehavioralDdosProfileBypassConditionResult(dict):
+    def __init__(__self__, *,
+                 check_ips: _builtins.str,
+                 index: _builtins.int,
+                 name_wildcard: _builtins.bool,
+                 names: Sequence[_builtins.str],
+                 positive_match: _builtins.bool,
+                 type: _builtins.str,
+                 value_case_sensitive: _builtins.bool,
+                 value_wildcard: _builtins.bool,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str check_ips: Which IP to check for NetworkListCondition (e.g., connecting, xff).
+        :param _builtins.int index: Position of this condition in the list.
+        :param _builtins.bool name_wildcard: Whether to use wildcard matching for names.
+        :param Sequence[_builtins.str] names: List of names to match.
+        :param _builtins.bool positive_match: Whether this is a positive match (true) or negative match (false).
+        :param _builtins.str type: Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+        :param _builtins.bool value_case_sensitive: Whether value matching is case sensitive.
+        :param _builtins.bool value_wildcard: Whether to use wildcard matching for values.
+        :param Sequence[_builtins.str] values: List of values to match.
+        """
+        pulumi.set(__self__, "check_ips", check_ips)
+        pulumi.set(__self__, "index", index)
+        pulumi.set(__self__, "name_wildcard", name_wildcard)
+        pulumi.set(__self__, "names", names)
+        pulumi.set(__self__, "positive_match", positive_match)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value_case_sensitive", value_case_sensitive)
+        pulumi.set(__self__, "value_wildcard", value_wildcard)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter(name="checkIps")
+    def check_ips(self) -> _builtins.str:
+        """
+        Which IP to check for NetworkListCondition (e.g., connecting, xff).
+        """
+        return pulumi.get(self, "check_ips")
+
+    @_builtins.property
+    @pulumi.getter
+    def index(self) -> _builtins.int:
+        """
+        Position of this condition in the list.
+        """
+        return pulumi.get(self, "index")
+
+    @_builtins.property
+    @pulumi.getter(name="nameWildcard")
+    def name_wildcard(self) -> _builtins.bool:
+        """
+        Whether to use wildcard matching for names.
+        """
+        return pulumi.get(self, "name_wildcard")
+
+    @_builtins.property
+    @pulumi.getter
+    def names(self) -> Sequence[_builtins.str]:
+        """
+        List of names to match.
+        """
+        return pulumi.get(self, "names")
+
+    @_builtins.property
+    @pulumi.getter(name="positiveMatch")
+    def positive_match(self) -> _builtins.bool:
+        """
+        Whether this is a positive match (true) or negative match (false).
+        """
+        return pulumi.get(self, "positive_match")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valueCaseSensitive")
+    def value_case_sensitive(self) -> _builtins.bool:
+        """
+        Whether value matching is case sensitive.
+        """
+        return pulumi.get(self, "value_case_sensitive")
+
+    @_builtins.property
+    @pulumi.getter(name="valueWildcard")
+    def value_wildcard(self) -> _builtins.bool:
+        """
+        Whether to use wildcard matching for values.
+        """
+        return pulumi.get(self, "value_wildcard")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        List of values to match.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfilesBehavioralDdosProfileExceptionResult(dict):
+    def __init__(__self__, *,
+                 hosts: Sequence[_builtins.str],
+                 paths: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] hosts: List of hostnames to exclude.
+        :param Sequence[_builtins.str] paths: List of paths to exclude.
+        """
+        pulumi.set(__self__, "hosts", hosts)
+        pulumi.set(__self__, "paths", paths)
+
+    @_builtins.property
+    @pulumi.getter
+    def hosts(self) -> Sequence[_builtins.str]:
+        """
+        List of hostnames to exclude.
+        """
+        return pulumi.get(self, "hosts")
+
+    @_builtins.property
+    @pulumi.getter
+    def paths(self) -> Sequence[_builtins.str]:
+        """
+        List of paths to exclude.
+        """
+        return pulumi.get(self, "paths")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSensitivityOverrideResult(dict):
+    def __init__(__self__, *,
+                 host: _builtins.str,
+                 path: _builtins.str,
+                 sensitivity: _builtins.str):
+        """
+        :param _builtins.str host: Hostname for the sensitivity override.
+        :param _builtins.str path: Path for the sensitivity override.
+        :param _builtins.str sensitivity: Sensitivity level override.
+        """
+        pulumi.set(__self__, "host", host)
+        pulumi.set(__self__, "path", path)
+        pulumi.set(__self__, "sensitivity", sensitivity)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> _builtins.str:
+        """
+        Hostname for the sensitivity override.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        Path for the sensitivity override.
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def sensitivity(self) -> _builtins.str:
+        """
+        Sensitivity level override.
+        """
+        return pulumi.get(self, "sensitivity")
+
+
+@pulumi.output_type
+class GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSuspendResult(dict):
+    def __init__(__self__, *,
+                 from_date: _builtins.str,
+                 hostnames: Sequence[_builtins.str],
+                 to_date: _builtins.str):
+        """
+        :param _builtins.str from_date: Start of the suspension window (ISO-8601 string).
+        :param Sequence[_builtins.str] hostnames: Hostnames to suspend.
+        :param _builtins.str to_date: End of the suspension window (ISO-8601 string).
+        """
+        pulumi.set(__self__, "from_date", from_date)
+        pulumi.set(__self__, "hostnames", hostnames)
+        pulumi.set(__self__, "to_date", to_date)
+
+    @_builtins.property
+    @pulumi.getter(name="fromDate")
+    def from_date(self) -> _builtins.str:
+        """
+        Start of the suspension window (ISO-8601 string).
+        """
+        return pulumi.get(self, "from_date")
+
+    @_builtins.property
+    @pulumi.getter
+    def hostnames(self) -> Sequence[_builtins.str]:
+        """
+        Hostnames to suspend.
+        """
+        return pulumi.get(self, "hostnames")
+
+    @_builtins.property
+    @pulumi.getter(name="toDate")
+    def to_date(self) -> _builtins.str:
+        """
+        End of the suspension window (ISO-8601 string).
+        """
+        return pulumi.get(self, "to_date")
+
+
+@pulumi.output_type
+class GetAppsecClientsideProtectionConfigurationEdgeInjectionResult(dict):
+    def __init__(__self__, *,
+                 load_script_async: _builtins.bool):
+        """
+        :param _builtins.bool load_script_async: Whether to load the protection script asynchronously.
+        """
+        pulumi.set(__self__, "load_script_async", load_script_async)
+
+    @_builtins.property
+    @pulumi.getter(name="loadScriptAsync")
+    def load_script_async(self) -> _builtins.bool:
+        """
+        Whether to load the protection script asynchronously.
+        """
+        return pulumi.get(self, "load_script_async")
+
+
+@pulumi.output_type
+class GetAppsecClientsideProtectionConfigurationEdgeTestParametersResult(dict):
+    def __init__(__self__, *,
+                 disable_injection_key: _builtins.str,
+                 disable_injection_value: _builtins.str,
+                 force_injection_key: _builtins.str,
+                 force_injection_value: _builtins.str):
+        """
+        :param _builtins.str disable_injection_key: Query string key used to disable script injection.
+        :param _builtins.str disable_injection_value: Query string value used to disable script injection.
+        :param _builtins.str force_injection_key: Query string key used to force script injection.
+        :param _builtins.str force_injection_value: Query string value used to force script injection.
+        """
+        pulumi.set(__self__, "disable_injection_key", disable_injection_key)
+        pulumi.set(__self__, "disable_injection_value", disable_injection_value)
+        pulumi.set(__self__, "force_injection_key", force_injection_key)
+        pulumi.set(__self__, "force_injection_value", force_injection_value)
+
+    @_builtins.property
+    @pulumi.getter(name="disableInjectionKey")
+    def disable_injection_key(self) -> _builtins.str:
+        """
+        Query string key used to disable script injection.
+        """
+        return pulumi.get(self, "disable_injection_key")
+
+    @_builtins.property
+    @pulumi.getter(name="disableInjectionValue")
+    def disable_injection_value(self) -> _builtins.str:
+        """
+        Query string value used to disable script injection.
+        """
+        return pulumi.get(self, "disable_injection_value")
+
+    @_builtins.property
+    @pulumi.getter(name="forceInjectionKey")
+    def force_injection_key(self) -> _builtins.str:
+        """
+        Query string key used to force script injection.
+        """
+        return pulumi.get(self, "force_injection_key")
+
+    @_builtins.property
+    @pulumi.getter(name="forceInjectionValue")
+    def force_injection_value(self) -> _builtins.str:
+        """
+        Query string value used to force script injection.
+        """
+        return pulumi.get(self, "force_injection_value")
+
+
+@pulumi.output_type
+class GetAppsecClientsideProtectionConfigurationInjectionCriteriaResult(dict):
+    def __init__(__self__, *,
+                 injection_path_excludes: _builtins.str,
+                 injection_path_includes: _builtins.str,
+                 injection_percent: _builtins.int,
+                 injection_policy: _builtins.str,
+                 script_tag_attributes: Sequence[_builtins.str]):
+        """
+        :param _builtins.str injection_path_excludes: Paths where script injection is disabled.
+        :param _builtins.str injection_path_includes: Paths where script injection is enabled.
+        :param _builtins.int injection_percent: Percentage of requests that receive script injection (0-100).
+        :param _builtins.str injection_policy: Controls where in the page the script is injected.
+        :param Sequence[_builtins.str] script_tag_attributes: Custom HTML attributes to add to the injected script tag.
+        """
+        pulumi.set(__self__, "injection_path_excludes", injection_path_excludes)
+        pulumi.set(__self__, "injection_path_includes", injection_path_includes)
+        pulumi.set(__self__, "injection_percent", injection_percent)
+        pulumi.set(__self__, "injection_policy", injection_policy)
+        pulumi.set(__self__, "script_tag_attributes", script_tag_attributes)
+
+    @_builtins.property
+    @pulumi.getter(name="injectionPathExcludes")
+    def injection_path_excludes(self) -> _builtins.str:
+        """
+        Paths where script injection is disabled.
+        """
+        return pulumi.get(self, "injection_path_excludes")
+
+    @_builtins.property
+    @pulumi.getter(name="injectionPathIncludes")
+    def injection_path_includes(self) -> _builtins.str:
+        """
+        Paths where script injection is enabled.
+        """
+        return pulumi.get(self, "injection_path_includes")
+
+    @_builtins.property
+    @pulumi.getter(name="injectionPercent")
+    def injection_percent(self) -> _builtins.int:
+        """
+        Percentage of requests that receive script injection (0-100).
+        """
+        return pulumi.get(self, "injection_percent")
+
+    @_builtins.property
+    @pulumi.getter(name="injectionPolicy")
+    def injection_policy(self) -> _builtins.str:
+        """
+        Controls where in the page the script is injected.
+        """
+        return pulumi.get(self, "injection_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="scriptTagAttributes")
+    def script_tag_attributes(self) -> Sequence[_builtins.str]:
+        """
+        Custom HTML attributes to add to the injected script tag.
+        """
+        return pulumi.get(self, "script_tag_attributes")
+
+
+@pulumi.output_type
 class GetAppsecCustomRulesUsageRuleResult(dict):
     def __init__(__self__, *,
                  policies: Sequence['outputs.GetAppsecCustomRulesUsageRulePolicyResult'],
@@ -14880,6 +18936,145 @@ class GetAppsecRapidRulesRapidRuleResult(dict):
         The rapid rule name.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetAppsecScriptBehaviorRulesRuleResult(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 activity_type: _builtins.str,
+                 activity_values: Sequence[_builtins.str],
+                 activity_values_condition: _builtins.str,
+                 page_condition: _builtins.str,
+                 page_values: Sequence[_builtins.str],
+                 rule_description: _builtins.str,
+                 rule_id: _builtins.int,
+                 rule_name: _builtins.str,
+                 script_condition: _builtins.str,
+                 script_type: _builtins.str,
+                 script_values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str action: Action taken when the rule conditions are matched.
+        :param _builtins.str activity_type: Type of activity the rule controls.
+        :param Sequence[_builtins.str] activity_values: List of activity type values to match.
+        :param _builtins.str activity_values_condition: Condition type for matching activity type values.
+        :param _builtins.str page_condition: Condition type for matching page URLs.
+        :param Sequence[_builtins.str] page_values: List of page URL patterns to match.
+        :param _builtins.str rule_description: Description of the script behavior rule.
+        :param _builtins.int rule_id: Unique identifier of the script behavior rule.
+        :param _builtins.str rule_name: Name of the script behavior rule.
+        :param _builtins.str script_condition: Condition type for matching scripts.
+        :param _builtins.str script_type: Type of script to match.
+        :param Sequence[_builtins.str] script_values: List of script patterns to match.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "activity_type", activity_type)
+        pulumi.set(__self__, "activity_values", activity_values)
+        pulumi.set(__self__, "activity_values_condition", activity_values_condition)
+        pulumi.set(__self__, "page_condition", page_condition)
+        pulumi.set(__self__, "page_values", page_values)
+        pulumi.set(__self__, "rule_description", rule_description)
+        pulumi.set(__self__, "rule_id", rule_id)
+        pulumi.set(__self__, "rule_name", rule_name)
+        pulumi.set(__self__, "script_condition", script_condition)
+        pulumi.set(__self__, "script_type", script_type)
+        pulumi.set(__self__, "script_values", script_values)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        Action taken when the rule conditions are matched.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="activityType")
+    def activity_type(self) -> _builtins.str:
+        """
+        Type of activity the rule controls.
+        """
+        return pulumi.get(self, "activity_type")
+
+    @_builtins.property
+    @pulumi.getter(name="activityValues")
+    def activity_values(self) -> Sequence[_builtins.str]:
+        """
+        List of activity type values to match.
+        """
+        return pulumi.get(self, "activity_values")
+
+    @_builtins.property
+    @pulumi.getter(name="activityValuesCondition")
+    def activity_values_condition(self) -> _builtins.str:
+        """
+        Condition type for matching activity type values.
+        """
+        return pulumi.get(self, "activity_values_condition")
+
+    @_builtins.property
+    @pulumi.getter(name="pageCondition")
+    def page_condition(self) -> _builtins.str:
+        """
+        Condition type for matching page URLs.
+        """
+        return pulumi.get(self, "page_condition")
+
+    @_builtins.property
+    @pulumi.getter(name="pageValues")
+    def page_values(self) -> Sequence[_builtins.str]:
+        """
+        List of page URL patterns to match.
+        """
+        return pulumi.get(self, "page_values")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleDescription")
+    def rule_description(self) -> _builtins.str:
+        """
+        Description of the script behavior rule.
+        """
+        return pulumi.get(self, "rule_description")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> _builtins.int:
+        """
+        Unique identifier of the script behavior rule.
+        """
+        return pulumi.get(self, "rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleName")
+    def rule_name(self) -> _builtins.str:
+        """
+        Name of the script behavior rule.
+        """
+        return pulumi.get(self, "rule_name")
+
+    @_builtins.property
+    @pulumi.getter(name="scriptCondition")
+    def script_condition(self) -> _builtins.str:
+        """
+        Condition type for matching scripts.
+        """
+        return pulumi.get(self, "script_condition")
+
+    @_builtins.property
+    @pulumi.getter(name="scriptType")
+    def script_type(self) -> _builtins.str:
+        """
+        Type of script to match.
+        """
+        return pulumi.get(self, "script_type")
+
+    @_builtins.property
+    @pulumi.getter(name="scriptValues")
+    def script_values(self) -> Sequence[_builtins.str]:
+        """
+        List of script patterns to match.
+        """
+        return pulumi.get(self, "script_values")
 
 
 @pulumi.output_type
@@ -16017,7 +20212,6 @@ class GetCPSEnrollmentHttpChallengeResult(dict):
 class GetCPSEnrollmentNetworkConfigurationResult(dict):
     def __init__(__self__, *,
                  client_mutual_authentications: Sequence['outputs.GetCPSEnrollmentNetworkConfigurationClientMutualAuthenticationResult'],
-                 clone_dns_names: _builtins.bool,
                  disallowed_tls_versions: Sequence[_builtins.str],
                  dns_names: Sequence[_builtins.str],
                  enable_for_all_sans: _builtins.bool,
@@ -16028,7 +20222,6 @@ class GetCPSEnrollmentNetworkConfigurationResult(dict):
                  quic_enabled: _builtins.bool):
         """
         :param Sequence['GetCPSEnrollmentNetworkConfigurationClientMutualAuthenticationArgs'] client_mutual_authentications: The trust chain configuration used for client mutual authentication
-        :param _builtins.bool clone_dns_names: Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
         :param Sequence[_builtins.str] disallowed_tls_versions: TLS versions which are disallowed
         :param Sequence[_builtins.str] dns_names: Explicit DNS names for traffic direction when enable_for_all_sans is false
         :param _builtins.bool enable_for_all_sans: When true, traffic is directed using all SANs listed in the enrollment
@@ -16039,7 +20232,6 @@ class GetCPSEnrollmentNetworkConfigurationResult(dict):
         :param _builtins.bool quic_enabled: Enable QUIC protocol
         """
         pulumi.set(__self__, "client_mutual_authentications", client_mutual_authentications)
-        pulumi.set(__self__, "clone_dns_names", clone_dns_names)
         pulumi.set(__self__, "disallowed_tls_versions", disallowed_tls_versions)
         pulumi.set(__self__, "dns_names", dns_names)
         pulumi.set(__self__, "enable_for_all_sans", enable_for_all_sans)
@@ -16056,15 +20248,6 @@ class GetCPSEnrollmentNetworkConfigurationResult(dict):
         The trust chain configuration used for client mutual authentication
         """
         return pulumi.get(self, "client_mutual_authentications")
-
-    @_builtins.property
-    @pulumi.getter(name="cloneDnsNames")
-    @_utilities.deprecated("""Use enable_for_all_sans instead.""")
-    def clone_dns_names(self) -> _builtins.bool:
-        """
-        Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
-        """
-        return pulumi.get(self, "clone_dns_names")
 
     @_builtins.property
     @pulumi.getter(name="disallowedTlsVersions")
@@ -16875,7 +21058,6 @@ class GetCPSEnrollmentsEnrollmentCsrResult(dict):
 class GetCPSEnrollmentsEnrollmentNetworkConfigurationResult(dict):
     def __init__(__self__, *,
                  client_mutual_authentications: Sequence['outputs.GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthenticationResult'],
-                 clone_dns_names: _builtins.bool,
                  disallowed_tls_versions: Sequence[_builtins.str],
                  dns_names: Sequence[_builtins.str],
                  enable_for_all_sans: _builtins.bool,
@@ -16886,7 +21068,6 @@ class GetCPSEnrollmentsEnrollmentNetworkConfigurationResult(dict):
                  quic_enabled: _builtins.bool):
         """
         :param Sequence['GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthenticationArgs'] client_mutual_authentications: The trust chain configuration used for client mutual authentication
-        :param _builtins.bool clone_dns_names: Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
         :param Sequence[_builtins.str] disallowed_tls_versions: TLS versions which are disallowed
         :param Sequence[_builtins.str] dns_names: Explicit DNS names for traffic direction when enable_for_all_sans is false
         :param _builtins.bool enable_for_all_sans: When true, traffic is directed using all SANs listed in the enrollment
@@ -16897,7 +21078,6 @@ class GetCPSEnrollmentsEnrollmentNetworkConfigurationResult(dict):
         :param _builtins.bool quic_enabled: Enable QUIC protocol
         """
         pulumi.set(__self__, "client_mutual_authentications", client_mutual_authentications)
-        pulumi.set(__self__, "clone_dns_names", clone_dns_names)
         pulumi.set(__self__, "disallowed_tls_versions", disallowed_tls_versions)
         pulumi.set(__self__, "dns_names", dns_names)
         pulumi.set(__self__, "enable_for_all_sans", enable_for_all_sans)
@@ -16914,15 +21094,6 @@ class GetCPSEnrollmentsEnrollmentNetworkConfigurationResult(dict):
         The trust chain configuration used for client mutual authentication
         """
         return pulumi.get(self, "client_mutual_authentications")
-
-    @_builtins.property
-    @pulumi.getter(name="cloneDnsNames")
-    @_utilities.deprecated("""Use enable_for_all_sans instead.""")
-    def clone_dns_names(self) -> _builtins.bool:
-        """
-        Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
-        """
-        return pulumi.get(self, "clone_dns_names")
 
     @_builtins.property
     @pulumi.getter(name="disallowedTlsVersions")
@@ -17964,6 +22135,159 @@ class GetCloudaccessKeyPropertiesPropertyResult(dict):
 
 
 @pulumi.output_type
+class GetCloudaccessKeyVersionAssociationsAssociationResult(dict):
+    def __init__(__self__, *,
+                 environments: Sequence['outputs.GetCloudaccessKeyVersionAssociationsAssociationEnvironmentResult'],
+                 properties: Sequence['outputs.GetCloudaccessKeyVersionAssociationsAssociationPropertyResult']):
+        """
+        :param Sequence['GetCloudaccessKeyVersionAssociationsAssociationEnvironmentArgs'] environments: Delivery Manager environment lookup results, one per environment.
+        :param Sequence['GetCloudaccessKeyVersionAssociationsAssociationPropertyArgs'] properties: Property Manager properties using this access key version.
+        """
+        pulumi.set(__self__, "environments", environments)
+        pulumi.set(__self__, "properties", properties)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> Sequence['outputs.GetCloudaccessKeyVersionAssociationsAssociationEnvironmentResult']:
+        """
+        Delivery Manager environment lookup results, one per environment.
+        """
+        return pulumi.get(self, "environments")
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> Sequence['outputs.GetCloudaccessKeyVersionAssociationsAssociationPropertyResult']:
+        """
+        Property Manager properties using this access key version.
+        """
+        return pulumi.get(self, "properties")
+
+
+@pulumi.output_type
+class GetCloudaccessKeyVersionAssociationsAssociationEnvironmentResult(dict):
+    def __init__(__self__, *,
+                 environment_display_name: _builtins.str,
+                 environment_name: _builtins.str,
+                 production_version: _builtins.int,
+                 staging_version: _builtins.int,
+                 workspace_display_name: _builtins.str,
+                 workspace_name: _builtins.str):
+        """
+        :param _builtins.str environment_display_name: The human-readable environment name.
+        :param _builtins.str environment_name: The environment name.
+        :param _builtins.int production_version: Identifies the specific environment version whose production status is either active or activating.
+        :param _builtins.int staging_version: Identifies the specific environment version whose staging status is either active or activating.
+        :param _builtins.str workspace_display_name: The human-readable workspace name.
+        :param _builtins.str workspace_name: The workspace name.
+        """
+        pulumi.set(__self__, "environment_display_name", environment_display_name)
+        pulumi.set(__self__, "environment_name", environment_name)
+        pulumi.set(__self__, "production_version", production_version)
+        pulumi.set(__self__, "staging_version", staging_version)
+        pulumi.set(__self__, "workspace_display_name", workspace_display_name)
+        pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentDisplayName")
+    def environment_display_name(self) -> _builtins.str:
+        """
+        The human-readable environment name.
+        """
+        return pulumi.get(self, "environment_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentName")
+    def environment_name(self) -> _builtins.str:
+        """
+        The environment name.
+        """
+        return pulumi.get(self, "environment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="productionVersion")
+    def production_version(self) -> _builtins.int:
+        """
+        Identifies the specific environment version whose production status is either active or activating.
+        """
+        return pulumi.get(self, "production_version")
+
+    @_builtins.property
+    @pulumi.getter(name="stagingVersion")
+    def staging_version(self) -> _builtins.int:
+        """
+        Identifies the specific environment version whose staging status is either active or activating.
+        """
+        return pulumi.get(self, "staging_version")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDisplayName")
+    def workspace_display_name(self) -> _builtins.str:
+        """
+        The human-readable workspace name.
+        """
+        return pulumi.get(self, "workspace_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> _builtins.str:
+        """
+        The workspace name.
+        """
+        return pulumi.get(self, "workspace_name")
+
+
+@pulumi.output_type
+class GetCloudaccessKeyVersionAssociationsAssociationPropertyResult(dict):
+    def __init__(__self__, *,
+                 production_version: _builtins.int,
+                 property_id: _builtins.str,
+                 property_name: _builtins.str,
+                 staging_version: _builtins.int):
+        """
+        :param _builtins.int production_version: Identifies the specific property version whose production status is either active or activating.
+        :param _builtins.str property_id: The unique identifier Akamai assigned to the matching property.
+        :param _builtins.str property_name: Identifies the specific property name whose Origin Characteristics behavior uses the access key version.
+        :param _builtins.int staging_version: Identifies the specific property version whose staging status is either active or activating.
+        """
+        pulumi.set(__self__, "production_version", production_version)
+        pulumi.set(__self__, "property_id", property_id)
+        pulumi.set(__self__, "property_name", property_name)
+        pulumi.set(__self__, "staging_version", staging_version)
+
+    @_builtins.property
+    @pulumi.getter(name="productionVersion")
+    def production_version(self) -> _builtins.int:
+        """
+        Identifies the specific property version whose production status is either active or activating.
+        """
+        return pulumi.get(self, "production_version")
+
+    @_builtins.property
+    @pulumi.getter(name="propertyId")
+    def property_id(self) -> _builtins.str:
+        """
+        The unique identifier Akamai assigned to the matching property.
+        """
+        return pulumi.get(self, "property_id")
+
+    @_builtins.property
+    @pulumi.getter(name="propertyName")
+    def property_name(self) -> _builtins.str:
+        """
+        Identifies the specific property name whose Origin Characteristics behavior uses the access key version.
+        """
+        return pulumi.get(self, "property_name")
+
+    @_builtins.property
+    @pulumi.getter(name="stagingVersion")
+    def staging_version(self) -> _builtins.int:
+        """
+        Identifies the specific property version whose staging status is either active or activating.
+        """
+        return pulumi.get(self, "staging_version")
+
+
+@pulumi.output_type
 class GetCloudaccessKeyVersionsAccessKeyVersionResult(dict):
     def __init__(__self__, *,
                  cloud_access_key_id: _builtins.str,
@@ -18201,6 +22525,35 @@ class GetCloudaccessKeysAccessKeyNetworkConfigurationResult(dict):
 
 
 @pulumi.output_type
+class GetCloudcertificatesActivationStatusErrorResult(dict):
+    def __init__(__self__, *,
+                 message: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str message: Error message information when the activation failed.
+        :param _builtins.str type: Error type information when the activation failed.
+        """
+        pulumi.set(__self__, "message", message)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> _builtins.str:
+        """
+        Error message information when the activation failed.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Error type information when the activation failed.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
 class GetCloudcertificatesActivationsActivationResult(dict):
     def __init__(__self__, *,
                  activation_created_time: _builtins.str,
@@ -18209,29 +22562,25 @@ class GetCloudcertificatesActivationsActivationResult(dict):
                  activation_status: _builtins.str,
                  activation_type: _builtins.str,
                  created_by: _builtins.str,
-                 error_types: _builtins.str,
+                 errors: Sequence['outputs.GetCloudcertificatesActivationsActivationErrorResult'],
                  generation_id: _builtins.int,
-                 in_progress_hostname_count: _builtins.int,
                  lineage_id: _builtins.int,
                  modified_by: _builtins.str,
                  pre_empted_by: _builtins.int,
-                 target_environment: _builtins.str,
-                 total_hostname_count: _builtins.int):
+                 target_environment: _builtins.str):
         """
         :param _builtins.str activation_created_time: The time the activation request was created.
         :param _builtins.int activation_id: The unique identifier of the activation request.
         :param _builtins.str activation_modified_time: The time the activation request was last modified.
-        :param _builtins.str activation_status: The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+        :param _builtins.str activation_status: The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
         :param _builtins.str activation_type: The type of the activation operation: `PROMOTE`, `ROLLBACK`, or `REPLACE_STAGING`.
         :param _builtins.str created_by: The user who created the activation request.
-        :param _builtins.str error_types: Error type information when the activation failed, or null otherwise.
+        :param Sequence['GetCloudcertificatesActivationsActivationErrorArgs'] errors: Errors recorded while processing the activation. Empty when there are none.
         :param _builtins.int generation_id: The unique identifier of the generation being activated.
-        :param _builtins.int in_progress_hostname_count: The number of hostnames still in progress for this activation, or null if not yet known.
         :param _builtins.int lineage_id: The unique identifier of the certificate lineage associated with the activation.
         :param _builtins.str modified_by: The user who last modified the activation request.
         :param _builtins.int pre_empted_by: The activation request that pre-empted (superseded) this one, or null if this activation was not pre-empted.
         :param _builtins.str target_environment: The target network for the generation activation: `STAGING` or `PRODUCTION`.
-        :param _builtins.int total_hostname_count: The total number of hostnames being deployed as part of this activation, or null if not yet known.
         """
         pulumi.set(__self__, "activation_created_time", activation_created_time)
         pulumi.set(__self__, "activation_id", activation_id)
@@ -18239,14 +22588,12 @@ class GetCloudcertificatesActivationsActivationResult(dict):
         pulumi.set(__self__, "activation_status", activation_status)
         pulumi.set(__self__, "activation_type", activation_type)
         pulumi.set(__self__, "created_by", created_by)
-        pulumi.set(__self__, "error_types", error_types)
+        pulumi.set(__self__, "errors", errors)
         pulumi.set(__self__, "generation_id", generation_id)
-        pulumi.set(__self__, "in_progress_hostname_count", in_progress_hostname_count)
         pulumi.set(__self__, "lineage_id", lineage_id)
         pulumi.set(__self__, "modified_by", modified_by)
         pulumi.set(__self__, "pre_empted_by", pre_empted_by)
         pulumi.set(__self__, "target_environment", target_environment)
-        pulumi.set(__self__, "total_hostname_count", total_hostname_count)
 
     @_builtins.property
     @pulumi.getter(name="activationCreatedTime")
@@ -18276,7 +22623,7 @@ class GetCloudcertificatesActivationsActivationResult(dict):
     @pulumi.getter(name="activationStatus")
     def activation_status(self) -> _builtins.str:
         """
-        The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+        The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
         """
         return pulumi.get(self, "activation_status")
 
@@ -18297,12 +22644,12 @@ class GetCloudcertificatesActivationsActivationResult(dict):
         return pulumi.get(self, "created_by")
 
     @_builtins.property
-    @pulumi.getter(name="errorTypes")
-    def error_types(self) -> _builtins.str:
+    @pulumi.getter
+    def errors(self) -> Sequence['outputs.GetCloudcertificatesActivationsActivationErrorResult']:
         """
-        Error type information when the activation failed, or null otherwise.
+        Errors recorded while processing the activation. Empty when there are none.
         """
-        return pulumi.get(self, "error_types")
+        return pulumi.get(self, "errors")
 
     @_builtins.property
     @pulumi.getter(name="generationId")
@@ -18311,14 +22658,6 @@ class GetCloudcertificatesActivationsActivationResult(dict):
         The unique identifier of the generation being activated.
         """
         return pulumi.get(self, "generation_id")
-
-    @_builtins.property
-    @pulumi.getter(name="inProgressHostnameCount")
-    def in_progress_hostname_count(self) -> _builtins.int:
-        """
-        The number of hostnames still in progress for this activation, or null if not yet known.
-        """
-        return pulumi.get(self, "in_progress_hostname_count")
 
     @_builtins.property
     @pulumi.getter(name="lineageId")
@@ -18352,13 +22691,34 @@ class GetCloudcertificatesActivationsActivationResult(dict):
         """
         return pulumi.get(self, "target_environment")
 
+
+@pulumi.output_type
+class GetCloudcertificatesActivationsActivationErrorResult(dict):
+    def __init__(__self__, *,
+                 message: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str message: Error message information when the activation failed.
+        :param _builtins.str type: Error type information when the activation failed.
+        """
+        pulumi.set(__self__, "message", message)
+        pulumi.set(__self__, "type", type)
+
     @_builtins.property
-    @pulumi.getter(name="totalHostnameCount")
-    def total_hostname_count(self) -> _builtins.int:
+    @pulumi.getter
+    def message(self) -> _builtins.str:
         """
-        The total number of hostnames being deployed as part of this activation, or null if not yet known.
+        Error message information when the activation failed.
         """
-        return pulumi.get(self, "total_hostname_count")
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Error type information when the activation failed.
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type
@@ -27368,19 +31728,22 @@ class GetDatastreamDatasetFieldsDatasetFieldResult(dict):
                  dataset_field_group: _builtins.str,
                  dataset_field_id: _builtins.int,
                  dataset_field_json_key: _builtins.str,
-                 dataset_field_name: _builtins.str):
+                 dataset_field_name: _builtins.str,
+                 dataset_field_type: _builtins.str):
         """
         :param _builtins.str dataset_field_description: Describes the data set field
         :param _builtins.str dataset_field_group: A name of the group for data set field
         :param _builtins.int dataset_field_id: Identifies the field
         :param _builtins.str dataset_field_json_key: Specifies the JSON key for the field in a log line
         :param _builtins.str dataset_field_name: A name of the data set field
+        :param _builtins.str dataset_field_type: The type of the data set field: `General`, `WebSocket`, or empty if the API omits it. Populated only when `delivery_manager_support = true`. A field is a WebSocket field when its type matches `WebSocket` case-insensitively, and a general field otherwise. List a `WebSocket` field in `websocket_dataset_fields` of the `Datastream` resource. A field ID that general and WebSocket logs share is listed once for each type.
         """
         pulumi.set(__self__, "dataset_field_description", dataset_field_description)
         pulumi.set(__self__, "dataset_field_group", dataset_field_group)
         pulumi.set(__self__, "dataset_field_id", dataset_field_id)
         pulumi.set(__self__, "dataset_field_json_key", dataset_field_json_key)
         pulumi.set(__self__, "dataset_field_name", dataset_field_name)
+        pulumi.set(__self__, "dataset_field_type", dataset_field_type)
 
     @_builtins.property
     @pulumi.getter(name="datasetFieldDescription")
@@ -27422,6 +31785,14 @@ class GetDatastreamDatasetFieldsDatasetFieldResult(dict):
         """
         return pulumi.get(self, "dataset_field_name")
 
+    @_builtins.property
+    @pulumi.getter(name="datasetFieldType")
+    def dataset_field_type(self) -> _builtins.str:
+        """
+        The type of the data set field: `General`, `WebSocket`, or empty if the API omits it. Populated only when `delivery_manager_support = true`. A field is a WebSocket field when its type matches `WebSocket` case-insensitively, and a general field otherwise. List a `WebSocket` field in `websocket_dataset_fields` of the `Datastream` resource. A field ID that general and WebSocket logs share is listed once for each type.
+        """
+        return pulumi.get(self, "dataset_field_type")
+
 
 @pulumi.output_type
 class GetDatastreamsStreamsDetailResult(dict):
@@ -27430,6 +31801,7 @@ class GetDatastreamsStreamsDetailResult(dict):
                  contract_id: _builtins.str,
                  created_by: _builtins.str,
                  created_date: _builtins.str,
+                 environments: Sequence['outputs.GetDatastreamsStreamsDetailEnvironmentResult'],
                  group_id: _builtins.int,
                  integration_type: _builtins.str,
                  latest_version: _builtins.int,
@@ -27442,12 +31814,14 @@ class GetDatastreamsStreamsDetailResult(dict):
                  stream_id: _builtins.int,
                  stream_name: _builtins.str,
                  stream_status: _builtins.str,
-                 stream_version: _builtins.int):
+                 stream_version: _builtins.int,
+                 zones: Sequence['outputs.GetDatastreamsStreamsDetailZoneResult']):
         """
         :param Sequence['GetDatastreamsStreamsDetailAppSecConfigArgs'] app_sec_configs: List of AppSec configs associated with the stream.
         :param _builtins.str contract_id: Identifies the contract that the stream is associated with.
         :param _builtins.str created_by: The username who created the stream.
         :param _builtins.str created_date: The date and time when the stream was created.
+        :param Sequence['GetDatastreamsStreamsDetailEnvironmentArgs'] environments: List of environments associated with the stream. Populated only when `delivery_manager_support = true`.
         :param _builtins.int group_id: Identifies the group where the stream is created.
         :param _builtins.str integration_type: The integration mode for the stream in datastream (e.g., PM_DEPENDENT, HYBRID, DS_MANAGED)
         :param _builtins.int latest_version: Identifies the latestVersion version of the stream.
@@ -27461,11 +31835,13 @@ class GetDatastreamsStreamsDetailResult(dict):
         :param _builtins.str stream_name: The name of the stream.
         :param _builtins.str stream_status: The activation status of the stream.
         :param _builtins.int stream_version: Identifies the current version of the stream.
+        :param Sequence['GetDatastreamsStreamsDetailZoneArgs'] zones: Edge DNS zones associated with an EDNS stream.
         """
         pulumi.set(__self__, "app_sec_configs", app_sec_configs)
         pulumi.set(__self__, "contract_id", contract_id)
         pulumi.set(__self__, "created_by", created_by)
         pulumi.set(__self__, "created_date", created_date)
+        pulumi.set(__self__, "environments", environments)
         pulumi.set(__self__, "group_id", group_id)
         pulumi.set(__self__, "integration_type", integration_type)
         pulumi.set(__self__, "latest_version", latest_version)
@@ -27479,6 +31855,7 @@ class GetDatastreamsStreamsDetailResult(dict):
         pulumi.set(__self__, "stream_name", stream_name)
         pulumi.set(__self__, "stream_status", stream_status)
         pulumi.set(__self__, "stream_version", stream_version)
+        pulumi.set(__self__, "zones", zones)
 
     @_builtins.property
     @pulumi.getter(name="appSecConfigs")
@@ -27511,6 +31888,14 @@ class GetDatastreamsStreamsDetailResult(dict):
         The date and time when the stream was created.
         """
         return pulumi.get(self, "created_date")
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> Sequence['outputs.GetDatastreamsStreamsDetailEnvironmentResult']:
+        """
+        List of environments associated with the stream. Populated only when `delivery_manager_support = true`.
+        """
+        return pulumi.get(self, "environments")
 
     @_builtins.property
     @pulumi.getter(name="groupId")
@@ -27616,6 +32001,14 @@ class GetDatastreamsStreamsDetailResult(dict):
         """
         return pulumi.get(self, "stream_version")
 
+    @_builtins.property
+    @pulumi.getter
+    def zones(self) -> Sequence['outputs.GetDatastreamsStreamsDetailZoneResult']:
+        """
+        Edge DNS zones associated with an EDNS stream.
+        """
+        return pulumi.get(self, "zones")
+
 
 @pulumi.output_type
 class GetDatastreamsStreamsDetailAppSecConfigResult(dict):
@@ -27644,6 +32037,79 @@ class GetDatastreamsStreamsDetailAppSecConfigResult(dict):
         The descriptive label for the AppSec config.
         """
         return pulumi.get(self, "app_sec_name")
+
+
+@pulumi.output_type
+class GetDatastreamsStreamsDetailEnvironmentResult(dict):
+    def __init__(__self__, *,
+                 environment_id: _builtins.int,
+                 environment_name: _builtins.str,
+                 hostname_lists: Sequence[_builtins.str],
+                 integration_type: _builtins.str,
+                 workspace_id: _builtins.int,
+                 workspace_name: _builtins.str):
+        """
+        :param _builtins.int environment_id: The identifier of the environment.
+        :param _builtins.str environment_name: The descriptive label for the environment.
+        :param Sequence[_builtins.str] hostname_lists: The hostnames associated with the environment.
+        :param _builtins.str integration_type: The integration mode for the environment in datastream (e.g., DS_MANAGED).
+        :param _builtins.int workspace_id: The identifier of the workspace of the environment.
+        :param _builtins.str workspace_name: The name of the workspace of the environment.
+        """
+        pulumi.set(__self__, "environment_id", environment_id)
+        pulumi.set(__self__, "environment_name", environment_name)
+        pulumi.set(__self__, "hostname_lists", hostname_lists)
+        pulumi.set(__self__, "integration_type", integration_type)
+        pulumi.set(__self__, "workspace_id", workspace_id)
+        pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentId")
+    def environment_id(self) -> _builtins.int:
+        """
+        The identifier of the environment.
+        """
+        return pulumi.get(self, "environment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentName")
+    def environment_name(self) -> _builtins.str:
+        """
+        The descriptive label for the environment.
+        """
+        return pulumi.get(self, "environment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="hostnameLists")
+    def hostname_lists(self) -> Sequence[_builtins.str]:
+        """
+        The hostnames associated with the environment.
+        """
+        return pulumi.get(self, "hostname_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="integrationType")
+    def integration_type(self) -> _builtins.str:
+        """
+        The integration mode for the environment in datastream (e.g., DS_MANAGED).
+        """
+        return pulumi.get(self, "integration_type")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceId")
+    def workspace_id(self) -> _builtins.int:
+        """
+        The identifier of the workspace of the environment.
+        """
+        return pulumi.get(self, "workspace_id")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> _builtins.str:
+        """
+        The name of the workspace of the environment.
+        """
+        return pulumi.get(self, "workspace_name")
 
 
 @pulumi.output_type
@@ -27727,40 +32193,574 @@ class GetDatastreamsStreamsDetailServiceIdResult(dict):
 
 
 @pulumi.output_type
+class GetDatastreamsStreamsDetailZoneResult(dict):
+    def __init__(__self__, *,
+                 zone_id: _builtins.int,
+                 zone_name: _builtins.str):
+        """
+        :param _builtins.int zone_id: The identifier of the zone.
+        :param _builtins.str zone_name: The name of the zone.
+        """
+        pulumi.set(__self__, "zone_id", zone_id)
+        pulumi.set(__self__, "zone_name", zone_name)
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.int:
+        """
+        The identifier of the zone.
+        """
+        return pulumi.get(self, "zone_id")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneName")
+    def zone_name(self) -> _builtins.str:
+        """
+        The name of the zone.
+        """
+        return pulumi.get(self, "zone_name")
+
+
+@pulumi.output_type
+class GetEaaAppCategoriesAppcategoryResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 uuid_url: _builtins.str):
+        """
+        :param _builtins.str name: The name of the application category.
+        :param _builtins.str uuid_url: The UUID URL of the application category.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the application category.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> _builtins.str:
+        """
+        The UUID URL of the application category.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class GetEaaApplicationsAppResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 uuid_url: _builtins.str):
+        """
+        :param _builtins.str name: The name of the application.
+        :param _builtins.str uuid_url: The application's URL-safe identifier, used to reference it from other EAA resources.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the application.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> _builtins.str:
+        """
+        The application's URL-safe identifier, used to reference it from other EAA resources.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class GetEaaConnectorsConnectorResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 os_version: _builtins.str,
+                 private_ip: _builtins.str,
+                 public_ip: _builtins.str,
+                 reach: _builtins.int,
+                 region: _builtins.str,
+                 state: _builtins.int,
+                 type: _builtins.int,
+                 uuid: _builtins.str,
+                 uuid_url: _builtins.str):
+        """
+        :param _builtins.str name: The name of the connector.
+        :param _builtins.str os_version: The operating system version of the connector.
+        :param _builtins.str private_ip: The private IP address of the connector.
+        :param _builtins.str public_ip: The public IP address of the connector.
+        :param _builtins.int reach: The connector's reachability, either `0` for unreachable or `1` for reachable.
+        :param _builtins.str region: The region where the connector is located.
+        :param _builtins.int state: The connector's provisioning state. Possible values are: `0` not created, `1` created, `2` not installed, `3` not verified, `4` verified, `5` unenrolled, `6` enrolled, `7` not configured, or `8` configured.
+        :param _builtins.int type: The connector's deployment type, returned by the API as `agent_type`. Possible values are: `1` for a virtual machine, `2` for IPsec, or `3` for GRE.
+        :param _builtins.str uuid: The UUID of the connector.
+        :param _builtins.str uuid_url: The connector's URL-safe identifier, used to reference it from other EAA resources.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "os_version", os_version)
+        pulumi.set(__self__, "private_ip", private_ip)
+        pulumi.set(__self__, "public_ip", public_ip)
+        pulumi.set(__self__, "reach", reach)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "state", state)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "uuid", uuid)
+        pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the connector.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="osVersion")
+    def os_version(self) -> _builtins.str:
+        """
+        The operating system version of the connector.
+        """
+        return pulumi.get(self, "os_version")
+
+    @_builtins.property
+    @pulumi.getter(name="privateIp")
+    def private_ip(self) -> _builtins.str:
+        """
+        The private IP address of the connector.
+        """
+        return pulumi.get(self, "private_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="publicIp")
+    def public_ip(self) -> _builtins.str:
+        """
+        The public IP address of the connector.
+        """
+        return pulumi.get(self, "public_ip")
+
+    @_builtins.property
+    @pulumi.getter
+    def reach(self) -> _builtins.int:
+        """
+        The connector's reachability, either `0` for unreachable or `1` for reachable.
+        """
+        return pulumi.get(self, "reach")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        The region where the connector is located.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> _builtins.int:
+        """
+        The connector's provisioning state. Possible values are: `0` not created, `1` created, `2` not installed, `3` not verified, `4` verified, `5` unenrolled, `6` enrolled, `7` not configured, or `8` configured.
+        """
+        return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.int:
+        """
+        The connector's deployment type, returned by the API as `agent_type`. Possible values are: `1` for a virtual machine, `2` for IPsec, or `3` for GRE.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> _builtins.str:
+        """
+        The UUID of the connector.
+        """
+        return pulumi.get(self, "uuid")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> _builtins.str:
+        """
+        The connector's URL-safe identifier, used to reference it from other EAA resources.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class GetEaaIdpsIdpResult(dict):
+    def __init__(__self__, *,
+                 directories: Sequence['outputs.GetEaaIdpsIdpDirectoryResult'],
+                 name: _builtins.str,
+                 uuid_url: _builtins.str):
+        """
+        :param Sequence['GetEaaIdpsIdpDirectoryArgs'] directories: List of directories associated with this identity provider.
+        :param _builtins.str name: The name of the identity provider.
+        :param _builtins.str uuid_url: The UUID URL of the identity provider.
+        """
+        pulumi.set(__self__, "directories", directories)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def directories(self) -> Sequence['outputs.GetEaaIdpsIdpDirectoryResult']:
+        """
+        List of directories associated with this identity provider.
+        """
+        return pulumi.get(self, "directories")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the identity provider.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> _builtins.str:
+        """
+        The UUID URL of the identity provider.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class GetEaaIdpsIdpDirectoryResult(dict):
+    def __init__(__self__, *,
+                 groups: Sequence['outputs.GetEaaIdpsIdpDirectoryGroupResult'],
+                 name: _builtins.str,
+                 uuid: _builtins.str):
+        """
+        :param Sequence['GetEaaIdpsIdpDirectoryGroupArgs'] groups: List of groups within this directory.
+        :param _builtins.str name: The name of the directory.
+        :param _builtins.str uuid: The UUID of the directory.
+        """
+        pulumi.set(__self__, "groups", groups)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "uuid", uuid)
+
+    @_builtins.property
+    @pulumi.getter
+    def groups(self) -> Sequence['outputs.GetEaaIdpsIdpDirectoryGroupResult']:
+        """
+        List of groups within this directory.
+        """
+        return pulumi.get(self, "groups")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the directory.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> _builtins.str:
+        """
+        The UUID of the directory.
+        """
+        return pulumi.get(self, "uuid")
+
+
+@pulumi.output_type
+class GetEaaIdpsIdpDirectoryGroupResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 uuid_url: _builtins.str):
+        """
+        :param _builtins.str name: The name of the group.
+        :param _builtins.str uuid_url: The UUID URL of the group.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the group.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> _builtins.str:
+        """
+        The UUID URL of the group.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class GetEaaPopsPopResult(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 description: _builtins.str,
+                 facility: _builtins.str,
+                 modified_at: _builtins.str,
+                 name: _builtins.str,
+                 pop_categories: Sequence[_builtins.str],
+                 pop_type: _builtins.str,
+                 region: _builtins.str,
+                 related_failover_name: _builtins.str,
+                 related_failover_pop: _builtins.str,
+                 uuid_url: _builtins.str):
+        """
+        :param _builtins.str created_at: The time the POP was created.
+        :param _builtins.str description: The description of the POP.
+        :param _builtins.str facility: The facility of the POP.
+        :param _builtins.str modified_at: The time the POP was last modified.
+        :param _builtins.str name: The name of the POP.
+        :param Sequence[_builtins.str] pop_categories: List of POP categories.
+        :param _builtins.str pop_type: The type of the POP.
+        :param _builtins.str region: The region of the POP.
+        :param _builtins.str related_failover_name: The name of the related failover POP.
+        :param _builtins.str related_failover_pop: The related failover POP.
+        :param _builtins.str uuid_url: The UUID URL of the POP.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "facility", facility)
+        pulumi.set(__self__, "modified_at", modified_at)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "pop_categories", pop_categories)
+        pulumi.set(__self__, "pop_type", pop_type)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "related_failover_name", related_failover_name)
+        pulumi.set(__self__, "related_failover_pop", related_failover_pop)
+        pulumi.set(__self__, "uuid_url", uuid_url)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        The time the POP was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        The description of the POP.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def facility(self) -> _builtins.str:
+        """
+        The facility of the POP.
+        """
+        return pulumi.get(self, "facility")
+
+    @_builtins.property
+    @pulumi.getter(name="modifiedAt")
+    def modified_at(self) -> _builtins.str:
+        """
+        The time the POP was last modified.
+        """
+        return pulumi.get(self, "modified_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the POP.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="popCategories")
+    def pop_categories(self) -> Sequence[_builtins.str]:
+        """
+        List of POP categories.
+        """
+        return pulumi.get(self, "pop_categories")
+
+    @_builtins.property
+    @pulumi.getter(name="popType")
+    def pop_type(self) -> _builtins.str:
+        """
+        The type of the POP.
+        """
+        return pulumi.get(self, "pop_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        The region of the POP.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="relatedFailoverName")
+    def related_failover_name(self) -> _builtins.str:
+        """
+        The name of the related failover POP.
+        """
+        return pulumi.get(self, "related_failover_name")
+
+    @_builtins.property
+    @pulumi.getter(name="relatedFailoverPop")
+    def related_failover_pop(self) -> _builtins.str:
+        """
+        The related failover POP.
+        """
+        return pulumi.get(self, "related_failover_pop")
+
+    @_builtins.property
+    @pulumi.getter(name="uuidUrl")
+    def uuid_url(self) -> _builtins.str:
+        """
+        The UUID URL of the POP.
+        """
+        return pulumi.get(self, "uuid_url")
+
+
+@pulumi.output_type
+class GetEaaTlsCipherSuitesCipherSuiteResult(dict):
+    def __init__(__self__, *,
+                 default: _builtins.bool,
+                 name: _builtins.str,
+                 selected: _builtins.bool,
+                 ssl_cipher: _builtins.str,
+                 ssl_protocols: _builtins.str,
+                 weak_cipher: _builtins.bool):
+        """
+        :param _builtins.bool default: Whether this is the default cipher suite.
+        :param _builtins.str name: The name of the cipher suite.
+        :param _builtins.bool selected: Whether this cipher suite is currently selected.
+        :param _builtins.str ssl_cipher: The cipher algorithm name.
+        :param _builtins.str ssl_protocols: The supported SSL/TLS protocol versions, as a single API-formatted string, for example `TLSv1.3 TLSv1.2;`.
+        :param _builtins.bool weak_cipher: Whether this cipher is considered weak.
+        """
+        pulumi.set(__self__, "default", default)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "selected", selected)
+        pulumi.set(__self__, "ssl_cipher", ssl_cipher)
+        pulumi.set(__self__, "ssl_protocols", ssl_protocols)
+        pulumi.set(__self__, "weak_cipher", weak_cipher)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> _builtins.bool:
+        """
+        Whether this is the default cipher suite.
+        """
+        return pulumi.get(self, "default")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the cipher suite.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def selected(self) -> _builtins.bool:
+        """
+        Whether this cipher suite is currently selected.
+        """
+        return pulumi.get(self, "selected")
+
+    @_builtins.property
+    @pulumi.getter(name="sslCipher")
+    def ssl_cipher(self) -> _builtins.str:
+        """
+        The cipher algorithm name.
+        """
+        return pulumi.get(self, "ssl_cipher")
+
+    @_builtins.property
+    @pulumi.getter(name="sslProtocols")
+    def ssl_protocols(self) -> _builtins.str:
+        """
+        The supported SSL/TLS protocol versions, as a single API-formatted string, for example `TLSv1.3 TLSv1.2;`.
+        """
+        return pulumi.get(self, "ssl_protocols")
+
+    @_builtins.property
+    @pulumi.getter(name="weakCipher")
+    def weak_cipher(self) -> _builtins.bool:
+        """
+        Whether this cipher is considered weak.
+        """
+        return pulumi.get(self, "weak_cipher")
+
+
+@pulumi.output_type
 class GetEdgeHostnameEdgeHostnameResult(dict):
     def __init__(__self__, *,
+                 delivery_policy: 'outputs.GetEdgeHostnameEdgeHostnameDeliveryPolicyResult',
                  domain_prefix: _builtins.str,
                  domain_suffix: _builtins.str,
                  edge_hostname_domain: _builtins.str,
                  edge_hostname_id: _builtins.str,
                  https_service_binding: _builtins.str,
                  ip_version_behaviour: _builtins.str,
+                 map_details_map_domain: _builtins.str,
+                 map_details_serial_number: _builtins.int,
+                 map_details_slot_number: _builtins.int,
                  product_id: _builtins.str,
                  secure: _builtins.bool,
                  status: _builtins.str,
                  use_cases: Sequence['outputs.GetEdgeHostnameEdgeHostnameUseCaseResult']):
         """
+        :param 'GetEdgeHostnameEdgeHostnameDeliveryPolicyArgs' delivery_policy: Delivery policy of the edge hostname.
         :param _builtins.str domain_prefix: The origin domain portion of the edge hostname.
         :param _builtins.str domain_suffix: The Akamai-specific portion of the edge hostname.
         :param _builtins.str edge_hostname_domain: The full edge domain name formed from the domainPrefix and domainSuffix.
         :param _builtins.str edge_hostname_id: The edge hostname's unique identifier.
         :param _builtins.str https_service_binding: HTTPS service binding of the edge hostname.
         :param _builtins.str ip_version_behaviour: IP version behavior of the edge hostname.
+        :param _builtins.str map_details_map_domain: Map domain of the map details.
+        :param _builtins.int map_details_serial_number: Serial number of the map details.
+        :param _builtins.int map_details_slot_number: Slot number of the map details.
         :param _builtins.str product_id: The product you created the edge hostname for.
         :param _builtins.bool secure: Whether to use the edge hostname with SSL.
         :param _builtins.str status: Status of the edge hostname.
         :param Sequence['GetEdgeHostnameEdgeHostnameUseCaseArgs'] use_cases: Available use cases for edge hostnames assigned to the product.
         """
+        pulumi.set(__self__, "delivery_policy", delivery_policy)
         pulumi.set(__self__, "domain_prefix", domain_prefix)
         pulumi.set(__self__, "domain_suffix", domain_suffix)
         pulumi.set(__self__, "edge_hostname_domain", edge_hostname_domain)
         pulumi.set(__self__, "edge_hostname_id", edge_hostname_id)
         pulumi.set(__self__, "https_service_binding", https_service_binding)
         pulumi.set(__self__, "ip_version_behaviour", ip_version_behaviour)
+        pulumi.set(__self__, "map_details_map_domain", map_details_map_domain)
+        pulumi.set(__self__, "map_details_serial_number", map_details_serial_number)
+        pulumi.set(__self__, "map_details_slot_number", map_details_slot_number)
         pulumi.set(__self__, "product_id", product_id)
         pulumi.set(__self__, "secure", secure)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "use_cases", use_cases)
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryPolicy")
+    def delivery_policy(self) -> 'outputs.GetEdgeHostnameEdgeHostnameDeliveryPolicyResult':
+        """
+        Delivery policy of the edge hostname.
+        """
+        return pulumi.get(self, "delivery_policy")
 
     @_builtins.property
     @pulumi.getter(name="domainPrefix")
@@ -27811,6 +32811,30 @@ class GetEdgeHostnameEdgeHostnameResult(dict):
         return pulumi.get(self, "ip_version_behaviour")
 
     @_builtins.property
+    @pulumi.getter(name="mapDetailsMapDomain")
+    def map_details_map_domain(self) -> _builtins.str:
+        """
+        Map domain of the map details.
+        """
+        return pulumi.get(self, "map_details_map_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="mapDetailsSerialNumber")
+    def map_details_serial_number(self) -> _builtins.int:
+        """
+        Serial number of the map details.
+        """
+        return pulumi.get(self, "map_details_serial_number")
+
+    @_builtins.property
+    @pulumi.getter(name="mapDetailsSlotNumber")
+    def map_details_slot_number(self) -> _builtins.int:
+        """
+        Slot number of the map details.
+        """
+        return pulumi.get(self, "map_details_slot_number")
+
+    @_builtins.property
     @pulumi.getter(name="productId")
     def product_id(self) -> _builtins.str:
         """
@@ -27841,6 +32865,75 @@ class GetEdgeHostnameEdgeHostnameResult(dict):
         Available use cases for edge hostnames assigned to the product.
         """
         return pulumi.get(self, "use_cases")
+
+
+@pulumi.output_type
+class GetEdgeHostnameEdgeHostnameDeliveryPolicyResult(dict):
+    def __init__(__self__, *,
+                 policy_attributes: Sequence['outputs.GetEdgeHostnameEdgeHostnameDeliveryPolicyPolicyAttributeResult'],
+                 policy_type: _builtins.str):
+        """
+        :param Sequence['GetEdgeHostnameEdgeHostnameDeliveryPolicyPolicyAttributeArgs'] policy_attributes: Attributes of the delivery policy.
+        :param _builtins.str policy_type: Type of the delivery policy.
+        """
+        pulumi.set(__self__, "policy_attributes", policy_attributes)
+        pulumi.set(__self__, "policy_type", policy_type)
+
+    @_builtins.property
+    @pulumi.getter(name="policyAttributes")
+    def policy_attributes(self) -> Sequence['outputs.GetEdgeHostnameEdgeHostnameDeliveryPolicyPolicyAttributeResult']:
+        """
+        Attributes of the delivery policy.
+        """
+        return pulumi.get(self, "policy_attributes")
+
+    @_builtins.property
+    @pulumi.getter(name="policyType")
+    def policy_type(self) -> _builtins.str:
+        """
+        Type of the delivery policy.
+        """
+        return pulumi.get(self, "policy_type")
+
+
+@pulumi.output_type
+class GetEdgeHostnameEdgeHostnameDeliveryPolicyPolicyAttributeResult(dict):
+    def __init__(__self__, *,
+                 attribute_type: _builtins.str,
+                 code: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str attribute_type: Type of the policy attribute.
+        :param _builtins.str code: The code of the geographical region
+        :param _builtins.str name: Name of the policy attribute.
+        """
+        pulumi.set(__self__, "attribute_type", attribute_type)
+        pulumi.set(__self__, "code", code)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="attributeType")
+    def attribute_type(self) -> _builtins.str:
+        """
+        Type of the policy attribute.
+        """
+        return pulumi.get(self, "attribute_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def code(self) -> _builtins.str:
+        """
+        The code of the geographical region
+        """
+        return pulumi.get(self, "code")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the policy attribute.
+        """
+        return pulumi.get(self, "name")
 
 
 @pulumi.output_type
@@ -27886,38 +32979,58 @@ class GetEdgeHostnameEdgeHostnameUseCaseResult(dict):
 @pulumi.output_type
 class GetEdgeHostnamesEdgeHostnameResult(dict):
     def __init__(__self__, *,
+                 delivery_policy: 'outputs.GetEdgeHostnamesEdgeHostnameDeliveryPolicyResult',
                  domain_prefix: _builtins.str,
                  domain_suffix: _builtins.str,
                  edge_hostname_domain: _builtins.str,
                  edge_hostname_id: _builtins.str,
                  https_service_binding: _builtins.str,
                  ip_version_behaviour: _builtins.str,
+                 map_details_map_domain: _builtins.str,
+                 map_details_serial_number: _builtins.int,
+                 map_details_slot_number: _builtins.int,
                  product_id: _builtins.str,
                  secure: _builtins.bool,
                  status: _builtins.str,
                  use_cases: Sequence['outputs.GetEdgeHostnamesEdgeHostnameUseCaseResult']):
         """
+        :param 'GetEdgeHostnamesEdgeHostnameDeliveryPolicyArgs' delivery_policy: Delivery policy of the edge hostname.
         :param _builtins.str domain_prefix: The origin domain portion of the edge hostname.
         :param _builtins.str domain_suffix: The Akamai-specific portion of the edge hostname.
         :param _builtins.str edge_hostname_domain: The full edge domain name formed from the domainPrefix and domainSuffix.
         :param _builtins.str edge_hostname_id: The edge hostname's unique identifier.
         :param _builtins.str https_service_binding: HTTPS service binding of the edge hostname.
         :param _builtins.str ip_version_behaviour: IP version behavior of the edge hostname.
+        :param _builtins.str map_details_map_domain: Map domain of the map details.
+        :param _builtins.int map_details_serial_number: Serial number of the map details.
+        :param _builtins.int map_details_slot_number: Slot number of the map details.
         :param _builtins.str product_id: The product you created the edge hostname for.
         :param _builtins.bool secure: Whether to use the edge hostname with SSL.
         :param _builtins.str status: Status of the edge hostname.
         :param Sequence['GetEdgeHostnamesEdgeHostnameUseCaseArgs'] use_cases: Available use cases for edge hostnames assigned to the product.
         """
+        pulumi.set(__self__, "delivery_policy", delivery_policy)
         pulumi.set(__self__, "domain_prefix", domain_prefix)
         pulumi.set(__self__, "domain_suffix", domain_suffix)
         pulumi.set(__self__, "edge_hostname_domain", edge_hostname_domain)
         pulumi.set(__self__, "edge_hostname_id", edge_hostname_id)
         pulumi.set(__self__, "https_service_binding", https_service_binding)
         pulumi.set(__self__, "ip_version_behaviour", ip_version_behaviour)
+        pulumi.set(__self__, "map_details_map_domain", map_details_map_domain)
+        pulumi.set(__self__, "map_details_serial_number", map_details_serial_number)
+        pulumi.set(__self__, "map_details_slot_number", map_details_slot_number)
         pulumi.set(__self__, "product_id", product_id)
         pulumi.set(__self__, "secure", secure)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "use_cases", use_cases)
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryPolicy")
+    def delivery_policy(self) -> 'outputs.GetEdgeHostnamesEdgeHostnameDeliveryPolicyResult':
+        """
+        Delivery policy of the edge hostname.
+        """
+        return pulumi.get(self, "delivery_policy")
 
     @_builtins.property
     @pulumi.getter(name="domainPrefix")
@@ -27968,6 +33081,30 @@ class GetEdgeHostnamesEdgeHostnameResult(dict):
         return pulumi.get(self, "ip_version_behaviour")
 
     @_builtins.property
+    @pulumi.getter(name="mapDetailsMapDomain")
+    def map_details_map_domain(self) -> _builtins.str:
+        """
+        Map domain of the map details.
+        """
+        return pulumi.get(self, "map_details_map_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="mapDetailsSerialNumber")
+    def map_details_serial_number(self) -> _builtins.int:
+        """
+        Serial number of the map details.
+        """
+        return pulumi.get(self, "map_details_serial_number")
+
+    @_builtins.property
+    @pulumi.getter(name="mapDetailsSlotNumber")
+    def map_details_slot_number(self) -> _builtins.int:
+        """
+        Slot number of the map details.
+        """
+        return pulumi.get(self, "map_details_slot_number")
+
+    @_builtins.property
     @pulumi.getter(name="productId")
     def product_id(self) -> _builtins.str:
         """
@@ -27998,6 +33135,75 @@ class GetEdgeHostnamesEdgeHostnameResult(dict):
         Available use cases for edge hostnames assigned to the product.
         """
         return pulumi.get(self, "use_cases")
+
+
+@pulumi.output_type
+class GetEdgeHostnamesEdgeHostnameDeliveryPolicyResult(dict):
+    def __init__(__self__, *,
+                 policy_attributes: Sequence['outputs.GetEdgeHostnamesEdgeHostnameDeliveryPolicyPolicyAttributeResult'],
+                 policy_type: _builtins.str):
+        """
+        :param Sequence['GetEdgeHostnamesEdgeHostnameDeliveryPolicyPolicyAttributeArgs'] policy_attributes: Attributes of the delivery policy.
+        :param _builtins.str policy_type: Type of the delivery policy.
+        """
+        pulumi.set(__self__, "policy_attributes", policy_attributes)
+        pulumi.set(__self__, "policy_type", policy_type)
+
+    @_builtins.property
+    @pulumi.getter(name="policyAttributes")
+    def policy_attributes(self) -> Sequence['outputs.GetEdgeHostnamesEdgeHostnameDeliveryPolicyPolicyAttributeResult']:
+        """
+        Attributes of the delivery policy.
+        """
+        return pulumi.get(self, "policy_attributes")
+
+    @_builtins.property
+    @pulumi.getter(name="policyType")
+    def policy_type(self) -> _builtins.str:
+        """
+        Type of the delivery policy.
+        """
+        return pulumi.get(self, "policy_type")
+
+
+@pulumi.output_type
+class GetEdgeHostnamesEdgeHostnameDeliveryPolicyPolicyAttributeResult(dict):
+    def __init__(__self__, *,
+                 attribute_type: _builtins.str,
+                 code: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str attribute_type: Type of the policy attribute.
+        :param _builtins.str code: The code of the geographical region
+        :param _builtins.str name: Name of the policy attribute.
+        """
+        pulumi.set(__self__, "attribute_type", attribute_type)
+        pulumi.set(__self__, "code", code)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="attributeType")
+    def attribute_type(self) -> _builtins.str:
+        """
+        Type of the policy attribute.
+        """
+        return pulumi.get(self, "attribute_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def code(self) -> _builtins.str:
+        """
+        The code of the geographical region
+        """
+        return pulumi.get(self, "code")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the policy attribute.
+        """
+        return pulumi.get(self, "name")
 
 
 @pulumi.output_type
@@ -28038,6 +33244,174 @@ class GetEdgeHostnamesEdgeHostnameUseCaseResult(dict):
         Identifies each use case.
         """
         return pulumi.get(self, "use_case")
+
+
+@pulumi.output_type
+class GetEdgeworkersEnvironmentEdgeworkerLocationsLocationResult(dict):
+    def __init__(__self__, *,
+                 continue_on_error: _builtins.bool,
+                 location: _builtins.str):
+        """
+        :param _builtins.bool continue_on_error: Indicates whether the EdgeWorker behavior has continue-on-error enabled.
+        :param _builtins.str location: JSON pointer path within the ruleset where the EdgeWorker behavior appears.
+        """
+        pulumi.set(__self__, "continue_on_error", continue_on_error)
+        pulumi.set(__self__, "location", location)
+
+    @_builtins.property
+    @pulumi.getter(name="continueOnError")
+    def continue_on_error(self) -> _builtins.bool:
+        """
+        Indicates whether the EdgeWorker behavior has continue-on-error enabled.
+        """
+        return pulumi.get(self, "continue_on_error")
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> _builtins.str:
+        """
+        JSON pointer path within the ruleset where the EdgeWorker behavior appears.
+        """
+        return pulumi.get(self, "location")
+
+
+@pulumi.output_type
+class GetEdgeworkersEnvironmentsEnvironmentResult(dict):
+    def __init__(__self__, *,
+                 dev_test_version: _builtins.int,
+                 dev_test_version_link: _builtins.str,
+                 environment_display_name: _builtins.str,
+                 environment_name: _builtins.str,
+                 latest_version: _builtins.int,
+                 production_version: _builtins.int,
+                 production_version_link: _builtins.str,
+                 profile_type: _builtins.str,
+                 staging_version: _builtins.int,
+                 staging_version_link: _builtins.str,
+                 workspace_display_name: _builtins.str,
+                 workspace_name: _builtins.str):
+        """
+        :param _builtins.int dev_test_version: Version currently active on the dev-test network. Null if no version is active on dev-test.
+        :param _builtins.str dev_test_version_link: Link to the generated rule tree for the dev-test version. Null if no version is active on dev-test.
+        :param _builtins.str environment_display_name: Human-readable display name of the environment.
+        :param _builtins.str environment_name: Unique internal name of the environment.
+        :param _builtins.int latest_version: Most recently created version of the environment.
+        :param _builtins.int production_version: Version currently active on the production network. Null if no version is active on production.
+        :param _builtins.str production_version_link: Link to the generated rule tree for the production version. Null if no version is active on production.
+        :param _builtins.str profile_type: Type of the environment profile (e.g. Production, Dev-test, Load-test).
+        :param _builtins.int staging_version: Version currently active on the staging network. Null if no version is active on staging.
+        :param _builtins.str staging_version_link: Link to the generated rule tree for the staging version. Null if no version is active on staging.
+        :param _builtins.str workspace_display_name: Human-readable display name of the workspace.
+        :param _builtins.str workspace_name: Unique internal name of the workspace in Edge Studio.
+        """
+        pulumi.set(__self__, "dev_test_version", dev_test_version)
+        pulumi.set(__self__, "dev_test_version_link", dev_test_version_link)
+        pulumi.set(__self__, "environment_display_name", environment_display_name)
+        pulumi.set(__self__, "environment_name", environment_name)
+        pulumi.set(__self__, "latest_version", latest_version)
+        pulumi.set(__self__, "production_version", production_version)
+        pulumi.set(__self__, "production_version_link", production_version_link)
+        pulumi.set(__self__, "profile_type", profile_type)
+        pulumi.set(__self__, "staging_version", staging_version)
+        pulumi.set(__self__, "staging_version_link", staging_version_link)
+        pulumi.set(__self__, "workspace_display_name", workspace_display_name)
+        pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="devTestVersion")
+    def dev_test_version(self) -> _builtins.int:
+        """
+        Version currently active on the dev-test network. Null if no version is active on dev-test.
+        """
+        return pulumi.get(self, "dev_test_version")
+
+    @_builtins.property
+    @pulumi.getter(name="devTestVersionLink")
+    def dev_test_version_link(self) -> _builtins.str:
+        """
+        Link to the generated rule tree for the dev-test version. Null if no version is active on dev-test.
+        """
+        return pulumi.get(self, "dev_test_version_link")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentDisplayName")
+    def environment_display_name(self) -> _builtins.str:
+        """
+        Human-readable display name of the environment.
+        """
+        return pulumi.get(self, "environment_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentName")
+    def environment_name(self) -> _builtins.str:
+        """
+        Unique internal name of the environment.
+        """
+        return pulumi.get(self, "environment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="latestVersion")
+    def latest_version(self) -> _builtins.int:
+        """
+        Most recently created version of the environment.
+        """
+        return pulumi.get(self, "latest_version")
+
+    @_builtins.property
+    @pulumi.getter(name="productionVersion")
+    def production_version(self) -> _builtins.int:
+        """
+        Version currently active on the production network. Null if no version is active on production.
+        """
+        return pulumi.get(self, "production_version")
+
+    @_builtins.property
+    @pulumi.getter(name="productionVersionLink")
+    def production_version_link(self) -> _builtins.str:
+        """
+        Link to the generated rule tree for the production version. Null if no version is active on production.
+        """
+        return pulumi.get(self, "production_version_link")
+
+    @_builtins.property
+    @pulumi.getter(name="profileType")
+    def profile_type(self) -> _builtins.str:
+        """
+        Type of the environment profile (e.g. Production, Dev-test, Load-test).
+        """
+        return pulumi.get(self, "profile_type")
+
+    @_builtins.property
+    @pulumi.getter(name="stagingVersion")
+    def staging_version(self) -> _builtins.int:
+        """
+        Version currently active on the staging network. Null if no version is active on staging.
+        """
+        return pulumi.get(self, "staging_version")
+
+    @_builtins.property
+    @pulumi.getter(name="stagingVersionLink")
+    def staging_version_link(self) -> _builtins.str:
+        """
+        Link to the generated rule tree for the staging version. Null if no version is active on staging.
+        """
+        return pulumi.get(self, "staging_version_link")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDisplayName")
+    def workspace_display_name(self) -> _builtins.str:
+        """
+        Human-readable display name of the workspace.
+        """
+        return pulumi.get(self, "workspace_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> _builtins.str:
+        """
+        Unique internal name of the workspace in Edge Studio.
+        """
+        return pulumi.get(self, "workspace_name")
 
 
 @pulumi.output_type
@@ -40468,6 +45842,7 @@ class GetMtlskeystoreAccountCaCertificatesCertificateResult(dict):
 @pulumi.output_type
 class GetMtlskeystoreClientCertificateCurrentResult(dict):
     def __init__(__self__, *,
+                 associations: 'outputs.GetMtlskeystoreClientCertificateCurrentAssociationsResult',
                  certificate_block: 'outputs.GetMtlskeystoreClientCertificateCurrentCertificateBlockResult',
                  certificate_submitted_by: _builtins.str,
                  certificate_submitted_date: _builtins.str,
@@ -40490,6 +45865,7 @@ class GetMtlskeystoreClientCertificateCurrentResult(dict):
                  version: _builtins.int,
                  version_guid: _builtins.str):
         """
+        :param 'GetMtlskeystoreClientCertificateCurrentAssociationsArgs' associations: Property Manager properties and Delivery Manager environments associated with the client certificate version.
         :param 'GetMtlskeystoreClientCertificateCurrentCertificateBlockArgs' certificate_block: Details of the certificate block for the client certificate version.
         :param _builtins.str certificate_submitted_by: The user who uploaded the `THIRD_PARTY` client certificate version.
         :param _builtins.str certificate_submitted_date: An ISO 8601 timestamp indicating when the `THIRD_PARTY` signer client certificate version was uploaded.
@@ -40512,6 +45888,7 @@ class GetMtlskeystoreClientCertificateCurrentResult(dict):
         :param _builtins.int version: The unique identifier of the client certificate version.
         :param _builtins.str version_guid: Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
         """
+        pulumi.set(__self__, "associations", associations)
         pulumi.set(__self__, "certificate_block", certificate_block)
         pulumi.set(__self__, "certificate_submitted_by", certificate_submitted_by)
         pulumi.set(__self__, "certificate_submitted_date", certificate_submitted_date)
@@ -40533,6 +45910,14 @@ class GetMtlskeystoreClientCertificateCurrentResult(dict):
         pulumi.set(__self__, "validation", validation)
         pulumi.set(__self__, "version", version)
         pulumi.set(__self__, "version_guid", version_guid)
+
+    @_builtins.property
+    @pulumi.getter
+    def associations(self) -> 'outputs.GetMtlskeystoreClientCertificateCurrentAssociationsResult':
+        """
+        Property Manager properties and Delivery Manager environments associated with the client certificate version.
+        """
+        return pulumi.get(self, "associations")
 
     @_builtins.property
     @pulumi.getter(name="certificateBlock")
@@ -40701,6 +46086,148 @@ class GetMtlskeystoreClientCertificateCurrentResult(dict):
         Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
         """
         return pulumi.get(self, "version_guid")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificateCurrentAssociationsResult(dict):
+    def __init__(__self__, *,
+                 environments: Sequence['outputs.GetMtlskeystoreClientCertificateCurrentAssociationsEnvironmentResult'],
+                 properties: Sequence['outputs.GetMtlskeystoreClientCertificateCurrentAssociationsPropertyResult']):
+        """
+        :param Sequence['GetMtlskeystoreClientCertificateCurrentAssociationsEnvironmentArgs'] environments: Delivery Manager environments associated with the client certificate version.
+        :param Sequence['GetMtlskeystoreClientCertificateCurrentAssociationsPropertyArgs'] properties: Property Manager properties associated with the client certificate version.
+        """
+        pulumi.set(__self__, "environments", environments)
+        pulumi.set(__self__, "properties", properties)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> Sequence['outputs.GetMtlskeystoreClientCertificateCurrentAssociationsEnvironmentResult']:
+        """
+        Delivery Manager environments associated with the client certificate version.
+        """
+        return pulumi.get(self, "environments")
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> Sequence['outputs.GetMtlskeystoreClientCertificateCurrentAssociationsPropertyResult']:
+        """
+        Property Manager properties associated with the client certificate version.
+        """
+        return pulumi.get(self, "properties")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificateCurrentAssociationsEnvironmentResult(dict):
+    def __init__(__self__, *,
+                 environment_display_name: _builtins.str,
+                 environment_name: _builtins.str,
+                 environment_version: _builtins.int,
+                 workspace_display_name: _builtins.str,
+                 workspace_name: _builtins.str):
+        """
+        :param _builtins.str environment_display_name: The display name of the Delivery Manager environment.
+        :param _builtins.str environment_name: The name of the Delivery Manager environment.
+        :param _builtins.int environment_version: The version of the Delivery Manager environment.
+        :param _builtins.str workspace_display_name: The display name of the Delivery Manager workspace.
+        :param _builtins.str workspace_name: The name of the Delivery Manager workspace.
+        """
+        pulumi.set(__self__, "environment_display_name", environment_display_name)
+        pulumi.set(__self__, "environment_name", environment_name)
+        pulumi.set(__self__, "environment_version", environment_version)
+        pulumi.set(__self__, "workspace_display_name", workspace_display_name)
+        pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentDisplayName")
+    def environment_display_name(self) -> _builtins.str:
+        """
+        The display name of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentName")
+    def environment_name(self) -> _builtins.str:
+        """
+        The name of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVersion")
+    def environment_version(self) -> _builtins.int:
+        """
+        The version of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_version")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDisplayName")
+    def workspace_display_name(self) -> _builtins.str:
+        """
+        The display name of the Delivery Manager workspace.
+        """
+        return pulumi.get(self, "workspace_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> _builtins.str:
+        """
+        The name of the Delivery Manager workspace.
+        """
+        return pulumi.get(self, "workspace_name")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificateCurrentAssociationsPropertyResult(dict):
+    def __init__(__self__, *,
+                 asset_id: _builtins.int,
+                 group_id: _builtins.int,
+                 property_name: _builtins.str,
+                 property_version: _builtins.int):
+        """
+        :param _builtins.int asset_id: The unique identifier of the asset.
+        :param _builtins.int group_id: The unique identifier of the group.
+        :param _builtins.str property_name: The name of the property.
+        :param _builtins.int property_version: The version of the property.
+        """
+        pulumi.set(__self__, "asset_id", asset_id)
+        pulumi.set(__self__, "group_id", group_id)
+        pulumi.set(__self__, "property_name", property_name)
+        pulumi.set(__self__, "property_version", property_version)
+
+    @_builtins.property
+    @pulumi.getter(name="assetId")
+    def asset_id(self) -> _builtins.int:
+        """
+        The unique identifier of the asset.
+        """
+        return pulumi.get(self, "asset_id")
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> _builtins.int:
+        """
+        The unique identifier of the group.
+        """
+        return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="propertyName")
+    def property_name(self) -> _builtins.str:
+        """
+        The name of the property.
+        """
+        return pulumi.get(self, "property_name")
+
+    @_builtins.property
+    @pulumi.getter(name="propertyVersion")
+    def property_version(self) -> _builtins.int:
+        """
+        The version of the property.
+        """
+        return pulumi.get(self, "property_version")
 
 
 @pulumi.output_type
@@ -40935,6 +46462,7 @@ class GetMtlskeystoreClientCertificateCurrentValidationWarningResult(dict):
 @pulumi.output_type
 class GetMtlskeystoreClientCertificatePreviousResult(dict):
     def __init__(__self__, *,
+                 associations: 'outputs.GetMtlskeystoreClientCertificatePreviousAssociationsResult',
                  certificate_block: 'outputs.GetMtlskeystoreClientCertificatePreviousCertificateBlockResult',
                  certificate_submitted_by: _builtins.str,
                  certificate_submitted_date: _builtins.str,
@@ -40957,6 +46485,7 @@ class GetMtlskeystoreClientCertificatePreviousResult(dict):
                  version: _builtins.int,
                  version_guid: _builtins.str):
         """
+        :param 'GetMtlskeystoreClientCertificatePreviousAssociationsArgs' associations: Property Manager properties and Delivery Manager environments associated with the client certificate version.
         :param 'GetMtlskeystoreClientCertificatePreviousCertificateBlockArgs' certificate_block: Details of the certificate block for the client certificate version.
         :param _builtins.str certificate_submitted_by: The user who uploaded the `THIRD_PARTY` client certificate version.
         :param _builtins.str certificate_submitted_date: An ISO 8601 timestamp indicating when the `THIRD_PARTY` signer client certificate version was uploaded.
@@ -40979,6 +46508,7 @@ class GetMtlskeystoreClientCertificatePreviousResult(dict):
         :param _builtins.int version: The unique identifier of the client certificate version.
         :param _builtins.str version_guid: Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
         """
+        pulumi.set(__self__, "associations", associations)
         pulumi.set(__self__, "certificate_block", certificate_block)
         pulumi.set(__self__, "certificate_submitted_by", certificate_submitted_by)
         pulumi.set(__self__, "certificate_submitted_date", certificate_submitted_date)
@@ -41000,6 +46530,14 @@ class GetMtlskeystoreClientCertificatePreviousResult(dict):
         pulumi.set(__self__, "validation", validation)
         pulumi.set(__self__, "version", version)
         pulumi.set(__self__, "version_guid", version_guid)
+
+    @_builtins.property
+    @pulumi.getter
+    def associations(self) -> 'outputs.GetMtlskeystoreClientCertificatePreviousAssociationsResult':
+        """
+        Property Manager properties and Delivery Manager environments associated with the client certificate version.
+        """
+        return pulumi.get(self, "associations")
 
     @_builtins.property
     @pulumi.getter(name="certificateBlock")
@@ -41168,6 +46706,148 @@ class GetMtlskeystoreClientCertificatePreviousResult(dict):
         Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
         """
         return pulumi.get(self, "version_guid")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificatePreviousAssociationsResult(dict):
+    def __init__(__self__, *,
+                 environments: Sequence['outputs.GetMtlskeystoreClientCertificatePreviousAssociationsEnvironmentResult'],
+                 properties: Sequence['outputs.GetMtlskeystoreClientCertificatePreviousAssociationsPropertyResult']):
+        """
+        :param Sequence['GetMtlskeystoreClientCertificatePreviousAssociationsEnvironmentArgs'] environments: Delivery Manager environments associated with the client certificate version.
+        :param Sequence['GetMtlskeystoreClientCertificatePreviousAssociationsPropertyArgs'] properties: Property Manager properties associated with the client certificate version.
+        """
+        pulumi.set(__self__, "environments", environments)
+        pulumi.set(__self__, "properties", properties)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> Sequence['outputs.GetMtlskeystoreClientCertificatePreviousAssociationsEnvironmentResult']:
+        """
+        Delivery Manager environments associated with the client certificate version.
+        """
+        return pulumi.get(self, "environments")
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> Sequence['outputs.GetMtlskeystoreClientCertificatePreviousAssociationsPropertyResult']:
+        """
+        Property Manager properties associated with the client certificate version.
+        """
+        return pulumi.get(self, "properties")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificatePreviousAssociationsEnvironmentResult(dict):
+    def __init__(__self__, *,
+                 environment_display_name: _builtins.str,
+                 environment_name: _builtins.str,
+                 environment_version: _builtins.int,
+                 workspace_display_name: _builtins.str,
+                 workspace_name: _builtins.str):
+        """
+        :param _builtins.str environment_display_name: The display name of the Delivery Manager environment.
+        :param _builtins.str environment_name: The name of the Delivery Manager environment.
+        :param _builtins.int environment_version: The version of the Delivery Manager environment.
+        :param _builtins.str workspace_display_name: The display name of the Delivery Manager workspace.
+        :param _builtins.str workspace_name: The name of the Delivery Manager workspace.
+        """
+        pulumi.set(__self__, "environment_display_name", environment_display_name)
+        pulumi.set(__self__, "environment_name", environment_name)
+        pulumi.set(__self__, "environment_version", environment_version)
+        pulumi.set(__self__, "workspace_display_name", workspace_display_name)
+        pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentDisplayName")
+    def environment_display_name(self) -> _builtins.str:
+        """
+        The display name of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentName")
+    def environment_name(self) -> _builtins.str:
+        """
+        The name of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVersion")
+    def environment_version(self) -> _builtins.int:
+        """
+        The version of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_version")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDisplayName")
+    def workspace_display_name(self) -> _builtins.str:
+        """
+        The display name of the Delivery Manager workspace.
+        """
+        return pulumi.get(self, "workspace_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> _builtins.str:
+        """
+        The name of the Delivery Manager workspace.
+        """
+        return pulumi.get(self, "workspace_name")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificatePreviousAssociationsPropertyResult(dict):
+    def __init__(__self__, *,
+                 asset_id: _builtins.int,
+                 group_id: _builtins.int,
+                 property_name: _builtins.str,
+                 property_version: _builtins.int):
+        """
+        :param _builtins.int asset_id: The unique identifier of the asset.
+        :param _builtins.int group_id: The unique identifier of the group.
+        :param _builtins.str property_name: The name of the property.
+        :param _builtins.int property_version: The version of the property.
+        """
+        pulumi.set(__self__, "asset_id", asset_id)
+        pulumi.set(__self__, "group_id", group_id)
+        pulumi.set(__self__, "property_name", property_name)
+        pulumi.set(__self__, "property_version", property_version)
+
+    @_builtins.property
+    @pulumi.getter(name="assetId")
+    def asset_id(self) -> _builtins.int:
+        """
+        The unique identifier of the asset.
+        """
+        return pulumi.get(self, "asset_id")
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> _builtins.int:
+        """
+        The unique identifier of the group.
+        """
+        return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="propertyName")
+    def property_name(self) -> _builtins.str:
+        """
+        The name of the property.
+        """
+        return pulumi.get(self, "property_name")
+
+    @_builtins.property
+    @pulumi.getter(name="propertyVersion")
+    def property_version(self) -> _builtins.int:
+        """
+        The version of the property.
+        """
+        return pulumi.get(self, "property_version")
 
 
 @pulumi.output_type
@@ -41402,6 +47082,7 @@ class GetMtlskeystoreClientCertificatePreviousValidationWarningResult(dict):
 @pulumi.output_type
 class GetMtlskeystoreClientCertificateVersionResult(dict):
     def __init__(__self__, *,
+                 associations: 'outputs.GetMtlskeystoreClientCertificateVersionAssociationsResult',
                  certificate_block: 'outputs.GetMtlskeystoreClientCertificateVersionCertificateBlockResult',
                  certificate_submitted_by: _builtins.str,
                  certificate_submitted_date: _builtins.str,
@@ -41424,6 +47105,7 @@ class GetMtlskeystoreClientCertificateVersionResult(dict):
                  version: _builtins.int,
                  version_guid: _builtins.str):
         """
+        :param 'GetMtlskeystoreClientCertificateVersionAssociationsArgs' associations: Property Manager properties and Delivery Manager environments associated with the client certificate version.
         :param 'GetMtlskeystoreClientCertificateVersionCertificateBlockArgs' certificate_block: Details of the certificate block for the client certificate version.
         :param _builtins.str certificate_submitted_by: The user who uploaded the `THIRD_PARTY` client certificate version.
         :param _builtins.str certificate_submitted_date: An ISO 8601 timestamp indicating when the `THIRD_PARTY` signer client certificate version was uploaded.
@@ -41446,6 +47128,7 @@ class GetMtlskeystoreClientCertificateVersionResult(dict):
         :param _builtins.int version: The unique identifier of the client certificate version.
         :param _builtins.str version_guid: Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
         """
+        pulumi.set(__self__, "associations", associations)
         pulumi.set(__self__, "certificate_block", certificate_block)
         pulumi.set(__self__, "certificate_submitted_by", certificate_submitted_by)
         pulumi.set(__self__, "certificate_submitted_date", certificate_submitted_date)
@@ -41467,6 +47150,14 @@ class GetMtlskeystoreClientCertificateVersionResult(dict):
         pulumi.set(__self__, "validation", validation)
         pulumi.set(__self__, "version", version)
         pulumi.set(__self__, "version_guid", version_guid)
+
+    @_builtins.property
+    @pulumi.getter
+    def associations(self) -> 'outputs.GetMtlskeystoreClientCertificateVersionAssociationsResult':
+        """
+        Property Manager properties and Delivery Manager environments associated with the client certificate version.
+        """
+        return pulumi.get(self, "associations")
 
     @_builtins.property
     @pulumi.getter(name="certificateBlock")
@@ -41635,6 +47326,148 @@ class GetMtlskeystoreClientCertificateVersionResult(dict):
         Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
         """
         return pulumi.get(self, "version_guid")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificateVersionAssociationsResult(dict):
+    def __init__(__self__, *,
+                 environments: Sequence['outputs.GetMtlskeystoreClientCertificateVersionAssociationsEnvironmentResult'],
+                 properties: Sequence['outputs.GetMtlskeystoreClientCertificateVersionAssociationsPropertyResult']):
+        """
+        :param Sequence['GetMtlskeystoreClientCertificateVersionAssociationsEnvironmentArgs'] environments: Delivery Manager environments associated with the client certificate version.
+        :param Sequence['GetMtlskeystoreClientCertificateVersionAssociationsPropertyArgs'] properties: Property Manager properties associated with the client certificate version.
+        """
+        pulumi.set(__self__, "environments", environments)
+        pulumi.set(__self__, "properties", properties)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> Sequence['outputs.GetMtlskeystoreClientCertificateVersionAssociationsEnvironmentResult']:
+        """
+        Delivery Manager environments associated with the client certificate version.
+        """
+        return pulumi.get(self, "environments")
+
+    @_builtins.property
+    @pulumi.getter
+    def properties(self) -> Sequence['outputs.GetMtlskeystoreClientCertificateVersionAssociationsPropertyResult']:
+        """
+        Property Manager properties associated with the client certificate version.
+        """
+        return pulumi.get(self, "properties")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificateVersionAssociationsEnvironmentResult(dict):
+    def __init__(__self__, *,
+                 environment_display_name: _builtins.str,
+                 environment_name: _builtins.str,
+                 environment_version: _builtins.int,
+                 workspace_display_name: _builtins.str,
+                 workspace_name: _builtins.str):
+        """
+        :param _builtins.str environment_display_name: The display name of the Delivery Manager environment.
+        :param _builtins.str environment_name: The name of the Delivery Manager environment.
+        :param _builtins.int environment_version: The version of the Delivery Manager environment.
+        :param _builtins.str workspace_display_name: The display name of the Delivery Manager workspace.
+        :param _builtins.str workspace_name: The name of the Delivery Manager workspace.
+        """
+        pulumi.set(__self__, "environment_display_name", environment_display_name)
+        pulumi.set(__self__, "environment_name", environment_name)
+        pulumi.set(__self__, "environment_version", environment_version)
+        pulumi.set(__self__, "workspace_display_name", workspace_display_name)
+        pulumi.set(__self__, "workspace_name", workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentDisplayName")
+    def environment_display_name(self) -> _builtins.str:
+        """
+        The display name of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentName")
+    def environment_name(self) -> _builtins.str:
+        """
+        The name of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_name")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVersion")
+    def environment_version(self) -> _builtins.int:
+        """
+        The version of the Delivery Manager environment.
+        """
+        return pulumi.get(self, "environment_version")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDisplayName")
+    def workspace_display_name(self) -> _builtins.str:
+        """
+        The display name of the Delivery Manager workspace.
+        """
+        return pulumi.get(self, "workspace_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceName")
+    def workspace_name(self) -> _builtins.str:
+        """
+        The name of the Delivery Manager workspace.
+        """
+        return pulumi.get(self, "workspace_name")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificateVersionAssociationsPropertyResult(dict):
+    def __init__(__self__, *,
+                 asset_id: _builtins.int,
+                 group_id: _builtins.int,
+                 property_name: _builtins.str,
+                 property_version: _builtins.int):
+        """
+        :param _builtins.int asset_id: The unique identifier of the asset.
+        :param _builtins.int group_id: The unique identifier of the group.
+        :param _builtins.str property_name: The name of the property.
+        :param _builtins.int property_version: The version of the property.
+        """
+        pulumi.set(__self__, "asset_id", asset_id)
+        pulumi.set(__self__, "group_id", group_id)
+        pulumi.set(__self__, "property_name", property_name)
+        pulumi.set(__self__, "property_version", property_version)
+
+    @_builtins.property
+    @pulumi.getter(name="assetId")
+    def asset_id(self) -> _builtins.int:
+        """
+        The unique identifier of the asset.
+        """
+        return pulumi.get(self, "asset_id")
+
+    @_builtins.property
+    @pulumi.getter(name="groupId")
+    def group_id(self) -> _builtins.int:
+        """
+        The unique identifier of the group.
+        """
+        return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="propertyName")
+    def property_name(self) -> _builtins.str:
+        """
+        The name of the property.
+        """
+        return pulumi.get(self, "property_name")
+
+    @_builtins.property
+    @pulumi.getter(name="propertyVersion")
+    def property_version(self) -> _builtins.int:
+        """
+        The version of the property.
+        """
+        return pulumi.get(self, "property_version")
 
 
 @pulumi.output_type
@@ -41869,6 +47702,7 @@ class GetMtlskeystoreClientCertificateVersionValidationWarningResult(dict):
 @pulumi.output_type
 class GetMtlskeystoreClientCertificatesCertificateResult(dict):
     def __init__(__self__, *,
+                 associations_count: _builtins.int,
                  certificate_id: _builtins.int,
                  certificate_name: _builtins.str,
                  created_by: _builtins.str,
@@ -41876,10 +47710,13 @@ class GetMtlskeystoreClientCertificatesCertificateResult(dict):
                  geography: _builtins.str,
                  key_algorithm: _builtins.str,
                  notification_emails: Sequence[_builtins.str],
+                 properties_count: _builtins.int,
                  secure_network: _builtins.str,
                  signer: _builtins.str,
-                 subject: _builtins.str):
+                 subject: _builtins.str,
+                 versions: Sequence['outputs.GetMtlskeystoreClientCertificatesCertificateVersionResult']):
         """
+        :param _builtins.int associations_count: The number of Property Manager and Delivery Manager associations using the client certificate.
         :param _builtins.int certificate_id: The unique identifier of the client certificate.
         :param _builtins.str certificate_name: The name of the client certificate.
         :param _builtins.str created_by: The user who created the CA certificate.
@@ -41887,10 +47724,13 @@ class GetMtlskeystoreClientCertificatesCertificateResult(dict):
         :param _builtins.str geography: Specifies the type of network to deploy the client certificate. Possible values: `CORE`, `RUSSIA_AND_CORE`, or `CHINA_AND_CORE`.
         :param _builtins.str key_algorithm: Identifies the CA certificate's encryption algorithm. Possible values: `RSA` or `ECDSA`.
         :param Sequence[_builtins.str] notification_emails: The email addresses to notify for client certificate-related issues.
+        :param _builtins.int properties_count: The number of Property Manager properties using the client certificate.
         :param _builtins.str secure_network: Identifies the network deployment type. Possible values: `STANDARD_TLS` or `ENHANCED_TLS`.
         :param _builtins.str signer: The signing entity of the client certificate. Possible values: `AKAMAI` or `THIRD_PARTY`.
         :param _builtins.str subject: The CA certificate’s key value details.
+        :param Sequence['GetMtlskeystoreClientCertificatesCertificateVersionArgs'] versions: A list of client certificate version summaries.
         """
+        pulumi.set(__self__, "associations_count", associations_count)
         pulumi.set(__self__, "certificate_id", certificate_id)
         pulumi.set(__self__, "certificate_name", certificate_name)
         pulumi.set(__self__, "created_by", created_by)
@@ -41898,9 +47738,19 @@ class GetMtlskeystoreClientCertificatesCertificateResult(dict):
         pulumi.set(__self__, "geography", geography)
         pulumi.set(__self__, "key_algorithm", key_algorithm)
         pulumi.set(__self__, "notification_emails", notification_emails)
+        pulumi.set(__self__, "properties_count", properties_count)
         pulumi.set(__self__, "secure_network", secure_network)
         pulumi.set(__self__, "signer", signer)
         pulumi.set(__self__, "subject", subject)
+        pulumi.set(__self__, "versions", versions)
+
+    @_builtins.property
+    @pulumi.getter(name="associationsCount")
+    def associations_count(self) -> _builtins.int:
+        """
+        The number of Property Manager and Delivery Manager associations using the client certificate.
+        """
+        return pulumi.get(self, "associations_count")
 
     @_builtins.property
     @pulumi.getter(name="certificateId")
@@ -41959,6 +47809,14 @@ class GetMtlskeystoreClientCertificatesCertificateResult(dict):
         return pulumi.get(self, "notification_emails")
 
     @_builtins.property
+    @pulumi.getter(name="propertiesCount")
+    def properties_count(self) -> _builtins.int:
+        """
+        The number of Property Manager properties using the client certificate.
+        """
+        return pulumi.get(self, "properties_count")
+
+    @_builtins.property
     @pulumi.getter(name="secureNetwork")
     def secure_network(self) -> _builtins.str:
         """
@@ -41981,6 +47839,65 @@ class GetMtlskeystoreClientCertificatesCertificateResult(dict):
         The CA certificate’s key value details.
         """
         return pulumi.get(self, "subject")
+
+    @_builtins.property
+    @pulumi.getter
+    def versions(self) -> Sequence['outputs.GetMtlskeystoreClientCertificatesCertificateVersionResult']:
+        """
+        A list of client certificate version summaries.
+        """
+        return pulumi.get(self, "versions")
+
+
+@pulumi.output_type
+class GetMtlskeystoreClientCertificatesCertificateVersionResult(dict):
+    def __init__(__self__, *,
+                 associations_count: _builtins.int,
+                 expiry_date: _builtins.str,
+                 properties_count: _builtins.int,
+                 version: _builtins.int):
+        """
+        :param _builtins.int associations_count: The number of Property Manager and Delivery Manager associations using this certificate version.
+        :param _builtins.str expiry_date: An ISO 8601 timestamp indicating when this certificate version expires.
+        :param _builtins.int properties_count: The number of Property Manager properties using this certificate version.
+        :param _builtins.int version: The client certificate version number.
+        """
+        pulumi.set(__self__, "associations_count", associations_count)
+        pulumi.set(__self__, "expiry_date", expiry_date)
+        pulumi.set(__self__, "properties_count", properties_count)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="associationsCount")
+    def associations_count(self) -> _builtins.int:
+        """
+        The number of Property Manager and Delivery Manager associations using this certificate version.
+        """
+        return pulumi.get(self, "associations_count")
+
+    @_builtins.property
+    @pulumi.getter(name="expiryDate")
+    def expiry_date(self) -> _builtins.str:
+        """
+        An ISO 8601 timestamp indicating when this certificate version expires.
+        """
+        return pulumi.get(self, "expiry_date")
+
+    @_builtins.property
+    @pulumi.getter(name="propertiesCount")
+    def properties_count(self) -> _builtins.int:
+        """
+        The number of Property Manager properties using this certificate version.
+        """
+        return pulumi.get(self, "properties_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.int:
+        """
+        The client certificate version number.
+        """
+        return pulumi.get(self, "version")
 
 
 @pulumi.output_type

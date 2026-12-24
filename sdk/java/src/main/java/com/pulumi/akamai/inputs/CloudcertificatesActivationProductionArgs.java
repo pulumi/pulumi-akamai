@@ -3,10 +3,12 @@
 
 package com.pulumi.akamai.inputs;
 
+import com.pulumi.akamai.inputs.CloudcertificatesActivationProductionErrorArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -62,14 +64,14 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
     }
 
     /**
-     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      * 
      */
     @Import(name="activationStatus")
     private @Nullable Output<String> activationStatus;
 
     /**
-     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * @return The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      * 
      */
     public Optional<Output<String>> activationStatus() {
@@ -107,18 +109,18 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
     }
 
     /**
-     * Error type information when the activation failed, or null otherwise.
+     * Errors recorded while processing the activation. Empty when there are none.
      * 
      */
-    @Import(name="errorTypes")
-    private @Nullable Output<String> errorTypes;
+    @Import(name="errors")
+    private @Nullable Output<List<CloudcertificatesActivationProductionErrorArgs>> errors;
 
     /**
-     * @return Error type information when the activation failed, or null otherwise.
+     * @return Errors recorded while processing the activation. Empty when there are none.
      * 
      */
-    public Optional<Output<String>> errorTypes() {
-        return Optional.ofNullable(this.errorTypes);
+    public Optional<Output<List<CloudcertificatesActivationProductionErrorArgs>>> errors() {
+        return Optional.ofNullable(this.errors);
     }
 
     /**
@@ -134,21 +136,6 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
      */
     public Optional<Output<Integer>> generationId() {
         return Optional.ofNullable(this.generationId);
-    }
-
-    /**
-     * The number of hostnames still in progress for this activation, or null if not yet known.
-     * 
-     */
-    @Import(name="inProgressHostnameCount")
-    private @Nullable Output<Integer> inProgressHostnameCount;
-
-    /**
-     * @return The number of hostnames still in progress for this activation, or null if not yet known.
-     * 
-     */
-    public Optional<Output<Integer>> inProgressHostnameCount() {
-        return Optional.ofNullable(this.inProgressHostnameCount);
     }
 
     /**
@@ -181,21 +168,6 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
         return Optional.ofNullable(this.preEmptedBy);
     }
 
-    /**
-     * The total number of hostnames being deployed as part of this activation, or null if not yet known.
-     * 
-     */
-    @Import(name="totalHostnameCount")
-    private @Nullable Output<Integer> totalHostnameCount;
-
-    /**
-     * @return The total number of hostnames being deployed as part of this activation, or null if not yet known.
-     * 
-     */
-    public Optional<Output<Integer>> totalHostnameCount() {
-        return Optional.ofNullable(this.totalHostnameCount);
-    }
-
     private CloudcertificatesActivationProductionArgs() {}
 
     private CloudcertificatesActivationProductionArgs(CloudcertificatesActivationProductionArgs $) {
@@ -205,12 +177,10 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
         this.activationStatus = $.activationStatus;
         this.activationType = $.activationType;
         this.createdBy = $.createdBy;
-        this.errorTypes = $.errorTypes;
+        this.errors = $.errors;
         this.generationId = $.generationId;
-        this.inProgressHostnameCount = $.inProgressHostnameCount;
         this.modifiedBy = $.modifiedBy;
         this.preEmptedBy = $.preEmptedBy;
-        this.totalHostnameCount = $.totalHostnameCount;
     }
 
     public static Builder builder() {
@@ -295,7 +265,7 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
         }
 
         /**
-         * @param activationStatus The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+         * @param activationStatus The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
          * 
          * @return builder
          * 
@@ -306,7 +276,7 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
         }
 
         /**
-         * @param activationStatus The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+         * @param activationStatus The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
          * 
          * @return builder
          * 
@@ -358,24 +328,34 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
         }
 
         /**
-         * @param errorTypes Error type information when the activation failed, or null otherwise.
+         * @param errors Errors recorded while processing the activation. Empty when there are none.
          * 
          * @return builder
          * 
          */
-        public Builder errorTypes(@Nullable Output<String> errorTypes) {
-            $.errorTypes = errorTypes;
+        public Builder errors(@Nullable Output<List<CloudcertificatesActivationProductionErrorArgs>> errors) {
+            $.errors = errors;
             return this;
         }
 
         /**
-         * @param errorTypes Error type information when the activation failed, or null otherwise.
+         * @param errors Errors recorded while processing the activation. Empty when there are none.
          * 
          * @return builder
          * 
          */
-        public Builder errorTypes(String errorTypes) {
-            return errorTypes(Output.of(errorTypes));
+        public Builder errors(List<CloudcertificatesActivationProductionErrorArgs> errors) {
+            return errors(Output.of(errors));
+        }
+
+        /**
+         * @param errors Errors recorded while processing the activation. Empty when there are none.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder errors(CloudcertificatesActivationProductionErrorArgs... errors) {
+            return errors(List.of(errors));
         }
 
         /**
@@ -397,27 +377,6 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
          */
         public Builder generationId(Integer generationId) {
             return generationId(Output.of(generationId));
-        }
-
-        /**
-         * @param inProgressHostnameCount The number of hostnames still in progress for this activation, or null if not yet known.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder inProgressHostnameCount(@Nullable Output<Integer> inProgressHostnameCount) {
-            $.inProgressHostnameCount = inProgressHostnameCount;
-            return this;
-        }
-
-        /**
-         * @param inProgressHostnameCount The number of hostnames still in progress for this activation, or null if not yet known.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder inProgressHostnameCount(Integer inProgressHostnameCount) {
-            return inProgressHostnameCount(Output.of(inProgressHostnameCount));
         }
 
         /**
@@ -460,27 +419,6 @@ public final class CloudcertificatesActivationProductionArgs extends com.pulumi.
          */
         public Builder preEmptedBy(Integer preEmptedBy) {
             return preEmptedBy(Output.of(preEmptedBy));
-        }
-
-        /**
-         * @param totalHostnameCount The total number of hostnames being deployed as part of this activation, or null if not yet known.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder totalHostnameCount(@Nullable Output<Integer> totalHostnameCount) {
-            $.totalHostnameCount = totalHostnameCount;
-            return this;
-        }
-
-        /**
-         * @param totalHostnameCount The total number of hostnames being deployed as part of this activation, or null if not yet known.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder totalHostnameCount(Integer totalHostnameCount) {
-            return totalHostnameCount(Output.of(totalHostnameCount));
         }
 
         public CloudcertificatesActivationProductionArgs build() {

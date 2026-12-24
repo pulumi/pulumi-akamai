@@ -46,7 +46,7 @@ export class ClientlistActivation extends pulumi.CustomResource {
     /**
      * A brief description for the activation.
      */
-    declare public readonly comments: pulumi.Output<string | undefined>;
+    declare public readonly comments: pulumi.Output<string>;
     /**
      * The client list unique identifier.
      */
@@ -58,11 +58,11 @@ export class ClientlistActivation extends pulumi.CustomResource {
     /**
      * Users to notify via email.
      */
-    declare public readonly notificationRecipients: pulumi.Output<string[] | undefined>;
+    declare public readonly notificationRecipients: pulumi.Output<string[]>;
     /**
      * Identifies the Siebel ticket, if the activation is linked to one.
      */
-    declare public readonly siebelTicketId: pulumi.Output<string | undefined>;
+    declare public readonly siebelTicketId: pulumi.Output<string>;
     /**
      * The current activation status, either ACTIVE, INACTIVE, MODIFIED, PENDING_ACTIVATION, PENDING_DEACTIVATION, or FAILED.
      */

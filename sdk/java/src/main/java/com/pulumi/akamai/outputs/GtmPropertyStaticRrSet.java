@@ -4,28 +4,27 @@
 package com.pulumi.akamai.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GtmPropertyStaticRrSet {
-    private @Nullable List<String> rdatas;
-    private @Nullable Integer ttl;
-    private @Nullable String type;
+    private List<String> rdatas;
+    private Integer ttl;
+    private String type;
 
     private GtmPropertyStaticRrSet() {}
     public List<String> rdatas() {
-        return this.rdatas == null ? List.of() : this.rdatas;
+        return this.rdatas;
     }
-    public Optional<Integer> ttl() {
-        return Optional.ofNullable(this.ttl);
+    public Integer ttl() {
+        return this.ttl;
     }
-    public Optional<String> type() {
-        return Optional.ofNullable(this.type);
+    public String type() {
+        return this.type;
     }
 
     public static Builder builder() {
@@ -37,9 +36,9 @@ public final class GtmPropertyStaticRrSet {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable List<String> rdatas;
-        private @Nullable Integer ttl;
-        private @Nullable String type;
+        private List<String> rdatas;
+        private Integer ttl;
+        private String type;
         public Builder() {}
         public Builder(GtmPropertyStaticRrSet defaults) {
     	      Objects.requireNonNull(defaults);
@@ -49,8 +48,10 @@ public final class GtmPropertyStaticRrSet {
         }
 
         @CustomType.Setter
-        public Builder rdatas(@Nullable List<String> rdatas) {
-
+        public Builder rdatas(List<String> rdatas) {
+            if (rdatas == null) {
+              throw new MissingRequiredPropertyException("GtmPropertyStaticRrSet", "rdatas");
+            }
             this.rdatas = rdatas;
             return this;
         }
@@ -58,14 +59,18 @@ public final class GtmPropertyStaticRrSet {
             return rdatas(List.of(rdatas));
         }
         @CustomType.Setter
-        public Builder ttl(@Nullable Integer ttl) {
-
+        public Builder ttl(Integer ttl) {
+            if (ttl == null) {
+              throw new MissingRequiredPropertyException("GtmPropertyStaticRrSet", "ttl");
+            }
             this.ttl = ttl;
             return this;
         }
         @CustomType.Setter
-        public Builder type(@Nullable String type) {
-
+        public Builder type(String type) {
+            if (type == null) {
+              throw new MissingRequiredPropertyException("GtmPropertyStaticRrSet", "type");
+            }
             this.type = type;
             return this;
         }

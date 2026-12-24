@@ -14,11 +14,11 @@ namespace Pulumi.Akamai.Outputs
     public sealed class DatastreamDeliveryConfiguration
     {
         /// <summary>
-        /// A delimiter that you use to separate data set fields in log lines
+        /// The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
         /// </summary>
         public readonly string? FieldDelimiter;
         /// <summary>
-        /// The format in which logs will be received
+        /// The format in which logs will be received: `STRUCTURED` or `JSON`.
         /// </summary>
         public readonly string Format;
         /// <summary>

@@ -5,6 +5,7 @@ package com.pulumi.akamai.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
@@ -15,6 +16,13 @@ import javax.annotation.Nullable;
 public final class GetDatastreamsArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetDatastreamsArgs Empty = new GetDatastreamsArgs();
+
+    @Import(name="deliveryManagerSupport")
+    private @Nullable Output<Boolean> deliveryManagerSupport;
+
+    public Optional<Output<Boolean>> deliveryManagerSupport() {
+        return Optional.ofNullable(this.deliveryManagerSupport);
+    }
 
     @Import(name="groupId")
     private @Nullable Output<Integer> groupId;
@@ -33,6 +41,7 @@ public final class GetDatastreamsArgs extends com.pulumi.resources.InvokeArgs {
     private GetDatastreamsArgs() {}
 
     private GetDatastreamsArgs(GetDatastreamsArgs $) {
+        this.deliveryManagerSupport = $.deliveryManagerSupport;
         this.groupId = $.groupId;
         this.logType = $.logType;
     }
@@ -53,6 +62,15 @@ public final class GetDatastreamsArgs extends com.pulumi.resources.InvokeArgs {
 
         public Builder(GetDatastreamsArgs defaults) {
             $ = new GetDatastreamsArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder deliveryManagerSupport(@Nullable Output<Boolean> deliveryManagerSupport) {
+            $.deliveryManagerSupport = deliveryManagerSupport;
+            return this;
+        }
+
+        public Builder deliveryManagerSupport(Boolean deliveryManagerSupport) {
+            return deliveryManagerSupport(Output.of(deliveryManagerSupport));
         }
 
         public Builder groupId(@Nullable Output<Integer> groupId) {

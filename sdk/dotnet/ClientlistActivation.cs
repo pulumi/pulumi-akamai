@@ -16,7 +16,7 @@ namespace Pulumi.Akamai
         /// A brief description for the activation.
         /// </summary>
         [Output("comments")]
-        public Output<string?> Comments { get; private set; } = null!;
+        public Output<string> Comments { get; private set; } = null!;
 
         /// <summary>
         /// The client list unique identifier.
@@ -40,7 +40,7 @@ namespace Pulumi.Akamai
         /// Identifies the Siebel ticket, if the activation is linked to one.
         /// </summary>
         [Output("siebelTicketId")]
-        public Output<string?> SiebelTicketId { get; private set; } = null!;
+        public Output<string> SiebelTicketId { get; private set; } = null!;
 
         /// <summary>
         /// The current activation status, either ACTIVE, INACTIVE, MODIFIED, PENDING_ACTIVATION, PENDING_DEACTIVATION, or FAILED.

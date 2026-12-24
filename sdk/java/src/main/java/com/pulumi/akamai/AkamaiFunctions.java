@@ -114,6 +114,16 @@ import com.pulumi.akamai.inputs.GetAppsecAdvancedSettingsRequestBodyArgs;
 import com.pulumi.akamai.inputs.GetAppsecAdvancedSettingsRequestBodyPlainArgs;
 import com.pulumi.akamai.inputs.GetAppsecAdvancedSettingsUrlEvasionDefenseArgs;
 import com.pulumi.akamai.inputs.GetAppsecAdvancedSettingsUrlEvasionDefensePlainArgs;
+import com.pulumi.akamai.inputs.GetAppsecBehavioralDdosActionArgs;
+import com.pulumi.akamai.inputs.GetAppsecBehavioralDdosActionPlainArgs;
+import com.pulumi.akamai.inputs.GetAppsecBehavioralDdosActionsArgs;
+import com.pulumi.akamai.inputs.GetAppsecBehavioralDdosActionsPlainArgs;
+import com.pulumi.akamai.inputs.GetAppsecBehavioralDdosProfileArgs;
+import com.pulumi.akamai.inputs.GetAppsecBehavioralDdosProfilePlainArgs;
+import com.pulumi.akamai.inputs.GetAppsecBehavioralDdosProfilesArgs;
+import com.pulumi.akamai.inputs.GetAppsecBehavioralDdosProfilesPlainArgs;
+import com.pulumi.akamai.inputs.GetAppsecClientsideProtectionConfigurationArgs;
+import com.pulumi.akamai.inputs.GetAppsecClientsideProtectionConfigurationPlainArgs;
 import com.pulumi.akamai.inputs.GetAppsecCustomRulesUsageArgs;
 import com.pulumi.akamai.inputs.GetAppsecCustomRulesUsagePlainArgs;
 import com.pulumi.akamai.inputs.GetAppsecEvalPenaltyBoxConditionsArgs;
@@ -122,6 +132,10 @@ import com.pulumi.akamai.inputs.GetAppsecPenaltyBoxConditionsArgs;
 import com.pulumi.akamai.inputs.GetAppsecPenaltyBoxConditionsPlainArgs;
 import com.pulumi.akamai.inputs.GetAppsecRapidRulesArgs;
 import com.pulumi.akamai.inputs.GetAppsecRapidRulesPlainArgs;
+import com.pulumi.akamai.inputs.GetAppsecScriptBehaviorRuleArgs;
+import com.pulumi.akamai.inputs.GetAppsecScriptBehaviorRulePlainArgs;
+import com.pulumi.akamai.inputs.GetAppsecScriptBehaviorRulesArgs;
+import com.pulumi.akamai.inputs.GetAppsecScriptBehaviorRulesPlainArgs;
 import com.pulumi.akamai.inputs.GetAppsecUrlProtectionPoliciesActionsArgs;
 import com.pulumi.akamai.inputs.GetAppsecUrlProtectionPoliciesActionsPlainArgs;
 import com.pulumi.akamai.inputs.GetAppsecUrlProtectionPoliciesArgs;
@@ -220,6 +234,8 @@ import com.pulumi.akamai.inputs.GetCloudaccessKeyArgs;
 import com.pulumi.akamai.inputs.GetCloudaccessKeyPlainArgs;
 import com.pulumi.akamai.inputs.GetCloudaccessKeyPropertiesArgs;
 import com.pulumi.akamai.inputs.GetCloudaccessKeyPropertiesPlainArgs;
+import com.pulumi.akamai.inputs.GetCloudaccessKeyVersionAssociationsArgs;
+import com.pulumi.akamai.inputs.GetCloudaccessKeyVersionAssociationsPlainArgs;
 import com.pulumi.akamai.inputs.GetCloudaccessKeyVersionsArgs;
 import com.pulumi.akamai.inputs.GetCloudaccessKeyVersionsPlainArgs;
 import com.pulumi.akamai.inputs.GetCloudcertificatesActivationStatusArgs;
@@ -296,6 +312,16 @@ import com.pulumi.akamai.inputs.GetDatastreamsArgs;
 import com.pulumi.akamai.inputs.GetDatastreamsPlainArgs;
 import com.pulumi.akamai.inputs.GetDnsRecordSetArgs;
 import com.pulumi.akamai.inputs.GetDnsRecordSetPlainArgs;
+import com.pulumi.akamai.inputs.GetEaaAppCategoriesArgs;
+import com.pulumi.akamai.inputs.GetEaaAppCategoriesPlainArgs;
+import com.pulumi.akamai.inputs.GetEaaApplicationsArgs;
+import com.pulumi.akamai.inputs.GetEaaApplicationsPlainArgs;
+import com.pulumi.akamai.inputs.GetEaaConnectorsArgs;
+import com.pulumi.akamai.inputs.GetEaaConnectorsPlainArgs;
+import com.pulumi.akamai.inputs.GetEaaIdpsArgs;
+import com.pulumi.akamai.inputs.GetEaaIdpsPlainArgs;
+import com.pulumi.akamai.inputs.GetEaaTlsCipherSuitesArgs;
+import com.pulumi.akamai.inputs.GetEaaTlsCipherSuitesPlainArgs;
 import com.pulumi.akamai.inputs.GetEdgeHostnameArgs;
 import com.pulumi.akamai.inputs.GetEdgeHostnamePlainArgs;
 import com.pulumi.akamai.inputs.GetEdgeHostnamesArgs;
@@ -312,6 +338,10 @@ import com.pulumi.akamai.inputs.GetEdgekvGroupItemsArgs;
 import com.pulumi.akamai.inputs.GetEdgekvGroupItemsPlainArgs;
 import com.pulumi.akamai.inputs.GetEdgekvGroupsArgs;
 import com.pulumi.akamai.inputs.GetEdgekvGroupsPlainArgs;
+import com.pulumi.akamai.inputs.GetEdgeworkersEnvironmentEdgeworkerLocationsArgs;
+import com.pulumi.akamai.inputs.GetEdgeworkersEnvironmentEdgeworkerLocationsPlainArgs;
+import com.pulumi.akamai.inputs.GetEdgeworkersEnvironmentsArgs;
+import com.pulumi.akamai.inputs.GetEdgeworkersEnvironmentsPlainArgs;
 import com.pulumi.akamai.inputs.GetGroupArgs;
 import com.pulumi.akamai.inputs.GetGroupPlainArgs;
 import com.pulumi.akamai.inputs.GetGtmAsmapArgs;
@@ -486,10 +516,17 @@ import com.pulumi.akamai.outputs.GetAppsecAdvancedSettingsJa4FingerprintResult;
 import com.pulumi.akamai.outputs.GetAppsecAdvancedSettingsPiiLearningResult;
 import com.pulumi.akamai.outputs.GetAppsecAdvancedSettingsRequestBodyResult;
 import com.pulumi.akamai.outputs.GetAppsecAdvancedSettingsUrlEvasionDefenseResult;
+import com.pulumi.akamai.outputs.GetAppsecBehavioralDdosActionResult;
+import com.pulumi.akamai.outputs.GetAppsecBehavioralDdosActionsResult;
+import com.pulumi.akamai.outputs.GetAppsecBehavioralDdosProfileResult;
+import com.pulumi.akamai.outputs.GetAppsecBehavioralDdosProfilesResult;
+import com.pulumi.akamai.outputs.GetAppsecClientsideProtectionConfigurationResult;
 import com.pulumi.akamai.outputs.GetAppsecCustomRulesUsageResult;
 import com.pulumi.akamai.outputs.GetAppsecEvalPenaltyBoxConditionsResult;
 import com.pulumi.akamai.outputs.GetAppsecPenaltyBoxConditionsResult;
 import com.pulumi.akamai.outputs.GetAppsecRapidRulesResult;
+import com.pulumi.akamai.outputs.GetAppsecScriptBehaviorRuleResult;
+import com.pulumi.akamai.outputs.GetAppsecScriptBehaviorRulesResult;
 import com.pulumi.akamai.outputs.GetAppsecUrlProtectionPoliciesActionsResult;
 import com.pulumi.akamai.outputs.GetAppsecUrlProtectionPoliciesResult;
 import com.pulumi.akamai.outputs.GetAppsecUrlProtectionPolicyActionsResult;
@@ -541,6 +578,7 @@ import com.pulumi.akamai.outputs.GetClientlistListResult;
 import com.pulumi.akamai.outputs.GetClientlistListsResult;
 import com.pulumi.akamai.outputs.GetCloudaccessKeyPropertiesResult;
 import com.pulumi.akamai.outputs.GetCloudaccessKeyResult;
+import com.pulumi.akamai.outputs.GetCloudaccessKeyVersionAssociationsResult;
 import com.pulumi.akamai.outputs.GetCloudaccessKeyVersionsResult;
 import com.pulumi.akamai.outputs.GetCloudaccessKeysResult;
 import com.pulumi.akamai.outputs.GetCloudcertificatesActivationStatusResult;
@@ -582,6 +620,12 @@ import com.pulumi.akamai.outputs.GetDatastreamAppsecConfigsResult;
 import com.pulumi.akamai.outputs.GetDatastreamDatasetFieldsResult;
 import com.pulumi.akamai.outputs.GetDatastreamsResult;
 import com.pulumi.akamai.outputs.GetDnsRecordSetResult;
+import com.pulumi.akamai.outputs.GetEaaAppCategoriesResult;
+import com.pulumi.akamai.outputs.GetEaaApplicationsResult;
+import com.pulumi.akamai.outputs.GetEaaConnectorsResult;
+import com.pulumi.akamai.outputs.GetEaaIdpsResult;
+import com.pulumi.akamai.outputs.GetEaaPopsResult;
+import com.pulumi.akamai.outputs.GetEaaTlsCipherSuitesResult;
 import com.pulumi.akamai.outputs.GetEdgeHostnameResult;
 import com.pulumi.akamai.outputs.GetEdgeHostnamesResult;
 import com.pulumi.akamai.outputs.GetEdgeWorkerActivationResult;
@@ -590,6 +634,8 @@ import com.pulumi.akamai.outputs.GetEdgeWorkersPropertyRulesResult;
 import com.pulumi.akamai.outputs.GetEdgeWorkersResourceTierResult;
 import com.pulumi.akamai.outputs.GetEdgekvGroupItemsResult;
 import com.pulumi.akamai.outputs.GetEdgekvGroupsResult;
+import com.pulumi.akamai.outputs.GetEdgeworkersEnvironmentEdgeworkerLocationsResult;
+import com.pulumi.akamai.outputs.GetEdgeworkersEnvironmentsResult;
 import com.pulumi.akamai.outputs.GetGroupResult;
 import com.pulumi.akamai.outputs.GetGroupsResult;
 import com.pulumi.akamai.outputs.GetGtmAsmapResult;
@@ -1548,6 +1594,81 @@ public final class AkamaiFunctions {
     public static CompletableFuture<GetAppsecAdvancedSettingsUrlEvasionDefenseResult> getAppsecAdvancedSettingsUrlEvasionDefensePlain(GetAppsecAdvancedSettingsUrlEvasionDefensePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("akamai:index/getAppsecAdvancedSettingsUrlEvasionDefense:getAppsecAdvancedSettingsUrlEvasionDefense", TypeShape.of(GetAppsecAdvancedSettingsUrlEvasionDefenseResult.class), args, Utilities.withVersion(options));
     }
+    public static Output<GetAppsecBehavioralDdosActionResult> getAppsecBehavioralDdosAction(GetAppsecBehavioralDdosActionArgs args) {
+        return getAppsecBehavioralDdosAction(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetAppsecBehavioralDdosActionResult> getAppsecBehavioralDdosActionPlain(GetAppsecBehavioralDdosActionPlainArgs args) {
+        return getAppsecBehavioralDdosActionPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetAppsecBehavioralDdosActionResult> getAppsecBehavioralDdosAction(GetAppsecBehavioralDdosActionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecBehavioralDdosAction:getAppsecBehavioralDdosAction", TypeShape.of(GetAppsecBehavioralDdosActionResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecBehavioralDdosActionResult> getAppsecBehavioralDdosAction(GetAppsecBehavioralDdosActionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecBehavioralDdosAction:getAppsecBehavioralDdosAction", TypeShape.of(GetAppsecBehavioralDdosActionResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetAppsecBehavioralDdosActionResult> getAppsecBehavioralDdosActionPlain(GetAppsecBehavioralDdosActionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getAppsecBehavioralDdosAction:getAppsecBehavioralDdosAction", TypeShape.of(GetAppsecBehavioralDdosActionResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecBehavioralDdosActionsResult> getAppsecBehavioralDdosActions(GetAppsecBehavioralDdosActionsArgs args) {
+        return getAppsecBehavioralDdosActions(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetAppsecBehavioralDdosActionsResult> getAppsecBehavioralDdosActionsPlain(GetAppsecBehavioralDdosActionsPlainArgs args) {
+        return getAppsecBehavioralDdosActionsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetAppsecBehavioralDdosActionsResult> getAppsecBehavioralDdosActions(GetAppsecBehavioralDdosActionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecBehavioralDdosActions:getAppsecBehavioralDdosActions", TypeShape.of(GetAppsecBehavioralDdosActionsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecBehavioralDdosActionsResult> getAppsecBehavioralDdosActions(GetAppsecBehavioralDdosActionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecBehavioralDdosActions:getAppsecBehavioralDdosActions", TypeShape.of(GetAppsecBehavioralDdosActionsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetAppsecBehavioralDdosActionsResult> getAppsecBehavioralDdosActionsPlain(GetAppsecBehavioralDdosActionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getAppsecBehavioralDdosActions:getAppsecBehavioralDdosActions", TypeShape.of(GetAppsecBehavioralDdosActionsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecBehavioralDdosProfileResult> getAppsecBehavioralDdosProfile(GetAppsecBehavioralDdosProfileArgs args) {
+        return getAppsecBehavioralDdosProfile(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetAppsecBehavioralDdosProfileResult> getAppsecBehavioralDdosProfilePlain(GetAppsecBehavioralDdosProfilePlainArgs args) {
+        return getAppsecBehavioralDdosProfilePlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetAppsecBehavioralDdosProfileResult> getAppsecBehavioralDdosProfile(GetAppsecBehavioralDdosProfileArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecBehavioralDdosProfile:getAppsecBehavioralDdosProfile", TypeShape.of(GetAppsecBehavioralDdosProfileResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecBehavioralDdosProfileResult> getAppsecBehavioralDdosProfile(GetAppsecBehavioralDdosProfileArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecBehavioralDdosProfile:getAppsecBehavioralDdosProfile", TypeShape.of(GetAppsecBehavioralDdosProfileResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetAppsecBehavioralDdosProfileResult> getAppsecBehavioralDdosProfilePlain(GetAppsecBehavioralDdosProfilePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getAppsecBehavioralDdosProfile:getAppsecBehavioralDdosProfile", TypeShape.of(GetAppsecBehavioralDdosProfileResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecBehavioralDdosProfilesResult> getAppsecBehavioralDdosProfiles(GetAppsecBehavioralDdosProfilesArgs args) {
+        return getAppsecBehavioralDdosProfiles(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetAppsecBehavioralDdosProfilesResult> getAppsecBehavioralDdosProfilesPlain(GetAppsecBehavioralDdosProfilesPlainArgs args) {
+        return getAppsecBehavioralDdosProfilesPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetAppsecBehavioralDdosProfilesResult> getAppsecBehavioralDdosProfiles(GetAppsecBehavioralDdosProfilesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecBehavioralDdosProfiles:getAppsecBehavioralDdosProfiles", TypeShape.of(GetAppsecBehavioralDdosProfilesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecBehavioralDdosProfilesResult> getAppsecBehavioralDdosProfiles(GetAppsecBehavioralDdosProfilesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecBehavioralDdosProfiles:getAppsecBehavioralDdosProfiles", TypeShape.of(GetAppsecBehavioralDdosProfilesResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetAppsecBehavioralDdosProfilesResult> getAppsecBehavioralDdosProfilesPlain(GetAppsecBehavioralDdosProfilesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getAppsecBehavioralDdosProfiles:getAppsecBehavioralDdosProfiles", TypeShape.of(GetAppsecBehavioralDdosProfilesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecClientsideProtectionConfigurationResult> getAppsecClientsideProtectionConfiguration(GetAppsecClientsideProtectionConfigurationArgs args) {
+        return getAppsecClientsideProtectionConfiguration(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetAppsecClientsideProtectionConfigurationResult> getAppsecClientsideProtectionConfigurationPlain(GetAppsecClientsideProtectionConfigurationPlainArgs args) {
+        return getAppsecClientsideProtectionConfigurationPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetAppsecClientsideProtectionConfigurationResult> getAppsecClientsideProtectionConfiguration(GetAppsecClientsideProtectionConfigurationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecClientsideProtectionConfiguration:getAppsecClientsideProtectionConfiguration", TypeShape.of(GetAppsecClientsideProtectionConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecClientsideProtectionConfigurationResult> getAppsecClientsideProtectionConfiguration(GetAppsecClientsideProtectionConfigurationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecClientsideProtectionConfiguration:getAppsecClientsideProtectionConfiguration", TypeShape.of(GetAppsecClientsideProtectionConfigurationResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetAppsecClientsideProtectionConfigurationResult> getAppsecClientsideProtectionConfigurationPlain(GetAppsecClientsideProtectionConfigurationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getAppsecClientsideProtectionConfiguration:getAppsecClientsideProtectionConfiguration", TypeShape.of(GetAppsecClientsideProtectionConfigurationResult.class), args, Utilities.withVersion(options));
+    }
     public static Output<GetAppsecCustomRulesUsageResult> getAppsecCustomRulesUsage(GetAppsecCustomRulesUsageArgs args) {
         return getAppsecCustomRulesUsage(args, InvokeOptions.Empty);
     }
@@ -1607,6 +1728,36 @@ public final class AkamaiFunctions {
     }
     public static CompletableFuture<GetAppsecRapidRulesResult> getAppsecRapidRulesPlain(GetAppsecRapidRulesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("akamai:index/getAppsecRapidRules:getAppsecRapidRules", TypeShape.of(GetAppsecRapidRulesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecScriptBehaviorRuleResult> getAppsecScriptBehaviorRule(GetAppsecScriptBehaviorRuleArgs args) {
+        return getAppsecScriptBehaviorRule(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetAppsecScriptBehaviorRuleResult> getAppsecScriptBehaviorRulePlain(GetAppsecScriptBehaviorRulePlainArgs args) {
+        return getAppsecScriptBehaviorRulePlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetAppsecScriptBehaviorRuleResult> getAppsecScriptBehaviorRule(GetAppsecScriptBehaviorRuleArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecScriptBehaviorRule:getAppsecScriptBehaviorRule", TypeShape.of(GetAppsecScriptBehaviorRuleResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecScriptBehaviorRuleResult> getAppsecScriptBehaviorRule(GetAppsecScriptBehaviorRuleArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecScriptBehaviorRule:getAppsecScriptBehaviorRule", TypeShape.of(GetAppsecScriptBehaviorRuleResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetAppsecScriptBehaviorRuleResult> getAppsecScriptBehaviorRulePlain(GetAppsecScriptBehaviorRulePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getAppsecScriptBehaviorRule:getAppsecScriptBehaviorRule", TypeShape.of(GetAppsecScriptBehaviorRuleResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecScriptBehaviorRulesResult> getAppsecScriptBehaviorRules(GetAppsecScriptBehaviorRulesArgs args) {
+        return getAppsecScriptBehaviorRules(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetAppsecScriptBehaviorRulesResult> getAppsecScriptBehaviorRulesPlain(GetAppsecScriptBehaviorRulesPlainArgs args) {
+        return getAppsecScriptBehaviorRulesPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetAppsecScriptBehaviorRulesResult> getAppsecScriptBehaviorRules(GetAppsecScriptBehaviorRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecScriptBehaviorRules:getAppsecScriptBehaviorRules", TypeShape.of(GetAppsecScriptBehaviorRulesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetAppsecScriptBehaviorRulesResult> getAppsecScriptBehaviorRules(GetAppsecScriptBehaviorRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getAppsecScriptBehaviorRules:getAppsecScriptBehaviorRules", TypeShape.of(GetAppsecScriptBehaviorRulesResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetAppsecScriptBehaviorRulesResult> getAppsecScriptBehaviorRulesPlain(GetAppsecScriptBehaviorRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getAppsecScriptBehaviorRules:getAppsecScriptBehaviorRules", TypeShape.of(GetAppsecScriptBehaviorRulesResult.class), args, Utilities.withVersion(options));
     }
     public static Output<GetAppsecUrlProtectionPoliciesResult> getAppsecUrlProtectionPolicies(GetAppsecUrlProtectionPoliciesArgs args) {
         return getAppsecUrlProtectionPolicies(args, InvokeOptions.Empty);
@@ -2415,6 +2566,21 @@ public final class AkamaiFunctions {
     public static CompletableFuture<GetCloudaccessKeyPropertiesResult> getCloudaccessKeyPropertiesPlain(GetCloudaccessKeyPropertiesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("akamai:index/getCloudaccessKeyProperties:getCloudaccessKeyProperties", TypeShape.of(GetCloudaccessKeyPropertiesResult.class), args, Utilities.withVersion(options));
     }
+    public static Output<GetCloudaccessKeyVersionAssociationsResult> getCloudaccessKeyVersionAssociations(GetCloudaccessKeyVersionAssociationsArgs args) {
+        return getCloudaccessKeyVersionAssociations(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetCloudaccessKeyVersionAssociationsResult> getCloudaccessKeyVersionAssociationsPlain(GetCloudaccessKeyVersionAssociationsPlainArgs args) {
+        return getCloudaccessKeyVersionAssociationsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetCloudaccessKeyVersionAssociationsResult> getCloudaccessKeyVersionAssociations(GetCloudaccessKeyVersionAssociationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getCloudaccessKeyVersionAssociations:getCloudaccessKeyVersionAssociations", TypeShape.of(GetCloudaccessKeyVersionAssociationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetCloudaccessKeyVersionAssociationsResult> getCloudaccessKeyVersionAssociations(GetCloudaccessKeyVersionAssociationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getCloudaccessKeyVersionAssociations:getCloudaccessKeyVersionAssociations", TypeShape.of(GetCloudaccessKeyVersionAssociationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetCloudaccessKeyVersionAssociationsResult> getCloudaccessKeyVersionAssociationsPlain(GetCloudaccessKeyVersionAssociationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getCloudaccessKeyVersionAssociations:getCloudaccessKeyVersionAssociations", TypeShape.of(GetCloudaccessKeyVersionAssociationsResult.class), args, Utilities.withVersion(options));
+    }
     public static Output<GetCloudaccessKeyVersionsResult> getCloudaccessKeyVersions(GetCloudaccessKeyVersionsArgs args) {
         return getCloudaccessKeyVersions(args, InvokeOptions.Empty);
     }
@@ -3150,6 +3316,102 @@ public final class AkamaiFunctions {
     public static CompletableFuture<GetDnsRecordSetResult> getDnsRecordSetPlain(GetDnsRecordSetPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("akamai:index/getDnsRecordSet:getDnsRecordSet", TypeShape.of(GetDnsRecordSetResult.class), args, Utilities.withVersion(options));
     }
+    public static Output<GetEaaAppCategoriesResult> getEaaAppCategories(GetEaaAppCategoriesArgs args) {
+        return getEaaAppCategories(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEaaAppCategoriesResult> getEaaAppCategoriesPlain(GetEaaAppCategoriesPlainArgs args) {
+        return getEaaAppCategoriesPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetEaaAppCategoriesResult> getEaaAppCategories(GetEaaAppCategoriesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaAppCategories:getEaaAppCategories", TypeShape.of(GetEaaAppCategoriesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaAppCategoriesResult> getEaaAppCategories(GetEaaAppCategoriesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaAppCategories:getEaaAppCategories", TypeShape.of(GetEaaAppCategoriesResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetEaaAppCategoriesResult> getEaaAppCategoriesPlain(GetEaaAppCategoriesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getEaaAppCategories:getEaaAppCategories", TypeShape.of(GetEaaAppCategoriesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaApplicationsResult> getEaaApplications(GetEaaApplicationsArgs args) {
+        return getEaaApplications(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEaaApplicationsResult> getEaaApplicationsPlain(GetEaaApplicationsPlainArgs args) {
+        return getEaaApplicationsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetEaaApplicationsResult> getEaaApplications(GetEaaApplicationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaApplications:getEaaApplications", TypeShape.of(GetEaaApplicationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaApplicationsResult> getEaaApplications(GetEaaApplicationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaApplications:getEaaApplications", TypeShape.of(GetEaaApplicationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetEaaApplicationsResult> getEaaApplicationsPlain(GetEaaApplicationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getEaaApplications:getEaaApplications", TypeShape.of(GetEaaApplicationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaConnectorsResult> getEaaConnectors(GetEaaConnectorsArgs args) {
+        return getEaaConnectors(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEaaConnectorsResult> getEaaConnectorsPlain(GetEaaConnectorsPlainArgs args) {
+        return getEaaConnectorsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetEaaConnectorsResult> getEaaConnectors(GetEaaConnectorsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaConnectors:getEaaConnectors", TypeShape.of(GetEaaConnectorsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaConnectorsResult> getEaaConnectors(GetEaaConnectorsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaConnectors:getEaaConnectors", TypeShape.of(GetEaaConnectorsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetEaaConnectorsResult> getEaaConnectorsPlain(GetEaaConnectorsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getEaaConnectors:getEaaConnectors", TypeShape.of(GetEaaConnectorsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaIdpsResult> getEaaIdps(GetEaaIdpsArgs args) {
+        return getEaaIdps(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEaaIdpsResult> getEaaIdpsPlain(GetEaaIdpsPlainArgs args) {
+        return getEaaIdpsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetEaaIdpsResult> getEaaIdps(GetEaaIdpsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaIdps:getEaaIdps", TypeShape.of(GetEaaIdpsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaIdpsResult> getEaaIdps(GetEaaIdpsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaIdps:getEaaIdps", TypeShape.of(GetEaaIdpsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetEaaIdpsResult> getEaaIdpsPlain(GetEaaIdpsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getEaaIdps:getEaaIdps", TypeShape.of(GetEaaIdpsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaPopsResult> getEaaPops() {
+        return getEaaPops(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEaaPopsResult> getEaaPopsPlain() {
+        return getEaaPopsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    public static Output<GetEaaPopsResult> getEaaPops(InvokeArgs args) {
+        return getEaaPops(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEaaPopsResult> getEaaPopsPlain(InvokeArgs args) {
+        return getEaaPopsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetEaaPopsResult> getEaaPops(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaPops:getEaaPops", TypeShape.of(GetEaaPopsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaPopsResult> getEaaPops(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaPops:getEaaPops", TypeShape.of(GetEaaPopsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetEaaPopsResult> getEaaPopsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getEaaPops:getEaaPops", TypeShape.of(GetEaaPopsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaTlsCipherSuitesResult> getEaaTlsCipherSuites(GetEaaTlsCipherSuitesArgs args) {
+        return getEaaTlsCipherSuites(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEaaTlsCipherSuitesResult> getEaaTlsCipherSuitesPlain(GetEaaTlsCipherSuitesPlainArgs args) {
+        return getEaaTlsCipherSuitesPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetEaaTlsCipherSuitesResult> getEaaTlsCipherSuites(GetEaaTlsCipherSuitesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaTlsCipherSuites:getEaaTlsCipherSuites", TypeShape.of(GetEaaTlsCipherSuitesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEaaTlsCipherSuitesResult> getEaaTlsCipherSuites(GetEaaTlsCipherSuitesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEaaTlsCipherSuites:getEaaTlsCipherSuites", TypeShape.of(GetEaaTlsCipherSuitesResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetEaaTlsCipherSuitesResult> getEaaTlsCipherSuitesPlain(GetEaaTlsCipherSuitesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getEaaTlsCipherSuites:getEaaTlsCipherSuites", TypeShape.of(GetEaaTlsCipherSuitesResult.class), args, Utilities.withVersion(options));
+    }
     public static Output<GetEdgeHostnameResult> getEdgeHostname(GetEdgeHostnameArgs args) {
         return getEdgeHostname(args, InvokeOptions.Empty);
     }
@@ -3275,6 +3537,36 @@ public final class AkamaiFunctions {
     }
     public static CompletableFuture<GetEdgekvGroupsResult> getEdgekvGroupsPlain(GetEdgekvGroupsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("akamai:index/getEdgekvGroups:getEdgekvGroups", TypeShape.of(GetEdgekvGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEdgeworkersEnvironmentEdgeworkerLocationsResult> getEdgeworkersEnvironmentEdgeworkerLocations(GetEdgeworkersEnvironmentEdgeworkerLocationsArgs args) {
+        return getEdgeworkersEnvironmentEdgeworkerLocations(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEdgeworkersEnvironmentEdgeworkerLocationsResult> getEdgeworkersEnvironmentEdgeworkerLocationsPlain(GetEdgeworkersEnvironmentEdgeworkerLocationsPlainArgs args) {
+        return getEdgeworkersEnvironmentEdgeworkerLocationsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetEdgeworkersEnvironmentEdgeworkerLocationsResult> getEdgeworkersEnvironmentEdgeworkerLocations(GetEdgeworkersEnvironmentEdgeworkerLocationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEdgeworkersEnvironmentEdgeworkerLocations:getEdgeworkersEnvironmentEdgeworkerLocations", TypeShape.of(GetEdgeworkersEnvironmentEdgeworkerLocationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEdgeworkersEnvironmentEdgeworkerLocationsResult> getEdgeworkersEnvironmentEdgeworkerLocations(GetEdgeworkersEnvironmentEdgeworkerLocationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEdgeworkersEnvironmentEdgeworkerLocations:getEdgeworkersEnvironmentEdgeworkerLocations", TypeShape.of(GetEdgeworkersEnvironmentEdgeworkerLocationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetEdgeworkersEnvironmentEdgeworkerLocationsResult> getEdgeworkersEnvironmentEdgeworkerLocationsPlain(GetEdgeworkersEnvironmentEdgeworkerLocationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getEdgeworkersEnvironmentEdgeworkerLocations:getEdgeworkersEnvironmentEdgeworkerLocations", TypeShape.of(GetEdgeworkersEnvironmentEdgeworkerLocationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEdgeworkersEnvironmentsResult> getEdgeworkersEnvironments(GetEdgeworkersEnvironmentsArgs args) {
+        return getEdgeworkersEnvironments(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetEdgeworkersEnvironmentsResult> getEdgeworkersEnvironmentsPlain(GetEdgeworkersEnvironmentsPlainArgs args) {
+        return getEdgeworkersEnvironmentsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetEdgeworkersEnvironmentsResult> getEdgeworkersEnvironments(GetEdgeworkersEnvironmentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEdgeworkersEnvironments:getEdgeworkersEnvironments", TypeShape.of(GetEdgeworkersEnvironmentsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetEdgeworkersEnvironmentsResult> getEdgeworkersEnvironments(GetEdgeworkersEnvironmentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("akamai:index/getEdgeworkersEnvironments:getEdgeworkersEnvironments", TypeShape.of(GetEdgeworkersEnvironmentsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetEdgeworkersEnvironmentsResult> getEdgeworkersEnvironmentsPlain(GetEdgeworkersEnvironmentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("akamai:index/getEdgeworkersEnvironments:getEdgeworkersEnvironments", TypeShape.of(GetEdgeworkersEnvironmentsResult.class), args, Utilities.withVersion(options));
     }
     public static Output<GetGroupResult> getGroup(GetGroupArgs args) {
         return getGroup(args, InvokeOptions.Empty);

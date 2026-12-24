@@ -158,6 +158,20 @@ public class Datastream extends com.pulumi.resources.CustomResource {
     public Output<DatastreamDeliveryConfiguration> deliveryConfiguration() {
         return this.deliveryConfiguration;
     }
+    /**
+     * Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn&#39;t update the stream; the next operations use the API that serves the selected mode.
+     * 
+     */
+    @Export(name="deliveryManagerSupport", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> deliveryManagerSupport;
+
+    /**
+     * @return Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn&#39;t update the stream; the next operations use the API that serves the selected mode.
+     * 
+     */
+    public Output<Optional<Boolean>> deliveryManagerSupport() {
+        return Codegen.optional(this.deliveryManagerSupport);
+    }
     @Export(name="dynatraceConnector", refs={DatastreamDynatraceConnector.class}, tree="[0]")
     private Output</* @Nullable */ DatastreamDynatraceConnector> dynatraceConnector;
 
@@ -169,6 +183,20 @@ public class Datastream extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<DatastreamElasticsearchConnector>> elasticsearchConnector() {
         return Codegen.optional(this.elasticsearchConnector);
+    }
+    /**
+     * Identifies the Delivery Manager environments monitored in the stream. Requires `deliveryManagerSupport = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+     * 
+     */
+    @Export(name="environments", refs={List.class,Integer.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<Integer>> environments;
+
+    /**
+     * @return Identifies the Delivery Manager environments monitored in the stream. Requires `deliveryManagerSupport = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+     * 
+     */
+    public Output<Optional<List<Integer>>> environments() {
+        return Codegen.optional(this.environments);
     }
     @Export(name="gcsConnector", refs={DatastreamGcsConnector.class}, tree="[0]")
     private Output</* @Nullable */ DatastreamGcsConnector> gcsConnector;
@@ -189,6 +217,20 @@ public class Datastream extends com.pulumi.resources.CustomResource {
      */
     public Output<String> groupId() {
         return this.groupId;
+    }
+    /**
+     * Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+     * 
+     */
+    @Export(name="gtmProperties", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> gtmProperties;
+
+    /**
+     * @return Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+     * 
+     */
+    public Output<Optional<List<String>>> gtmProperties() {
+        return Codegen.optional(this.gtmProperties);
     }
     @Export(name="httpsConnector", refs={DatastreamHttpsConnector.class}, tree="[0]")
     private Output</* @Nullable */ DatastreamHttpsConnector> httpsConnector;
@@ -211,6 +253,20 @@ public class Datastream extends com.pulumi.resources.CustomResource {
         return this.integrationType;
     }
     /**
+     * The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+     * 
+     */
+    @Export(name="latencyProfile", refs={String.class}, tree="[0]")
+    private Output<String> latencyProfile;
+
+    /**
+     * @return The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+     * 
+     */
+    public Output<String> latencyProfile() {
+        return this.latencyProfile;
+    }
+    /**
      * Identifies the latest active configuration version of the stream
      * 
      */
@@ -225,14 +281,14 @@ public class Datastream extends com.pulumi.resources.CustomResource {
         return this.latestVersion;
     }
     /**
-     * Type of logs for the stream
+     * Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
      * 
      */
     @Export(name="logType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> logType;
 
     /**
-     * @return Type of logs for the stream
+     * @return Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
      * 
      */
     public Output<Optional<String>> logType() {
@@ -425,6 +481,34 @@ public class Datastream extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<DatastreamTrafficpeakConnector>> trafficpeakConnector() {
         return Codegen.optional(this.trafficpeakConnector);
+    }
+    /**
+     * (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `deliveryManagerSupport = true` and the `CDN` log type. Use the fields whose `datasetFieldType` is `WebSocket` in the `akamai.getDatastreamDatasetFields` data source. A field that general and WebSocket logs share can be listed both here and in `datasetFields`.
+     * 
+     */
+    @Export(name="websocketDatasetFields", refs={List.class,Integer.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<Integer>> websocketDatasetFields;
+
+    /**
+     * @return (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `deliveryManagerSupport = true` and the `CDN` log type. Use the fields whose `datasetFieldType` is `WebSocket` in the `akamai.getDatastreamDatasetFields` data source. A field that general and WebSocket logs share can be listed both here and in `datasetFields`.
+     * 
+     */
+    public Output<Optional<List<Integer>>> websocketDatasetFields() {
+        return Codegen.optional(this.websocketDatasetFields);
+    }
+    /**
+     * Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+     * 
+     */
+    @Export(name="zones", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> zones;
+
+    /**
+     * @return Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+     * 
+     */
+    public Output<Optional<List<String>>> zones() {
+        return Codegen.optional(this.zones);
     }
 
     /**

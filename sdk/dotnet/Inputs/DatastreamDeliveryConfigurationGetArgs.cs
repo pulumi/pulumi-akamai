@@ -13,13 +13,13 @@ namespace Pulumi.Akamai.Inputs
     public sealed class DatastreamDeliveryConfigurationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A delimiter that you use to separate data set fields in log lines
+        /// The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
         /// </summary>
         [Input("fieldDelimiter")]
         public Input<string>? FieldDelimiter { get; set; }
 
         /// <summary>
-        /// The format in which logs will be received
+        /// The format in which logs will be received: `STRUCTURED` or `JSON`.
         /// </summary>
         [Input("format", required: true)]
         public Input<string> Format { get; set; } = null!;

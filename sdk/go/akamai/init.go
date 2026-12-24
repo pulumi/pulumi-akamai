@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -131,12 +131,20 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AppsecAdvancedSettingsRequestBody{}
 	case "akamai:index/appsecAdvancedSettingsUrlEvasionDefense:AppsecAdvancedSettingsUrlEvasionDefense":
 		r = &AppsecAdvancedSettingsUrlEvasionDefense{}
+	case "akamai:index/appsecBehavioralDdosAction:AppsecBehavioralDdosAction":
+		r = &AppsecBehavioralDdosAction{}
+	case "akamai:index/appsecBehavioralDdosProfile:AppsecBehavioralDdosProfile":
+		r = &AppsecBehavioralDdosProfile{}
+	case "akamai:index/appsecClientsideProtectionConfiguration:AppsecClientsideProtectionConfiguration":
+		r = &AppsecClientsideProtectionConfiguration{}
 	case "akamai:index/appsecEvalPenaltyBoxConditions:AppsecEvalPenaltyBoxConditions":
 		r = &AppsecEvalPenaltyBoxConditions{}
 	case "akamai:index/appsecPenaltyBoxConditions:AppsecPenaltyBoxConditions":
 		r = &AppsecPenaltyBoxConditions{}
 	case "akamai:index/appsecRapidRules:AppsecRapidRules":
 		r = &AppsecRapidRules{}
+	case "akamai:index/appsecScriptBehaviorRule:AppsecScriptBehaviorRule":
+		r = &AppsecScriptBehaviorRule{}
 	case "akamai:index/appsecSecurityPolicyDefaultProtections:AppsecSecurityPolicyDefaultProtections":
 		r = &AppsecSecurityPolicyDefaultProtections{}
 	case "akamai:index/appsecSecurityPolicyProtections:AppsecSecurityPolicyProtections":
@@ -251,6 +259,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DnsRecord{}
 	case "akamai:index/dnsZone:DnsZone":
 		r = &DnsZone{}
+	case "akamai:index/eaaApplication:EaaApplication":
+		r = &EaaApplication{}
+	case "akamai:index/eaaCaCertificate:EaaCaCertificate":
+		r = &EaaCaCertificate{}
+	case "akamai:index/eaaConnector:EaaConnector":
+		r = &EaaConnector{}
+	case "akamai:index/eaaCustomAppCertificate:EaaCustomAppCertificate":
+		r = &EaaCustomAppCertificate{}
 	case "akamai:index/edgeHostName:EdgeHostName":
 		r = &EdgeHostName{}
 	case "akamai:index/edgeKv:EdgeKv":
@@ -641,6 +657,21 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"akamai",
+		"index/appsecBehavioralDdosAction",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"akamai",
+		"index/appsecBehavioralDdosProfile",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"akamai",
+		"index/appsecClientsideProtectionConfiguration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"akamai",
 		"index/appsecEvalPenaltyBoxConditions",
 		&module{version},
 	)
@@ -652,6 +683,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"akamai",
 		"index/appsecRapidRules",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"akamai",
+		"index/appsecScriptBehaviorRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -937,6 +973,26 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"akamai",
 		"index/dnsZone",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"akamai",
+		"index/eaaApplication",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"akamai",
+		"index/eaaCaCertificate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"akamai",
+		"index/eaaConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"akamai",
+		"index/eaaCustomAppCertificate",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

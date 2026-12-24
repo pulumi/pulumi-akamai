@@ -138,11 +138,17 @@ namespace Pulumi.Akamai.Inputs
         [Input("sslClientCertificate", required: true)]
         public string SslClientCertificate { get; set; } = null!;
 
+        [Input("sslClientPrivateKey", required: true)]
+        private string? _sslClientPrivateKey;
+
         /// <summary>
         /// Indicates a base64-encoded private key.
         /// </summary>
-        [Input("sslClientPrivateKey", required: true)]
-        public string SslClientPrivateKey { get; set; } = null!;
+        public string? SslClientPrivateKey
+        {
+            get => _sslClientPrivateKey;
+            set => _sslClientPrivateKey = value;
+        }
 
         /// <summary>
         /// Indicates the interval at which the liveness test is run, in seconds.
@@ -156,11 +162,17 @@ namespace Pulumi.Akamai.Inputs
         [Input("testObject", required: true)]
         public string TestObject { get; set; } = null!;
 
+        [Input("testObjectPassword", required: true)]
+        private string? _testObjectPassword;
+
         /// <summary>
         /// Specifies the test object's password.
         /// </summary>
-        [Input("testObjectPassword", required: true)]
-        public string TestObjectPassword { get; set; } = null!;
+        public string? TestObjectPassword
+        {
+            get => _testObjectPassword;
+            set => _testObjectPassword = value;
+        }
 
         /// <summary>
         /// Specifies the port number for the testObject.

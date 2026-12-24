@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,13 +23,15 @@ func GetDatastreamDatasetFields(ctx *pulumi.Context, args *GetDatastreamDatasetF
 
 // A collection of arguments for invoking getDatastreamDatasetFields.
 type GetDatastreamDatasetFieldsArgs struct {
-	LogType   *string `pulumi:"logType"`
-	ProductId *string `pulumi:"productId"`
+	DeliveryManagerSupport *bool   `pulumi:"deliveryManagerSupport"`
+	LogType                *string `pulumi:"logType"`
+	ProductId              *string `pulumi:"productId"`
 }
 
 // A collection of values returned by getDatastreamDatasetFields.
 type GetDatastreamDatasetFieldsResult struct {
-	DatasetFields []GetDatastreamDatasetFieldsDatasetField `pulumi:"datasetFields"`
+	DatasetFields          []GetDatastreamDatasetFieldsDatasetField `pulumi:"datasetFields"`
+	DeliveryManagerSupport *bool                                    `pulumi:"deliveryManagerSupport"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string  `pulumi:"id"`
 	LogType   *string `pulumi:"logType"`
@@ -43,8 +45,9 @@ func GetDatastreamDatasetFieldsOutput(ctx *pulumi.Context, args GetDatastreamDat
 
 // A collection of arguments for invoking getDatastreamDatasetFields.
 type GetDatastreamDatasetFieldsOutputArgs struct {
-	LogType   pulumi.StringPtrInput `pulumi:"logType"`
-	ProductId pulumi.StringPtrInput `pulumi:"productId"`
+	DeliveryManagerSupport pulumi.BoolPtrInput   `pulumi:"deliveryManagerSupport"`
+	LogType                pulumi.StringPtrInput `pulumi:"logType"`
+	ProductId              pulumi.StringPtrInput `pulumi:"productId"`
 }
 
 func (GetDatastreamDatasetFieldsOutputArgs) ElementType() reflect.Type {
@@ -70,6 +73,10 @@ func (o GetDatastreamDatasetFieldsResultOutput) DatasetFields() GetDatastreamDat
 	return o.ApplyT(func(v GetDatastreamDatasetFieldsResult) []GetDatastreamDatasetFieldsDatasetField {
 		return v.DatasetFields
 	}).(GetDatastreamDatasetFieldsDatasetFieldArrayOutput)
+}
+
+func (o GetDatastreamDatasetFieldsResultOutput) DeliveryManagerSupport() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetDatastreamDatasetFieldsResult) *bool { return v.DeliveryManagerSupport }).(pulumi.BoolPtrOutput)
 }
 
 // The provider-assigned unique ID for this managed resource.

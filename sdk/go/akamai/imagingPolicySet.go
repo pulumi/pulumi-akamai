@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -17,6 +17,8 @@ type ImagingPolicySet struct {
 
 	// The unique identifier for the Akamai Contract containing the Policy Set(s)
 	ContractId pulumi.StringOutput `pulumi:"contractId"`
+	// The Delivery Manager environments where this policy set is deployed.
+	Environments ImagingPolicySetEnvironmentArrayOutput `pulumi:"environments"`
 	// A friendly name for the Policy Set
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The geographic region which media using this Policy Set is optimized for
@@ -66,6 +68,8 @@ func GetImagingPolicySet(ctx *pulumi.Context,
 type imagingPolicySetState struct {
 	// The unique identifier for the Akamai Contract containing the Policy Set(s)
 	ContractId *string `pulumi:"contractId"`
+	// The Delivery Manager environments where this policy set is deployed.
+	Environments []ImagingPolicySetEnvironment `pulumi:"environments"`
 	// A friendly name for the Policy Set
 	Name *string `pulumi:"name"`
 	// The geographic region which media using this Policy Set is optimized for
@@ -77,6 +81,8 @@ type imagingPolicySetState struct {
 type ImagingPolicySetState struct {
 	// The unique identifier for the Akamai Contract containing the Policy Set(s)
 	ContractId pulumi.StringPtrInput
+	// The Delivery Manager environments where this policy set is deployed.
+	Environments ImagingPolicySetEnvironmentArrayInput
 	// A friendly name for the Policy Set
 	Name pulumi.StringPtrInput
 	// The geographic region which media using this Policy Set is optimized for
@@ -208,6 +214,11 @@ func (o ImagingPolicySetOutput) ToImagingPolicySetOutputWithContext(ctx context.
 // The unique identifier for the Akamai Contract containing the Policy Set(s)
 func (o ImagingPolicySetOutput) ContractId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ImagingPolicySet) pulumi.StringOutput { return v.ContractId }).(pulumi.StringOutput)
+}
+
+// The Delivery Manager environments where this policy set is deployed.
+func (o ImagingPolicySetOutput) Environments() ImagingPolicySetEnvironmentArrayOutput {
+	return o.ApplyT(func(v *ImagingPolicySet) ImagingPolicySetEnvironmentArrayOutput { return v.Environments }).(ImagingPolicySetEnvironmentArrayOutput)
 }
 
 // A friendly name for the Policy Set

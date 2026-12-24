@@ -18,11 +18,6 @@ namespace Pulumi.Akamai.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthenticationResult> ClientMutualAuthentications;
         /// <summary>
-        /// Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
-        /// </summary>
-        [Obsolete(@"Use EnableForAllSans instead.")]
-        public readonly bool CloneDnsNames;
-        /// <summary>
         /// TLS versions which are disallowed
         /// </summary>
         public readonly ImmutableArray<string> DisallowedTlsVersions;
@@ -59,8 +54,6 @@ namespace Pulumi.Akamai.Outputs
         private GetCPSEnrollmentsEnrollmentNetworkConfigurationResult(
             ImmutableArray<Outputs.GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthenticationResult> clientMutualAuthentications,
 
-            bool cloneDnsNames,
-
             ImmutableArray<string> disallowedTlsVersions,
 
             ImmutableArray<string> dnsNames,
@@ -78,9 +71,6 @@ namespace Pulumi.Akamai.Outputs
             bool quicEnabled)
         {
             ClientMutualAuthentications = clientMutualAuthentications;
-#pragma warning disable CS0618
-            CloneDnsNames = cloneDnsNames;
-#pragma warning restore CS0618
             DisallowedTlsVersions = disallowedTlsVersions;
             DnsNames = dnsNames;
             EnableForAllSans = enableForAllSans;

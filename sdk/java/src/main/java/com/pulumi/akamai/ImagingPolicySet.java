@@ -6,11 +6,13 @@ package com.pulumi.akamai;
 import com.pulumi.akamai.ImagingPolicySetArgs;
 import com.pulumi.akamai.Utilities;
 import com.pulumi.akamai.inputs.ImagingPolicySetState;
+import com.pulumi.akamai.outputs.ImagingPolicySetEnvironment;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
+import java.util.List;
 import javax.annotation.Nullable;
 
 @ResourceType(type="akamai:index/imagingPolicySet:ImagingPolicySet")
@@ -28,6 +30,20 @@ public class ImagingPolicySet extends com.pulumi.resources.CustomResource {
      */
     public Output<String> contractId() {
         return this.contractId;
+    }
+    /**
+     * The Delivery Manager environments where this policy set is deployed.
+     * 
+     */
+    @Export(name="environments", refs={List.class,ImagingPolicySetEnvironment.class}, tree="[0,1]")
+    private Output<List<ImagingPolicySetEnvironment>> environments;
+
+    /**
+     * @return The Delivery Manager environments where this policy set is deployed.
+     * 
+     */
+    public Output<List<ImagingPolicySetEnvironment>> environments() {
+        return this.environments;
     }
     /**
      * A friendly name for the Policy Set

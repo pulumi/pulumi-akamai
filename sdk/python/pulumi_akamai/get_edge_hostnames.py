@@ -40,8 +40,8 @@ class GetEdgeHostnamesResult:
         if group_id and not isinstance(group_id, str):
             raise TypeError("Expected argument 'group_id' to be a str")
         pulumi.set(__self__, "group_id", group_id)
-        if options and not isinstance(options, list):
-            raise TypeError("Expected argument 'options' to be a list")
+        if options and not isinstance(options, str):
+            raise TypeError("Expected argument 'options' to be a str")
         pulumi.set(__self__, "options", options)
 
     @_builtins.property
@@ -66,7 +66,7 @@ class GetEdgeHostnamesResult:
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[Sequence[_builtins.str]]:
+    def options(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "options")
 
 
@@ -85,7 +85,7 @@ class AwaitableGetEdgeHostnamesResult(GetEdgeHostnamesResult):
 
 def get_edge_hostnames(contract_id: Optional[_builtins.str] = None,
                        group_id: Optional[_builtins.str] = None,
-                       options: Optional[Sequence[_builtins.str]] = None,
+                       options: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetEdgeHostnamesResult:
     """
     Use this data source to access information about an existing resource.
@@ -105,7 +105,7 @@ def get_edge_hostnames(contract_id: Optional[_builtins.str] = None,
         options=pulumi.get(__ret__, 'options'))
 def get_edge_hostnames_output(contract_id: pulumi.Input[Optional[_builtins.str]] = None,
                               group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                              options: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEdgeHostnamesResult]:
     """
     Use this data source to access information about an existing resource.

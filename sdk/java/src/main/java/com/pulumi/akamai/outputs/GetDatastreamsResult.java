@@ -6,6 +6,7 @@ package com.pulumi.akamai.outputs;
 import com.pulumi.akamai.outputs.GetDatastreamsStreamsDetail;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -15,6 +16,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetDatastreamsResult {
+    private @Nullable Boolean deliveryManagerSupport;
     private @Nullable Integer groupId;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -25,6 +27,9 @@ public final class GetDatastreamsResult {
     private List<GetDatastreamsStreamsDetail> streamsDetails;
 
     private GetDatastreamsResult() {}
+    public Optional<Boolean> deliveryManagerSupport() {
+        return Optional.ofNullable(this.deliveryManagerSupport);
+    }
     public Optional<Integer> groupId() {
         return Optional.ofNullable(this.groupId);
     }
@@ -51,6 +56,7 @@ public final class GetDatastreamsResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean deliveryManagerSupport;
         private @Nullable Integer groupId;
         private String id;
         private @Nullable String logType;
@@ -58,12 +64,19 @@ public final class GetDatastreamsResult {
         public Builder() {}
         public Builder(GetDatastreamsResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.deliveryManagerSupport = defaults.deliveryManagerSupport;
     	      this.groupId = defaults.groupId;
     	      this.id = defaults.id;
     	      this.logType = defaults.logType;
     	      this.streamsDetails = defaults.streamsDetails;
         }
 
+        @CustomType.Setter
+        public Builder deliveryManagerSupport(@Nullable Boolean deliveryManagerSupport) {
+
+            this.deliveryManagerSupport = deliveryManagerSupport;
+            return this;
+        }
         @CustomType.Setter
         public Builder groupId(@Nullable Integer groupId) {
 
@@ -97,6 +110,7 @@ public final class GetDatastreamsResult {
         }
         public GetDatastreamsResult build() {
             final var _resultValue = new GetDatastreamsResult();
+            _resultValue.deliveryManagerSupport = deliveryManagerSupport;
             _resultValue.groupId = groupId;
             _resultValue.id = id;
             _resultValue.logType = logType;

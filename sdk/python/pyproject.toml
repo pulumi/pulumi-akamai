@@ -6,7 +6,7 @@
   license = "Apache-2.0"
   readme = "README.md"
   requires-python = ">=3.9"
-  version = "12.0.0a0+dev"
+  version = "13.0.0a0+dev"
   [project.urls]
     Homepage = "https://pulumi.io"
     Repository = "https://github.com/pulumi/pulumi-akamai"

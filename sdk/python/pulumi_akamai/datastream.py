@@ -30,11 +30,15 @@ class DatastreamArgs:
                  contract_id: pulumi.Input[Optional[_builtins.str]] = None,
                  datadog_connector: pulumi.Input[Optional['DatastreamDatadogConnectorArgs']] = None,
                  dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 delivery_manager_support: pulumi.Input[Optional[_builtins.bool]] = None,
                  dynatrace_connector: pulumi.Input[Optional['DatastreamDynatraceConnectorArgs']] = None,
                  elasticsearch_connector: pulumi.Input[Optional['DatastreamElasticsearchConnectorArgs']] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  gcs_connector: pulumi.Input[Optional['DatastreamGcsConnectorArgs']] = None,
                  group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 gtm_properties: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  https_connector: pulumi.Input[Optional['DatastreamHttpsConnectorArgs']] = None,
+                 latency_profile: pulumi.Input[Optional[_builtins.str]] = None,
                  log_type: pulumi.Input[Optional[_builtins.str]] = None,
                  loggly_connector: pulumi.Input[Optional['DatastreamLogglyConnectorArgs']] = None,
                  new_relic_connector: pulumi.Input[Optional['DatastreamNewRelicConnectorArgs']] = None,
@@ -47,7 +51,9 @@ class DatastreamArgs:
                  service_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  splunk_connector: pulumi.Input[Optional['DatastreamSplunkConnectorArgs']] = None,
                  sumologic_connector: pulumi.Input[Optional['DatastreamSumologicConnectorArgs']] = None,
-                 trafficpeak_connector: pulumi.Input[Optional['DatastreamTrafficpeakConnectorArgs']] = None):
+                 trafficpeak_connector: pulumi.Input[Optional['DatastreamTrafficpeakConnectorArgs']] = None,
+                 websocket_dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a Datastream resource.
 
@@ -58,12 +64,18 @@ class DatastreamArgs:
         :param pulumi.Input[_builtins.bool] collect_midgress: Identifies if stream needs to collect midgress data
         :param pulumi.Input[_builtins.str] contract_id: Identifies the contract that has access to the product. Optional for CDN log type. Required for APPSEC and ANSWERX. Whitespace-only values are treated as omitted for CDN.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] dataset_fields: A list of data set fields selected from the associated template that the stream monitors in logs. The order of the identifiers define how the value for these fields appear in the log lines
+        :param pulumi.Input[_builtins.bool] delivery_manager_support: Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] environments: Identifies the Delivery Manager environments monitored in the stream. Requires `delivery_manager_support = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
         :param pulumi.Input[_builtins.str] group_id: Identifies the group that has access to the product and for which the stream configuration was created. Optional for CDN log type. Required for APPSEC and ANSWERX. On update, this value is not sent to the API.
-        :param pulumi.Input[_builtins.str] log_type: Type of logs for the stream
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] gtm_properties: Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+        :param pulumi.Input[_builtins.str] latency_profile: The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+        :param pulumi.Input[_builtins.str] log_type: Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_emails: List of email addresses where the system sends notifications about activations and deactivations of the stream
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] properties: Identifies the properties monitored in the stream
         :param pulumi.Input[_builtins.int] sampling_percentage: The sample percentage of data that your stream will send to the destination
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] service_ids: Identifies the AnswerX service IDs monitored in the stream.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] websocket_dataset_fields: (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `delivery_manager_support = true` and the `CDN` log type. Use the fields whose `dataset_field_type` is `WebSocket` in the `get_datastream_dataset_fields` data source. A field that general and WebSocket logs share can be listed both here and in `dataset_fields`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zones: Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
         """
         pulumi.set(__self__, "active", active)
         pulumi.set(__self__, "delivery_configuration", delivery_configuration)
@@ -80,16 +92,24 @@ class DatastreamArgs:
             pulumi.set(__self__, "datadog_connector", datadog_connector)
         if dataset_fields is not None:
             pulumi.set(__self__, "dataset_fields", dataset_fields)
+        if delivery_manager_support is not None:
+            pulumi.set(__self__, "delivery_manager_support", delivery_manager_support)
         if dynatrace_connector is not None:
             pulumi.set(__self__, "dynatrace_connector", dynatrace_connector)
         if elasticsearch_connector is not None:
             pulumi.set(__self__, "elasticsearch_connector", elasticsearch_connector)
+        if environments is not None:
+            pulumi.set(__self__, "environments", environments)
         if gcs_connector is not None:
             pulumi.set(__self__, "gcs_connector", gcs_connector)
         if group_id is not None:
             pulumi.set(__self__, "group_id", group_id)
+        if gtm_properties is not None:
+            pulumi.set(__self__, "gtm_properties", gtm_properties)
         if https_connector is not None:
             pulumi.set(__self__, "https_connector", https_connector)
+        if latency_profile is not None:
+            pulumi.set(__self__, "latency_profile", latency_profile)
         if log_type is not None:
             pulumi.set(__self__, "log_type", log_type)
         if loggly_connector is not None:
@@ -116,6 +136,10 @@ class DatastreamArgs:
             pulumi.set(__self__, "sumologic_connector", sumologic_connector)
         if trafficpeak_connector is not None:
             pulumi.set(__self__, "trafficpeak_connector", trafficpeak_connector)
+        if websocket_dataset_fields is not None:
+            pulumi.set(__self__, "websocket_dataset_fields", websocket_dataset_fields)
+        if zones is not None:
+            pulumi.set(__self__, "zones", zones)
 
     @_builtins.property
     @pulumi.getter
@@ -220,6 +244,18 @@ class DatastreamArgs:
         pulumi.set(self, "dataset_fields", value)
 
     @_builtins.property
+    @pulumi.getter(name="deliveryManagerSupport")
+    def delivery_manager_support(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        """
+        return pulumi.get(self, "delivery_manager_support")
+
+    @delivery_manager_support.setter
+    def delivery_manager_support(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "delivery_manager_support", value)
+
+    @_builtins.property
     @pulumi.getter(name="dynatraceConnector")
     def dynatrace_connector(self) -> pulumi.Input[Optional['DatastreamDynatraceConnectorArgs']]:
         return pulumi.get(self, "dynatrace_connector")
@@ -236,6 +272,18 @@ class DatastreamArgs:
     @elasticsearch_connector.setter
     def elasticsearch_connector(self, value: pulumi.Input[Optional['DatastreamElasticsearchConnectorArgs']]):
         pulumi.set(self, "elasticsearch_connector", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Identifies the Delivery Manager environments monitored in the stream. Requires `delivery_manager_support = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+        """
+        return pulumi.get(self, "environments")
+
+    @environments.setter
+    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "environments", value)
 
     @_builtins.property
     @pulumi.getter(name="gcsConnector")
@@ -259,6 +307,18 @@ class DatastreamArgs:
         pulumi.set(self, "group_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="gtmProperties")
+    def gtm_properties(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+        """
+        return pulumi.get(self, "gtm_properties")
+
+    @gtm_properties.setter
+    def gtm_properties(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "gtm_properties", value)
+
+    @_builtins.property
     @pulumi.getter(name="httpsConnector")
     def https_connector(self) -> pulumi.Input[Optional['DatastreamHttpsConnectorArgs']]:
         return pulumi.get(self, "https_connector")
@@ -268,10 +328,22 @@ class DatastreamArgs:
         pulumi.set(self, "https_connector", value)
 
     @_builtins.property
+    @pulumi.getter(name="latencyProfile")
+    def latency_profile(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+        """
+        return pulumi.get(self, "latency_profile")
+
+    @latency_profile.setter
+    def latency_profile(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "latency_profile", value)
+
+    @_builtins.property
     @pulumi.getter(name="logType")
     def log_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of logs for the stream
+        Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         """
         return pulumi.get(self, "log_type")
 
@@ -399,6 +471,30 @@ class DatastreamArgs:
     def trafficpeak_connector(self, value: pulumi.Input[Optional['DatastreamTrafficpeakConnectorArgs']]):
         pulumi.set(self, "trafficpeak_connector", value)
 
+    @_builtins.property
+    @pulumi.getter(name="websocketDatasetFields")
+    def websocket_dataset_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `delivery_manager_support = true` and the `CDN` log type. Use the fields whose `dataset_field_type` is `WebSocket` in the `get_datastream_dataset_fields` data source. A field that general and WebSocket logs share can be listed both here and in `dataset_fields`.
+        """
+        return pulumi.get(self, "websocket_dataset_fields")
+
+    @websocket_dataset_fields.setter
+    def websocket_dataset_fields(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "websocket_dataset_fields", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+        """
+        return pulumi.get(self, "zones")
+
+    @zones.setter
+    def zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "zones", value)
+
 
 @pulumi.input_type
 class _DatastreamState:
@@ -413,12 +509,16 @@ class _DatastreamState:
                  datadog_connector: pulumi.Input[Optional['DatastreamDatadogConnectorArgs']] = None,
                  dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  delivery_configuration: pulumi.Input[Optional['DatastreamDeliveryConfigurationArgs']] = None,
+                 delivery_manager_support: pulumi.Input[Optional[_builtins.bool]] = None,
                  dynatrace_connector: pulumi.Input[Optional['DatastreamDynatraceConnectorArgs']] = None,
                  elasticsearch_connector: pulumi.Input[Optional['DatastreamElasticsearchConnectorArgs']] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  gcs_connector: pulumi.Input[Optional['DatastreamGcsConnectorArgs']] = None,
                  group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 gtm_properties: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  https_connector: pulumi.Input[Optional['DatastreamHttpsConnectorArgs']] = None,
                  integration_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 latency_profile: pulumi.Input[Optional[_builtins.str]] = None,
                  latest_version: pulumi.Input[Optional[_builtins.int]] = None,
                  log_type: pulumi.Input[Optional[_builtins.str]] = None,
                  loggly_connector: pulumi.Input[Optional['DatastreamLogglyConnectorArgs']] = None,
@@ -438,7 +538,9 @@ class _DatastreamState:
                  stream_name: pulumi.Input[Optional[_builtins.str]] = None,
                  stream_version: pulumi.Input[Optional[_builtins.int]] = None,
                  sumologic_connector: pulumi.Input[Optional['DatastreamSumologicConnectorArgs']] = None,
-                 trafficpeak_connector: pulumi.Input[Optional['DatastreamTrafficpeakConnectorArgs']] = None):
+                 trafficpeak_connector: pulumi.Input[Optional['DatastreamTrafficpeakConnectorArgs']] = None,
+                 websocket_dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering Datastream resources.
 
@@ -450,10 +552,14 @@ class _DatastreamState:
         :param pulumi.Input[_builtins.str] created_date: The date and time when the stream was created
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] dataset_fields: A list of data set fields selected from the associated template that the stream monitors in logs. The order of the identifiers define how the value for these fields appear in the log lines
         :param pulumi.Input['DatastreamDeliveryConfigurationArgs'] delivery_configuration: Provides information about the configuration related to logs (format, file names, delivery frequency)
+        :param pulumi.Input[_builtins.bool] delivery_manager_support: Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] environments: Identifies the Delivery Manager environments monitored in the stream. Requires `delivery_manager_support = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
         :param pulumi.Input[_builtins.str] group_id: Identifies the group that has access to the product and for which the stream configuration was created. Optional for CDN log type. Required for APPSEC and ANSWERX. On update, this value is not sent to the API.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] gtm_properties: Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
         :param pulumi.Input[_builtins.str] integration_type: The integration mode for the stream (e.g., PM_DEPENDENT, HYBRID, DS_MANAGED)
+        :param pulumi.Input[_builtins.str] latency_profile: The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
         :param pulumi.Input[_builtins.int] latest_version: Identifies the latest active configuration version of the stream
-        :param pulumi.Input[_builtins.str] log_type: Type of logs for the stream
+        :param pulumi.Input[_builtins.str] log_type: Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         :param pulumi.Input[_builtins.str] modified_by: The username who modified the stream
         :param pulumi.Input[_builtins.str] modified_date: The date and time when the stream was modified
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_emails: List of email addresses where the system sends notifications about activations and deactivations of the stream
@@ -464,6 +570,8 @@ class _DatastreamState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] service_ids: Identifies the AnswerX service IDs monitored in the stream.
         :param pulumi.Input[_builtins.str] stream_name: The name of the stream
         :param pulumi.Input[_builtins.int] stream_version: Identifies the configuration version of the stream
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] websocket_dataset_fields: (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `delivery_manager_support = true` and the `CDN` log type. Use the fields whose `dataset_field_type` is `WebSocket` in the `get_datastream_dataset_fields` data source. A field that general and WebSocket logs share can be listed both here and in `dataset_fields`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zones: Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
         """
         if active is not None:
             pulumi.set(__self__, "active", active)
@@ -485,18 +593,26 @@ class _DatastreamState:
             pulumi.set(__self__, "dataset_fields", dataset_fields)
         if delivery_configuration is not None:
             pulumi.set(__self__, "delivery_configuration", delivery_configuration)
+        if delivery_manager_support is not None:
+            pulumi.set(__self__, "delivery_manager_support", delivery_manager_support)
         if dynatrace_connector is not None:
             pulumi.set(__self__, "dynatrace_connector", dynatrace_connector)
         if elasticsearch_connector is not None:
             pulumi.set(__self__, "elasticsearch_connector", elasticsearch_connector)
+        if environments is not None:
+            pulumi.set(__self__, "environments", environments)
         if gcs_connector is not None:
             pulumi.set(__self__, "gcs_connector", gcs_connector)
         if group_id is not None:
             pulumi.set(__self__, "group_id", group_id)
+        if gtm_properties is not None:
+            pulumi.set(__self__, "gtm_properties", gtm_properties)
         if https_connector is not None:
             pulumi.set(__self__, "https_connector", https_connector)
         if integration_type is not None:
             pulumi.set(__self__, "integration_type", integration_type)
+        if latency_profile is not None:
+            pulumi.set(__self__, "latency_profile", latency_profile)
         if latest_version is not None:
             pulumi.set(__self__, "latest_version", latest_version)
         if log_type is not None:
@@ -537,6 +653,10 @@ class _DatastreamState:
             pulumi.set(__self__, "sumologic_connector", sumologic_connector)
         if trafficpeak_connector is not None:
             pulumi.set(__self__, "trafficpeak_connector", trafficpeak_connector)
+        if websocket_dataset_fields is not None:
+            pulumi.set(__self__, "websocket_dataset_fields", websocket_dataset_fields)
+        if zones is not None:
+            pulumi.set(__self__, "zones", zones)
 
     @_builtins.property
     @pulumi.getter
@@ -653,6 +773,18 @@ class _DatastreamState:
         pulumi.set(self, "delivery_configuration", value)
 
     @_builtins.property
+    @pulumi.getter(name="deliveryManagerSupport")
+    def delivery_manager_support(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        """
+        return pulumi.get(self, "delivery_manager_support")
+
+    @delivery_manager_support.setter
+    def delivery_manager_support(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "delivery_manager_support", value)
+
+    @_builtins.property
     @pulumi.getter(name="dynatraceConnector")
     def dynatrace_connector(self) -> pulumi.Input[Optional['DatastreamDynatraceConnectorArgs']]:
         return pulumi.get(self, "dynatrace_connector")
@@ -669,6 +801,18 @@ class _DatastreamState:
     @elasticsearch_connector.setter
     def elasticsearch_connector(self, value: pulumi.Input[Optional['DatastreamElasticsearchConnectorArgs']]):
         pulumi.set(self, "elasticsearch_connector", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Identifies the Delivery Manager environments monitored in the stream. Requires `delivery_manager_support = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+        """
+        return pulumi.get(self, "environments")
+
+    @environments.setter
+    def environments(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "environments", value)
 
     @_builtins.property
     @pulumi.getter(name="gcsConnector")
@@ -692,6 +836,18 @@ class _DatastreamState:
         pulumi.set(self, "group_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="gtmProperties")
+    def gtm_properties(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+        """
+        return pulumi.get(self, "gtm_properties")
+
+    @gtm_properties.setter
+    def gtm_properties(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "gtm_properties", value)
+
+    @_builtins.property
     @pulumi.getter(name="httpsConnector")
     def https_connector(self) -> pulumi.Input[Optional['DatastreamHttpsConnectorArgs']]:
         return pulumi.get(self, "https_connector")
@@ -713,6 +869,18 @@ class _DatastreamState:
         pulumi.set(self, "integration_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="latencyProfile")
+    def latency_profile(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+        """
+        return pulumi.get(self, "latency_profile")
+
+    @latency_profile.setter
+    def latency_profile(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "latency_profile", value)
+
+    @_builtins.property
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -728,7 +896,7 @@ class _DatastreamState:
     @pulumi.getter(name="logType")
     def log_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of logs for the stream
+        Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         """
         return pulumi.get(self, "log_type")
 
@@ -928,6 +1096,30 @@ class _DatastreamState:
     def trafficpeak_connector(self, value: pulumi.Input[Optional['DatastreamTrafficpeakConnectorArgs']]):
         pulumi.set(self, "trafficpeak_connector", value)
 
+    @_builtins.property
+    @pulumi.getter(name="websocketDatasetFields")
+    def websocket_dataset_fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `delivery_manager_support = true` and the `CDN` log type. Use the fields whose `dataset_field_type` is `WebSocket` in the `get_datastream_dataset_fields` data source. A field that general and WebSocket logs share can be listed both here and in `dataset_fields`.
+        """
+        return pulumi.get(self, "websocket_dataset_fields")
+
+    @websocket_dataset_fields.setter
+    def websocket_dataset_fields(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "websocket_dataset_fields", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+        """
+        return pulumi.get(self, "zones")
+
+    @zones.setter
+    def zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "zones", value)
+
 
 @pulumi.type_token("akamai:index/datastream:Datastream")
 class Datastream(pulumi.CustomResource):
@@ -943,11 +1135,15 @@ class Datastream(pulumi.CustomResource):
                  datadog_connector: pulumi.Input[Optional[Union['DatastreamDatadogConnectorArgs', 'DatastreamDatadogConnectorArgsDict', 'outputs.DatastreamDatadogConnector']]] = None,
                  dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  delivery_configuration: pulumi.Input[Optional[Union['DatastreamDeliveryConfigurationArgs', 'DatastreamDeliveryConfigurationArgsDict', 'outputs.DatastreamDeliveryConfiguration']]] = None,
+                 delivery_manager_support: pulumi.Input[Optional[_builtins.bool]] = None,
                  dynatrace_connector: pulumi.Input[Optional[Union['DatastreamDynatraceConnectorArgs', 'DatastreamDynatraceConnectorArgsDict', 'outputs.DatastreamDynatraceConnector']]] = None,
                  elasticsearch_connector: pulumi.Input[Optional[Union['DatastreamElasticsearchConnectorArgs', 'DatastreamElasticsearchConnectorArgsDict', 'outputs.DatastreamElasticsearchConnector']]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  gcs_connector: pulumi.Input[Optional[Union['DatastreamGcsConnectorArgs', 'DatastreamGcsConnectorArgsDict', 'outputs.DatastreamGcsConnector']]] = None,
                  group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 gtm_properties: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  https_connector: pulumi.Input[Optional[Union['DatastreamHttpsConnectorArgs', 'DatastreamHttpsConnectorArgsDict', 'outputs.DatastreamHttpsConnector']]] = None,
+                 latency_profile: pulumi.Input[Optional[_builtins.str]] = None,
                  log_type: pulumi.Input[Optional[_builtins.str]] = None,
                  loggly_connector: pulumi.Input[Optional[Union['DatastreamLogglyConnectorArgs', 'DatastreamLogglyConnectorArgsDict', 'outputs.DatastreamLogglyConnector']]] = None,
                  new_relic_connector: pulumi.Input[Optional[Union['DatastreamNewRelicConnectorArgs', 'DatastreamNewRelicConnectorArgsDict', 'outputs.DatastreamNewRelicConnector']]] = None,
@@ -962,6 +1158,8 @@ class Datastream(pulumi.CustomResource):
                  stream_name: pulumi.Input[Optional[_builtins.str]] = None,
                  sumologic_connector: pulumi.Input[Optional[Union['DatastreamSumologicConnectorArgs', 'DatastreamSumologicConnectorArgsDict', 'outputs.DatastreamSumologicConnector']]] = None,
                  trafficpeak_connector: pulumi.Input[Optional[Union['DatastreamTrafficpeakConnectorArgs', 'DatastreamTrafficpeakConnectorArgsDict', 'outputs.DatastreamTrafficpeakConnector']]] = None,
+                 websocket_dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         Create a Datastream resource with the given unique name, props, and options.
@@ -974,13 +1172,19 @@ class Datastream(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] contract_id: Identifies the contract that has access to the product. Optional for CDN log type. Required for APPSEC and ANSWERX. Whitespace-only values are treated as omitted for CDN.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] dataset_fields: A list of data set fields selected from the associated template that the stream monitors in logs. The order of the identifiers define how the value for these fields appear in the log lines
         :param pulumi.Input[Union['DatastreamDeliveryConfigurationArgs', 'DatastreamDeliveryConfigurationArgsDict', 'outputs.DatastreamDeliveryConfiguration']] delivery_configuration: Provides information about the configuration related to logs (format, file names, delivery frequency)
+        :param pulumi.Input[_builtins.bool] delivery_manager_support: Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] environments: Identifies the Delivery Manager environments monitored in the stream. Requires `delivery_manager_support = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
         :param pulumi.Input[_builtins.str] group_id: Identifies the group that has access to the product and for which the stream configuration was created. Optional for CDN log type. Required for APPSEC and ANSWERX. On update, this value is not sent to the API.
-        :param pulumi.Input[_builtins.str] log_type: Type of logs for the stream
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] gtm_properties: Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+        :param pulumi.Input[_builtins.str] latency_profile: The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+        :param pulumi.Input[_builtins.str] log_type: Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_emails: List of email addresses where the system sends notifications about activations and deactivations of the stream
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] properties: Identifies the properties monitored in the stream
         :param pulumi.Input[_builtins.int] sampling_percentage: The sample percentage of data that your stream will send to the destination
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] service_ids: Identifies the AnswerX service IDs monitored in the stream.
         :param pulumi.Input[_builtins.str] stream_name: The name of the stream
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] websocket_dataset_fields: (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `delivery_manager_support = true` and the `CDN` log type. Use the fields whose `dataset_field_type` is `WebSocket` in the `get_datastream_dataset_fields` data source. A field that general and WebSocket logs share can be listed both here and in `dataset_fields`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zones: Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
         """
         ...
     @overload
@@ -1014,11 +1218,15 @@ class Datastream(pulumi.CustomResource):
                  datadog_connector: pulumi.Input[Optional[Union['DatastreamDatadogConnectorArgs', 'DatastreamDatadogConnectorArgsDict', 'outputs.DatastreamDatadogConnector']]] = None,
                  dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  delivery_configuration: pulumi.Input[Optional[Union['DatastreamDeliveryConfigurationArgs', 'DatastreamDeliveryConfigurationArgsDict', 'outputs.DatastreamDeliveryConfiguration']]] = None,
+                 delivery_manager_support: pulumi.Input[Optional[_builtins.bool]] = None,
                  dynatrace_connector: pulumi.Input[Optional[Union['DatastreamDynatraceConnectorArgs', 'DatastreamDynatraceConnectorArgsDict', 'outputs.DatastreamDynatraceConnector']]] = None,
                  elasticsearch_connector: pulumi.Input[Optional[Union['DatastreamElasticsearchConnectorArgs', 'DatastreamElasticsearchConnectorArgsDict', 'outputs.DatastreamElasticsearchConnector']]] = None,
+                 environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  gcs_connector: pulumi.Input[Optional[Union['DatastreamGcsConnectorArgs', 'DatastreamGcsConnectorArgsDict', 'outputs.DatastreamGcsConnector']]] = None,
                  group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 gtm_properties: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  https_connector: pulumi.Input[Optional[Union['DatastreamHttpsConnectorArgs', 'DatastreamHttpsConnectorArgsDict', 'outputs.DatastreamHttpsConnector']]] = None,
+                 latency_profile: pulumi.Input[Optional[_builtins.str]] = None,
                  log_type: pulumi.Input[Optional[_builtins.str]] = None,
                  loggly_connector: pulumi.Input[Optional[Union['DatastreamLogglyConnectorArgs', 'DatastreamLogglyConnectorArgsDict', 'outputs.DatastreamLogglyConnector']]] = None,
                  new_relic_connector: pulumi.Input[Optional[Union['DatastreamNewRelicConnectorArgs', 'DatastreamNewRelicConnectorArgsDict', 'outputs.DatastreamNewRelicConnector']]] = None,
@@ -1033,6 +1241,8 @@ class Datastream(pulumi.CustomResource):
                  stream_name: pulumi.Input[Optional[_builtins.str]] = None,
                  sumologic_connector: pulumi.Input[Optional[Union['DatastreamSumologicConnectorArgs', 'DatastreamSumologicConnectorArgsDict', 'outputs.DatastreamSumologicConnector']]] = None,
                  trafficpeak_connector: pulumi.Input[Optional[Union['DatastreamTrafficpeakConnectorArgs', 'DatastreamTrafficpeakConnectorArgsDict', 'outputs.DatastreamTrafficpeakConnector']]] = None,
+                 websocket_dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -1054,11 +1264,15 @@ class Datastream(pulumi.CustomResource):
             if delivery_configuration is None and not opts.urn:
                 raise TypeError("Missing required property 'delivery_configuration'")
             __props__.__dict__["delivery_configuration"] = delivery_configuration
+            __props__.__dict__["delivery_manager_support"] = delivery_manager_support
             __props__.__dict__["dynatrace_connector"] = dynatrace_connector
             __props__.__dict__["elasticsearch_connector"] = elasticsearch_connector
+            __props__.__dict__["environments"] = environments
             __props__.__dict__["gcs_connector"] = gcs_connector
             __props__.__dict__["group_id"] = group_id
+            __props__.__dict__["gtm_properties"] = gtm_properties
             __props__.__dict__["https_connector"] = https_connector
+            __props__.__dict__["latency_profile"] = latency_profile
             __props__.__dict__["log_type"] = log_type
             __props__.__dict__["loggly_connector"] = loggly_connector
             __props__.__dict__["new_relic_connector"] = new_relic_connector
@@ -1075,6 +1289,8 @@ class Datastream(pulumi.CustomResource):
             __props__.__dict__["stream_name"] = stream_name
             __props__.__dict__["sumologic_connector"] = sumologic_connector
             __props__.__dict__["trafficpeak_connector"] = trafficpeak_connector
+            __props__.__dict__["websocket_dataset_fields"] = websocket_dataset_fields
+            __props__.__dict__["zones"] = zones
             __props__.__dict__["created_by"] = None
             __props__.__dict__["created_date"] = None
             __props__.__dict__["integration_type"] = None
@@ -1104,12 +1320,16 @@ class Datastream(pulumi.CustomResource):
             datadog_connector: pulumi.Input[Optional[Union['DatastreamDatadogConnectorArgs', 'DatastreamDatadogConnectorArgsDict', 'outputs.DatastreamDatadogConnector']]] = None,
             dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             delivery_configuration: pulumi.Input[Optional[Union['DatastreamDeliveryConfigurationArgs', 'DatastreamDeliveryConfigurationArgsDict', 'outputs.DatastreamDeliveryConfiguration']]] = None,
+            delivery_manager_support: pulumi.Input[Optional[_builtins.bool]] = None,
             dynatrace_connector: pulumi.Input[Optional[Union['DatastreamDynatraceConnectorArgs', 'DatastreamDynatraceConnectorArgsDict', 'outputs.DatastreamDynatraceConnector']]] = None,
             elasticsearch_connector: pulumi.Input[Optional[Union['DatastreamElasticsearchConnectorArgs', 'DatastreamElasticsearchConnectorArgsDict', 'outputs.DatastreamElasticsearchConnector']]] = None,
+            environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             gcs_connector: pulumi.Input[Optional[Union['DatastreamGcsConnectorArgs', 'DatastreamGcsConnectorArgsDict', 'outputs.DatastreamGcsConnector']]] = None,
             group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            gtm_properties: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             https_connector: pulumi.Input[Optional[Union['DatastreamHttpsConnectorArgs', 'DatastreamHttpsConnectorArgsDict', 'outputs.DatastreamHttpsConnector']]] = None,
             integration_type: pulumi.Input[Optional[_builtins.str]] = None,
+            latency_profile: pulumi.Input[Optional[_builtins.str]] = None,
             latest_version: pulumi.Input[Optional[_builtins.int]] = None,
             log_type: pulumi.Input[Optional[_builtins.str]] = None,
             loggly_connector: pulumi.Input[Optional[Union['DatastreamLogglyConnectorArgs', 'DatastreamLogglyConnectorArgsDict', 'outputs.DatastreamLogglyConnector']]] = None,
@@ -1129,7 +1349,9 @@ class Datastream(pulumi.CustomResource):
             stream_name: pulumi.Input[Optional[_builtins.str]] = None,
             stream_version: pulumi.Input[Optional[_builtins.int]] = None,
             sumologic_connector: pulumi.Input[Optional[Union['DatastreamSumologicConnectorArgs', 'DatastreamSumologicConnectorArgsDict', 'outputs.DatastreamSumologicConnector']]] = None,
-            trafficpeak_connector: pulumi.Input[Optional[Union['DatastreamTrafficpeakConnectorArgs', 'DatastreamTrafficpeakConnectorArgsDict', 'outputs.DatastreamTrafficpeakConnector']]] = None) -> 'Datastream':
+            trafficpeak_connector: pulumi.Input[Optional[Union['DatastreamTrafficpeakConnectorArgs', 'DatastreamTrafficpeakConnectorArgsDict', 'outputs.DatastreamTrafficpeakConnector']]] = None,
+            websocket_dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'Datastream':
         """
         Get an existing Datastream resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1145,10 +1367,14 @@ class Datastream(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_date: The date and time when the stream was created
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] dataset_fields: A list of data set fields selected from the associated template that the stream monitors in logs. The order of the identifiers define how the value for these fields appear in the log lines
         :param pulumi.Input[Union['DatastreamDeliveryConfigurationArgs', 'DatastreamDeliveryConfigurationArgsDict', 'outputs.DatastreamDeliveryConfiguration']] delivery_configuration: Provides information about the configuration related to logs (format, file names, delivery frequency)
+        :param pulumi.Input[_builtins.bool] delivery_manager_support: Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] environments: Identifies the Delivery Manager environments monitored in the stream. Requires `delivery_manager_support = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
         :param pulumi.Input[_builtins.str] group_id: Identifies the group that has access to the product and for which the stream configuration was created. Optional for CDN log type. Required for APPSEC and ANSWERX. On update, this value is not sent to the API.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] gtm_properties: Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
         :param pulumi.Input[_builtins.str] integration_type: The integration mode for the stream (e.g., PM_DEPENDENT, HYBRID, DS_MANAGED)
+        :param pulumi.Input[_builtins.str] latency_profile: The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
         :param pulumi.Input[_builtins.int] latest_version: Identifies the latest active configuration version of the stream
-        :param pulumi.Input[_builtins.str] log_type: Type of logs for the stream
+        :param pulumi.Input[_builtins.str] log_type: Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         :param pulumi.Input[_builtins.str] modified_by: The username who modified the stream
         :param pulumi.Input[_builtins.str] modified_date: The date and time when the stream was modified
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_emails: List of email addresses where the system sends notifications about activations and deactivations of the stream
@@ -1159,6 +1385,8 @@ class Datastream(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] service_ids: Identifies the AnswerX service IDs monitored in the stream.
         :param pulumi.Input[_builtins.str] stream_name: The name of the stream
         :param pulumi.Input[_builtins.int] stream_version: Identifies the configuration version of the stream
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] websocket_dataset_fields: (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `delivery_manager_support = true` and the `CDN` log type. Use the fields whose `dataset_field_type` is `WebSocket` in the `get_datastream_dataset_fields` data source. A field that general and WebSocket logs share can be listed both here and in `dataset_fields`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zones: Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1174,12 +1402,16 @@ class Datastream(pulumi.CustomResource):
         __props__.__dict__["datadog_connector"] = datadog_connector
         __props__.__dict__["dataset_fields"] = dataset_fields
         __props__.__dict__["delivery_configuration"] = delivery_configuration
+        __props__.__dict__["delivery_manager_support"] = delivery_manager_support
         __props__.__dict__["dynatrace_connector"] = dynatrace_connector
         __props__.__dict__["elasticsearch_connector"] = elasticsearch_connector
+        __props__.__dict__["environments"] = environments
         __props__.__dict__["gcs_connector"] = gcs_connector
         __props__.__dict__["group_id"] = group_id
+        __props__.__dict__["gtm_properties"] = gtm_properties
         __props__.__dict__["https_connector"] = https_connector
         __props__.__dict__["integration_type"] = integration_type
+        __props__.__dict__["latency_profile"] = latency_profile
         __props__.__dict__["latest_version"] = latest_version
         __props__.__dict__["log_type"] = log_type
         __props__.__dict__["loggly_connector"] = loggly_connector
@@ -1200,6 +1432,8 @@ class Datastream(pulumi.CustomResource):
         __props__.__dict__["stream_version"] = stream_version
         __props__.__dict__["sumologic_connector"] = sumologic_connector
         __props__.__dict__["trafficpeak_connector"] = trafficpeak_connector
+        __props__.__dict__["websocket_dataset_fields"] = websocket_dataset_fields
+        __props__.__dict__["zones"] = zones
         return Datastream(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -1215,12 +1449,16 @@ class Datastream(pulumi.CustomResource):
             datadog_connector: pulumi.Input[Optional[Union['DatastreamDatadogConnectorArgs', 'DatastreamDatadogConnectorArgsDict', 'outputs.DatastreamDatadogConnector']]] = None,
             dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             delivery_configuration: pulumi.Input[Optional[Union['DatastreamDeliveryConfigurationArgs', 'DatastreamDeliveryConfigurationArgsDict', 'outputs.DatastreamDeliveryConfiguration']]] = None,
+            delivery_manager_support: pulumi.Input[Optional[_builtins.bool]] = None,
             dynatrace_connector: pulumi.Input[Optional[Union['DatastreamDynatraceConnectorArgs', 'DatastreamDynatraceConnectorArgsDict', 'outputs.DatastreamDynatraceConnector']]] = None,
             elasticsearch_connector: pulumi.Input[Optional[Union['DatastreamElasticsearchConnectorArgs', 'DatastreamElasticsearchConnectorArgsDict', 'outputs.DatastreamElasticsearchConnector']]] = None,
+            environments: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             gcs_connector: pulumi.Input[Optional[Union['DatastreamGcsConnectorArgs', 'DatastreamGcsConnectorArgsDict', 'outputs.DatastreamGcsConnector']]] = None,
             group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            gtm_properties: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             https_connector: pulumi.Input[Optional[Union['DatastreamHttpsConnectorArgs', 'DatastreamHttpsConnectorArgsDict', 'outputs.DatastreamHttpsConnector']]] = None,
             integration_type: pulumi.Input[Optional[_builtins.str]] = None,
+            latency_profile: pulumi.Input[Optional[_builtins.str]] = None,
             latest_version: pulumi.Input[Optional[_builtins.int]] = None,
             log_type: pulumi.Input[Optional[_builtins.str]] = None,
             loggly_connector: pulumi.Input[Optional[Union['DatastreamLogglyConnectorArgs', 'DatastreamLogglyConnectorArgsDict', 'outputs.DatastreamLogglyConnector']]] = None,
@@ -1240,7 +1478,9 @@ class Datastream(pulumi.CustomResource):
             stream_name: pulumi.Input[Optional[_builtins.str]] = None,
             stream_version: pulumi.Input[Optional[_builtins.int]] = None,
             sumologic_connector: pulumi.Input[Optional[Union['DatastreamSumologicConnectorArgs', 'DatastreamSumologicConnectorArgsDict', 'outputs.DatastreamSumologicConnector']]] = None,
-            trafficpeak_connector: pulumi.Input[Optional[Union['DatastreamTrafficpeakConnectorArgs', 'DatastreamTrafficpeakConnectorArgsDict', 'outputs.DatastreamTrafficpeakConnector']]] = None) -> pulumi.Output[bool]:
+            trafficpeak_connector: pulumi.Input[Optional[Union['DatastreamTrafficpeakConnectorArgs', 'DatastreamTrafficpeakConnectorArgsDict', 'outputs.DatastreamTrafficpeakConnector']]] = None,
+            websocket_dataset_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["active"] = active
         __props__["appSecConfigs"] = app_sec_configs
@@ -1252,12 +1492,16 @@ class Datastream(pulumi.CustomResource):
         __props__["datadogConnector"] = datadog_connector
         __props__["datasetFields"] = dataset_fields
         __props__["deliveryConfiguration"] = delivery_configuration
+        __props__["deliveryManagerSupport"] = delivery_manager_support
         __props__["dynatraceConnector"] = dynatrace_connector
         __props__["elasticsearchConnector"] = elasticsearch_connector
+        __props__["environments"] = environments
         __props__["gcsConnector"] = gcs_connector
         __props__["groupId"] = group_id
+        __props__["gtmProperties"] = gtm_properties
         __props__["httpsConnector"] = https_connector
         __props__["integrationType"] = integration_type
+        __props__["latencyProfile"] = latency_profile
         __props__["latestVersion"] = latest_version
         __props__["logType"] = log_type
         __props__["logglyConnector"] = loggly_connector
@@ -1278,6 +1522,8 @@ class Datastream(pulumi.CustomResource):
         __props__["streamVersion"] = stream_version
         __props__["sumologicConnector"] = sumologic_connector
         __props__["trafficpeakConnector"] = trafficpeak_connector
+        __props__["websocketDatasetFields"] = websocket_dataset_fields
+        __props__["zones"] = zones
         return pulumi.runtime.exists_resource(None, 'akamai:index/datastream:Datastream', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -1355,6 +1601,14 @@ class Datastream(pulumi.CustomResource):
         return pulumi.get(self, "delivery_configuration")
 
     @_builtins.property
+    @pulumi.getter(name="deliveryManagerSupport")
+    def delivery_manager_support(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Enables Delivery Manager support (Beta): the stream can monitor Delivery Manager environments with `environments`, alongside or instead of properties, and use the newest data set fields. Only the `CDN` log type supports it. Changing the value doesn't update the stream; the next operations use the API that serves the selected mode.
+        """
+        return pulumi.get(self, "delivery_manager_support")
+
+    @_builtins.property
     @pulumi.getter(name="dynatraceConnector")
     def dynatrace_connector(self) -> pulumi.Output[Optional['outputs.DatastreamDynatraceConnector']]:
         return pulumi.get(self, "dynatrace_connector")
@@ -1363,6 +1617,14 @@ class Datastream(pulumi.CustomResource):
     @pulumi.getter(name="elasticsearchConnector")
     def elasticsearch_connector(self) -> pulumi.Output[Optional['outputs.DatastreamElasticsearchConnector']]:
         return pulumi.get(self, "elasticsearch_connector")
+
+    @_builtins.property
+    @pulumi.getter
+    def environments(self) -> pulumi.Output[Optional[Sequence[_builtins.int]]]:
+        """
+        Identifies the Delivery Manager environments monitored in the stream. Requires `delivery_manager_support = true` and the `CDN` log type. A `CDN` stream needs at least one property or environment, and a stream can have both.
+        """
+        return pulumi.get(self, "environments")
 
     @_builtins.property
     @pulumi.getter(name="gcsConnector")
@@ -1378,6 +1640,14 @@ class Datastream(pulumi.CustomResource):
         return pulumi.get(self, "group_id")
 
     @_builtins.property
+    @pulumi.getter(name="gtmProperties")
+    def gtm_properties(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Names of the GTM properties monitored in a GTM stream. Required only for `GTM` and not allowed for other log types. Use names, not property IDs.
+        """
+        return pulumi.get(self, "gtm_properties")
+
+    @_builtins.property
     @pulumi.getter(name="httpsConnector")
     def https_connector(self) -> pulumi.Output[Optional['outputs.DatastreamHttpsConnector']]:
         return pulumi.get(self, "https_connector")
@@ -1391,6 +1661,14 @@ class Datastream(pulumi.CustomResource):
         return pulumi.get(self, "integration_type")
 
     @_builtins.property
+    @pulumi.getter(name="latencyProfile")
+    def latency_profile(self) -> pulumi.Output[_builtins.str]:
+        """
+        The latency profile of a `CDN` stream: `FASTER_LATENCY` delivers logs faster, and `COMPLETENESS` waits for more complete logs. The account must be in the latency profile program. When omitted, the API selects the default profile of the account. Changing it replaces the stream.
+        """
+        return pulumi.get(self, "latency_profile")
+
+    @_builtins.property
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> pulumi.Output[_builtins.int]:
         """
@@ -1402,7 +1680,7 @@ class Datastream(pulumi.CustomResource):
     @pulumi.getter(name="logType")
     def log_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Type of logs for the stream
+        Type of logs for the stream: `CDN` (default), `APPSEC`, `ANSWERX`, `EDGEWORKERS`, `EDNS`, or `GTM`.
         """
         return pulumi.get(self, "log_type")
 
@@ -1525,4 +1803,20 @@ class Datastream(pulumi.CustomResource):
     @pulumi.getter(name="trafficpeakConnector")
     def trafficpeak_connector(self) -> pulumi.Output[Optional['outputs.DatastreamTrafficpeakConnector']]:
         return pulumi.get(self, "trafficpeak_connector")
+
+    @_builtins.property
+    @pulumi.getter(name="websocketDatasetFields")
+    def websocket_dataset_fields(self) -> pulumi.Output[Optional[Sequence[_builtins.int]]]:
+        """
+        (Beta) A list of WebSocket data set fields that the stream monitors in WebSocket logs. Requires `delivery_manager_support = true` and the `CDN` log type. Use the fields whose `dataset_field_type` is `WebSocket` in the `get_datastream_dataset_fields` data source. A field that general and WebSocket logs share can be listed both here and in `dataset_fields`.
+        """
+        return pulumi.get(self, "websocket_dataset_fields")
+
+    @_builtins.property
+    @pulumi.getter
+    def zones(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Names of the Edge DNS zones monitored in an EDNS stream. Required only for `EDNS` and not allowed for other log types.
+        """
+        return pulumi.get(self, "zones")
 

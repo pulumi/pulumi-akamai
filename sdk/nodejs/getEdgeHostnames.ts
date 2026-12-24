@@ -21,7 +21,7 @@ export function getEdgeHostnames(args: GetEdgeHostnamesArgs, opts?: pulumi.Invok
 export interface GetEdgeHostnamesArgs {
     contractId: string;
     groupId: string;
-    options?: string[];
+    options?: string;
 }
 
 /**
@@ -32,7 +32,7 @@ export interface GetEdgeHostnamesResult {
     readonly contractId: string;
     readonly edgeHostnames: outputs.GetEdgeHostnamesEdgeHostname[];
     readonly groupId: string;
-    readonly options?: string[];
+    readonly options?: string;
 }
 export function getEdgeHostnamesOutput(args: GetEdgeHostnamesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetEdgeHostnamesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -49,5 +49,5 @@ export function getEdgeHostnamesOutput(args: GetEdgeHostnamesOutputArgs, opts?: 
 export interface GetEdgeHostnamesOutputArgs {
     contractId: pulumi.Input<string>;
     groupId: pulumi.Input<string>;
-    options?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    options?: pulumi.Input<string | undefined>;
 }

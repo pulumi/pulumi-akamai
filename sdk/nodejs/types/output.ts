@@ -190,6 +190,135 @@ export interface AppsecAdvancedSettingsUrlEvasionDefenseRuleCondition {
     valueWildcard?: boolean;
 }
 
+export interface AppsecBehavioralDdosProfileBypassCondition {
+    /**
+     * Which IP to check for NetworkListCondition (e.g., connecting, xff).
+     */
+    checkIps?: string;
+    /**
+     * Position of this condition in the list.
+     */
+    index: number;
+    /**
+     * Whether to use wildcard matching for names.
+     */
+    nameWildcard?: boolean;
+    /**
+     * List of names to match (e.g., header names).
+     */
+    names?: string[];
+    /**
+     * Whether this is a positive match (true) or negative match (false).
+     */
+    positiveMatch?: boolean;
+    /**
+     * Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+     */
+    type: string;
+    /**
+     * Whether value matching is case sensitive.
+     */
+    valueCaseSensitive?: boolean;
+    /**
+     * Whether to use wildcard matching for values.
+     */
+    valueWildcard?: boolean;
+    /**
+     * List of values to match.
+     */
+    values?: string[];
+}
+
+export interface AppsecBehavioralDdosProfileException {
+    /**
+     * List of hostnames to exclude.
+     */
+    hosts?: string[];
+    /**
+     * List of paths to exclude.
+     */
+    paths?: string[];
+}
+
+export interface AppsecBehavioralDdosProfileSensitivityOverride {
+    /**
+     * Hostname for the sensitivity override.
+     */
+    host: string;
+    /**
+     * Path for the sensitivity override.
+     */
+    path?: string;
+    /**
+     * Sensitivity level override (CONSERVATIVE, MODERATE, STRICT).
+     */
+    sensitivity: string;
+}
+
+export interface AppsecBehavioralDdosProfileSuspend {
+    /**
+     * Start of the suspension window (ISO-8601 string, e.g. 2026-09-07T01:01:15Z).
+     */
+    fromDate: string;
+    /**
+     * List of hostnames to suspend.
+     */
+    hostnames: string[];
+    /**
+     * End of the suspension window (ISO-8601 string, e.g. 2026-10-21T01:01:15Z).
+     */
+    toDate: string;
+}
+
+export interface AppsecClientsideProtectionConfigurationEdgeInjection {
+    /**
+     * Whether to load the protection script asynchronously.
+     */
+    loadScriptAsync: boolean;
+}
+
+export interface AppsecClientsideProtectionConfigurationEdgeTestParameters {
+    /**
+     * Query string key used to disable script injection.
+     */
+    disableInjectionKey: string;
+    /**
+     * Query string value used to disable script injection.
+     */
+    disableInjectionValue: string;
+    /**
+     * Query string key used to force script injection.
+     */
+    forceInjectionKey: string;
+    /**
+     * Query string value used to force script injection.
+     */
+    forceInjectionValue: string;
+}
+
+export interface AppsecClientsideProtectionConfigurationInjectionCriteria {
+    /**
+     * Paths where script injection is disabled.
+     */
+    injectionPathExcludes?: string;
+    /**
+     * Paths where script injection is enabled.
+     */
+    injectionPathIncludes?: string;
+    /**
+     * Percentage of requests that receive script injection (0-100).
+     */
+    injectionPercent: number;
+    /**
+     * Controls where in the page the script is injected.
+     */
+    injectionPolicy?: string;
+    /**
+     * Custom HTML attributes to add to the injected script tag.
+     */
+    scriptTagAttributes?: string[];
+}
+
 export interface AppsecUrlProtectionPolicyApiDefinition {
     /**
      * Unique identifier of the API definition
@@ -313,7 +442,7 @@ export interface ClientlistListItem {
      */
     description?: string;
     /**
-     * The item expiration date.
+     * The item expiration date in ISO 8601 date-time format, e.g., '2028-09-06T15:58:39.225Z' or '2028-09-06T15:58:39.225+00:00'.
      */
     expirationDate?: string;
     /**
@@ -420,7 +549,7 @@ export interface CloudcertificatesActivationProduction {
      */
     activationModifiedTime: string;
     /**
-     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      */
     activationStatus: string;
     /**
@@ -432,17 +561,13 @@ export interface CloudcertificatesActivationProduction {
      */
     createdBy: string;
     /**
-     * Error type information when the activation failed, or null otherwise.
+     * Errors recorded while processing the activation. Empty when there are none.
      */
-    errorTypes: string;
+    errors: outputs.CloudcertificatesActivationProductionError[];
     /**
      * Unique identifier of the generation actually tracked as active on the PRODUCTION network.
      */
     generationId: number;
-    /**
-     * The number of hostnames still in progress for this activation, or null if not yet known.
-     */
-    inProgressHostnameCount: number;
     /**
      * The user who last modified the activation request.
      */
@@ -451,10 +576,17 @@ export interface CloudcertificatesActivationProduction {
      * The activation request that pre-empted (superseded) this one, or null if this activation was not pre-empted.
      */
     preEmptedBy: number;
+}
+
+export interface CloudcertificatesActivationProductionError {
     /**
-     * The total number of hostnames being deployed as part of this activation, or null if not yet known.
+     * Error message information when the activation failed.
      */
-    totalHostnameCount: number;
+    message: string;
+    /**
+     * Error type information when the activation failed.
+     */
+    type: string;
 }
 
 export interface CloudcertificatesActivationStaging {
@@ -471,7 +603,7 @@ export interface CloudcertificatesActivationStaging {
      */
     activationModifiedTime: string;
     /**
-     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      */
     activationStatus: string;
     /**
@@ -483,17 +615,13 @@ export interface CloudcertificatesActivationStaging {
      */
     createdBy: string;
     /**
-     * Error type information when the activation failed, or null otherwise.
+     * Errors recorded while processing the activation. Empty when there are none.
      */
-    errorTypes: string;
+    errors: outputs.CloudcertificatesActivationStagingError[];
     /**
      * Unique identifier of the generation actually tracked as active on the STAGING network.
      */
     generationId: number;
-    /**
-     * The number of hostnames still in progress for this activation, or null if not yet known.
-     */
-    inProgressHostnameCount: number;
     /**
      * The user who last modified the activation request.
      */
@@ -502,10 +630,17 @@ export interface CloudcertificatesActivationStaging {
      * The activation request that pre-empted (superseded) this one, or null if this activation was not pre-empted.
      */
     preEmptedBy: number;
+}
+
+export interface CloudcertificatesActivationStagingError {
     /**
-     * The total number of hostnames being deployed as part of this activation, or null if not yet known.
+     * Error message information when the activation failed.
      */
-    totalHostnameCount: number;
+    message: string;
+    /**
+     * Error type information when the activation failed.
+     */
+    type: string;
 }
 
 export interface CloudcertificatesActivationTimeouts {
@@ -1387,21 +1522,15 @@ export interface CpsDvEnrollmentNetworkConfiguration {
      */
     clientMutualAuthentication?: outputs.CpsDvEnrollmentNetworkConfigurationClientMutualAuthentication;
     /**
-     * Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-     *
-     * @deprecated Use enableForAllSans instead.
-     */
-    cloneDnsNames: boolean;
-    /**
      * TLS versions which are disallowed
      */
     disallowedTlsVersions?: string[];
     /**
-     * Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+     * Explicit DNS names for traffic direction when enableForAllSans is false.
      */
     dnsNames: string[];
     /**
-     * When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+     * When true (default), traffic is directed using all SANs listed in the enrollment.
      */
     enableForAllSans: boolean;
     /**
@@ -1619,21 +1748,15 @@ export interface CpsThirdPartyEnrollmentNetworkConfiguration {
      */
     clientMutualAuthentication?: outputs.CpsThirdPartyEnrollmentNetworkConfigurationClientMutualAuthentication;
     /**
-     * Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created.
-     *
-     * @deprecated Use enableForAllSans instead.
-     */
-    cloneDnsNames: boolean;
-    /**
      * TLS versions which are disallowed
      */
     disallowedTlsVersions?: string[];
     /**
-     * Explicit DNS names for traffic direction when enableForAllSans or cloneDnsNames is false.
+     * Explicit DNS names for traffic direction when enableForAllSans is false.
      */
     dnsNames: string[];
     /**
-     * When true (default), traffic is directed using all SANs listed in the enrollment. Replacement for the deprecated cloneDnsNames attribute. Cannot be used together with clone_dns_names.
+     * When true (default), traffic is directed using all SANs listed in the enrollment.
      */
     enableForAllSans: boolean;
     /**
@@ -1827,11 +1950,11 @@ export interface DatastreamDatadogConnector {
 
 export interface DatastreamDeliveryConfiguration {
     /**
-     * A delimiter that you use to separate data set fields in log lines
+     * The delimiter that separates the data set fields in log lines, by name: `SPACE` or `TAB`. Required for the `STRUCTURED` format; leave it unset for the `JSON` format.
      */
     fieldDelimiter?: string;
     /**
-     * The format in which logs will be received
+     * The format in which logs will be received: `STRUCTURED` or `JSON`.
      */
     format: string;
     /**
@@ -2350,6 +2473,705 @@ export interface DnsZoneTsigKey {
     secret: string;
 }
 
+export interface EaaApplicationAdvancedSettingsGenerated {
+    /**
+     * The edge authentication cookie key.
+     */
+    edgeCookieKey: string;
+    /**
+     * The G2O key.
+     */
+    g2oKey: string;
+    /**
+     * The G2O nonce.
+     */
+    g2oNonce: string;
+    /**
+     * The SLA object URL.
+     */
+    slaObjectUrl: string;
+}
+
+export interface EaaApplicationAppAuthentication {
+    /**
+     * The directories of the identity provider assigned to the application.
+     */
+    appDirectories?: outputs.EaaApplicationAppAuthenticationAppDirectory[];
+    /**
+     * The name of the identity provider.
+     */
+    appIdp?: string;
+}
+
+export interface EaaApplicationAppAuthenticationAppDirectory {
+    /**
+     * The groups of the directory assigned to the application. When it's empty, all groups of the directory are assigned with `enableMfa` `inherit`.
+     */
+    appGroups?: outputs.EaaApplicationAppAuthenticationAppDirectoryAppGroup[];
+    /**
+     * Whether multi-factor authentication is enforced: `inherit`, `enable` or `disable`.
+     */
+    enableMfa: string;
+    /**
+     * The name of the directory.
+     */
+    name: string;
+}
+
+export interface EaaApplicationAppAuthenticationAppDirectoryAppGroup {
+    /**
+     * Whether multi-factor authentication is enforced: `inherit`, `enable` or `disable`.
+     */
+    enableMfa: string;
+    /**
+     * The name of the group.
+     */
+    name: string;
+}
+
+export interface EaaApplicationOidcSettings {
+    /**
+     * The authorization endpoint URL. The server generates it from the identity provider.
+     */
+    authorizationEndpoint: string;
+    /**
+     * The certificates URI. The server generates it from the identity provider.
+     */
+    certsUri: string;
+    /**
+     * The check session iframe URL. The server generates it from the identity provider.
+     */
+    checkSessionIframe: string;
+    /**
+     * The discovery URL. The server generates it from the identity provider.
+     */
+    discoveryUrl: string;
+    /**
+     * The end session endpoint URL. The server generates it from the identity provider.
+     */
+    endSessionEndpoint: string;
+    /**
+     * The JSON Web Key Set URI. The server generates it from the identity provider.
+     */
+    jwksUri: string;
+    /**
+     * OpenID Connect client configurations. They have no effect.
+     *
+     * @deprecated This block has no effect: the EAA API manages OpenID Connect clients separately. Use the computed oidcclients attribute to see the application's clients.
+     */
+    oidcClients?: outputs.EaaApplicationOidcSettingsOidcClient[];
+    /**
+     * The OpenID metadata URL. The server generates it from the identity provider.
+     */
+    openidMetadata: string;
+    /**
+     * The token endpoint URL. The server generates it from the identity provider.
+     */
+    tokenEndpoint: string;
+    /**
+     * The user info endpoint URL. The server generates it from the identity provider.
+     */
+    userinfoEndpoint: string;
+}
+
+export interface EaaApplicationOidcSettingsOidcClient {
+    /**
+     * The claims of the client.
+     */
+    claims?: outputs.EaaApplicationOidcSettingsOidcClientClaim[];
+    /**
+     * The client ID.
+     */
+    clientId?: string;
+    /**
+     * The client name.
+     */
+    clientName?: string;
+    /**
+     * Whether the implicit grant is enabled.
+     */
+    implicitGrant: boolean;
+    /**
+     * The JavaScript origins.
+     */
+    javascriptOrigins?: string[];
+    /**
+     * Whether the logout session is required.
+     */
+    logoutSessionRequired: boolean;
+    /**
+     * The logout URL.
+     */
+    logoutUrl?: string;
+    /**
+     * The client metadata.
+     */
+    metadata?: string;
+    /**
+     * The post-logout redirect URIs.
+     */
+    postLogoutRedirectUris?: string[];
+    /**
+     * The redirect URIs.
+     */
+    redirectUris?: string[];
+    /**
+     * The response types.
+     */
+    responseTypes?: string[];
+    /**
+     * The client type.
+     */
+    type: string;
+}
+
+export interface EaaApplicationOidcSettingsOidcClientClaim {
+    /**
+     * The claim name.
+     */
+    name?: string;
+    /**
+     * The claim rule.
+     */
+    rule?: string;
+    /**
+     * The claim scope.
+     */
+    scope?: string;
+    /**
+     * The claim source.
+     */
+    src?: string;
+    /**
+     * The claim value.
+     */
+    val?: string;
+}
+
+export interface EaaApplicationOidcclient {
+    /**
+     * The name of the OpenID Connect client.
+     */
+    name: string;
+    /**
+     * The UUID of the OpenID Connect client.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaApplicationSamlSettings {
+    /**
+     * SAML attribute mappings.
+     */
+    attrmaps?: outputs.EaaApplicationSamlSettingsAttrmap[];
+    /**
+     * The SAML identity provider.
+     */
+    idp?: outputs.EaaApplicationSamlSettingsIdp;
+    /**
+     * The SAML service provider.
+     */
+    sp?: outputs.EaaApplicationSamlSettingsSp;
+    /**
+     * The SAML subject.
+     */
+    subject?: outputs.EaaApplicationSamlSettingsSubject;
+}
+
+export interface EaaApplicationSamlSettingsAttrmap {
+    /**
+     * The attribute format.
+     */
+    fmt?: string;
+    /**
+     * The attribute friendly name.
+     */
+    fname?: string;
+    /**
+     * The attribute name.
+     */
+    name: string;
+    /**
+     * The attribute rule.
+     */
+    rule?: string;
+    /**
+     * The attribute source.
+     */
+    src: string;
+    /**
+     * The attribute value.
+     */
+    val?: string;
+}
+
+export interface EaaApplicationSamlSettingsIdp {
+    /**
+     * The identity provider entity ID. The server generates it when it isn't set.
+     */
+    entityId: string;
+    /**
+     * Whether the identity provider uses a self-signed certificate.
+     */
+    selfSigned: boolean;
+    /**
+     * The signing algorithm.
+     */
+    signAlgo: string;
+    /**
+     * The signing certificate. The server generates it when `selfSigned` is true.
+     */
+    signCert: string;
+    /**
+     * The signing key, used when `selfSigned` is false. It is never read back.
+     */
+    signKey?: string;
+}
+
+export interface EaaApplicationSamlSettingsSp {
+    /**
+     * The assertion consumer service URL.
+     */
+    acsUrl?: string;
+    /**
+     * The destination URL.
+     */
+    dstUrl?: string;
+    /**
+     * The encryption algorithm.
+     */
+    encrAlgo: string;
+    /**
+     * The service provider entity ID.
+     */
+    entityId?: string;
+    /**
+     * The request binding of the service provider: `post` or `redirect`.
+     */
+    respBind: string;
+    /**
+     * The single logout URL.
+     */
+    sloUrl?: string;
+    /**
+     * The token lifetime in seconds. It has no effect: the API does not support it for SAML.
+     */
+    tokenLife: number;
+}
+
+export interface EaaApplicationSamlSettingsSubject {
+    /**
+     * The subject format.
+     */
+    fmt: string;
+    /**
+     * The subject source.
+     */
+    src: string;
+}
+
+export interface EaaApplicationServer {
+    /**
+     * Whether the origin uses TLS.
+     *
+     * @deprecated `origTls` is computed by the API and cannot be set directly. The API determines TLS settings based on the originProtocol value.
+     */
+    origTls?: boolean;
+    /**
+     * The origin host.
+     */
+    originHost?: string;
+    /**
+     * The origin port.
+     */
+    originPort?: number;
+    /**
+     * The origin protocol.
+     */
+    originProtocol?: string;
+}
+
+export interface EaaApplicationService {
+    /**
+     * The access control rules of the service.
+     */
+    accessRules?: outputs.EaaApplicationServiceAccessRule[];
+    /**
+     * The service type. Only `access` is supported.
+     */
+    serviceType: string;
+    /**
+     * The status of the service: `on` or `off`.
+     */
+    status: string;
+}
+
+export interface EaaApplicationServiceAccessRule {
+    /**
+     * The name of the rule.
+     */
+    name: string;
+    /**
+     * The conditions of the rule.
+     */
+    rules?: outputs.EaaApplicationServiceAccessRuleRule[];
+    /**
+     * The status of the rule: `on` or `off`.
+     */
+    status: string;
+}
+
+export interface EaaApplicationServiceAccessRuleRule {
+    /**
+     * The operator: `==` or `!=`.
+     */
+    operator: string;
+    /**
+     * The condition type.
+     */
+    type: string;
+    /**
+     * The value to compare.
+     */
+    value: string;
+}
+
+export interface EaaApplicationTunnelInternalHost {
+    /**
+     * The internal host.
+     */
+    host?: string;
+    /**
+     * The port or port range, for example `22` or `80-443`.
+     */
+    portRange?: string;
+    /**
+     * The protocol type.
+     */
+    protoType?: number;
+}
+
+export interface EaaApplicationWsfedSettings {
+    /**
+     * WS-Federation attribute mappings.
+     */
+    attrmaps?: outputs.EaaApplicationWsfedSettingsAttrmap[];
+    /**
+     * The WS-Federation identity provider.
+     */
+    idp?: outputs.EaaApplicationWsfedSettingsIdp;
+    /**
+     * The WS-Federation service provider.
+     */
+    sp?: outputs.EaaApplicationWsfedSettingsSp;
+    /**
+     * The WS-Federation subject.
+     */
+    subject?: outputs.EaaApplicationWsfedSettingsSubject;
+}
+
+export interface EaaApplicationWsfedSettingsAttrmap {
+    /**
+     * The custom attribute format.
+     */
+    customFmt?: string;
+    /**
+     * The attribute format.
+     */
+    fmt?: string;
+    /**
+     * The attribute name.
+     */
+    name?: string;
+    /**
+     * The attribute rule.
+     */
+    rule?: string;
+    /**
+     * The attribute source.
+     */
+    src?: string;
+    /**
+     * The attribute value.
+     */
+    val?: string;
+}
+
+export interface EaaApplicationWsfedSettingsIdp {
+    /**
+     * The identity provider entity ID. The server generates it when it isn't set.
+     */
+    entityId: string;
+    /**
+     * Whether the identity provider uses a self-signed certificate.
+     */
+    selfSigned: boolean;
+    /**
+     * The signing algorithm.
+     */
+    signAlgo: string;
+    /**
+     * The signing certificate. The server generates it when `selfSigned` is true.
+     */
+    signCert: string;
+    /**
+     * The signing key, used when `selfSigned` is false. It is never read back.
+     */
+    signKey?: string;
+}
+
+export interface EaaApplicationWsfedSettingsSp {
+    /**
+     * The destination URL.
+     */
+    dstUrl?: string;
+    /**
+     * The encryption algorithm.
+     */
+    encrAlgo: string;
+    /**
+     * The service provider entity ID.
+     */
+    entityId?: string;
+    /**
+     * The response binding.
+     */
+    respBind: string;
+    /**
+     * The single logout URL.
+     */
+    sloUrl?: string;
+    /**
+     * The token lifetime in seconds.
+     */
+    tokenLife: number;
+}
+
+export interface EaaApplicationWsfedSettingsSubject {
+    /**
+     * The custom subject format.
+     */
+    customFmt?: string;
+    /**
+     * The subject name ID format.
+     */
+    fmt: string;
+    /**
+     * The subject rule.
+     */
+    rule?: string;
+    /**
+     * The subject source attribute.
+     */
+    src: string;
+    /**
+     * The subject value.
+     */
+    val?: string;
+}
+
+export interface EaaCaCertificateApp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCaCertificateCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCaCertificateClientCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCaCertificateIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCaCertificateSamlCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCaCertificateSamlCustomSignCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaConnectorAdvancedSettings {
+    /**
+     * The networks the connector can reach, in CIDR notation, for example `10.0.0.0/16`.
+     */
+    networkInfos: string[];
+}
+
+export interface EaaCustomAppCertificateApp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCustomAppCertificateCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCustomAppCertificateClientCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCustomAppCertificateDeployStatus {
+    /**
+     * The UUID URL of the logical POP. Null when the logical POP was removed.
+     */
+    logicalPopId: string;
+    /**
+     * The region of the POP. Null when the logical POP was removed.
+     */
+    popName: string;
+    /**
+     * The deployment status on the POP: `1` (in progress), `2` (completed), or `3` (failed).
+     */
+    status: number;
+}
+
+export interface EaaCustomAppCertificateIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCustomAppCertificateSamlCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface EaaCustomAppCertificateSamlCustomSignCertIdp {
+    /**
+     * The name of the application or identity provider.
+     */
+    name: string;
+    /**
+     * The status of the application or identity provider.
+     */
+    status: number;
+    /**
+     * The UUID URL of the application or identity provider.
+     */
+    uuidUrl: string;
+}
+
 export interface EdgeHostNameTimeouts {
     default?: string;
 }
@@ -2494,6 +3316,301 @@ export interface GetAppsecAdvancedSettingsUrlEvasionDefenseRuleCondition {
     valueWildcard: boolean;
 }
 
+export interface GetAppsecBehavioralDdosActionsBehavioralDdosAction {
+    /**
+     * Action applied when the Behavioral DDoS profile is triggered.
+     */
+    action: string;
+    /**
+     * Unique identifier of the Behavioral DDoS profile.
+     */
+    behavioralDdosProfileId: number;
+    /**
+     * Number of hostnames protected by the Behavioral DDoS profile.
+     */
+    hostnameCount: number;
+    /**
+     * Name of the Behavioral DDoS profile.
+     */
+    profileName: string;
+    /**
+     * Sensitivity level of the Behavioral DDoS profile.
+     */
+    sensitivity: string;
+}
+
+export interface GetAppsecBehavioralDdosProfileBypassCondition {
+    /**
+     * Which IP to check for NetworkListCondition (e.g., connecting, xff).
+     */
+    checkIps: string;
+    /**
+     * Position of this condition in the list.
+     */
+    index: number;
+    /**
+     * Whether to use wildcard matching for names.
+     */
+    nameWildcard: boolean;
+    /**
+     * List of names to match.
+     */
+    names: string[];
+    /**
+     * Whether this is a positive match (true) or negative match (false).
+     */
+    positiveMatch: boolean;
+    /**
+     * Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+     */
+    type: string;
+    /**
+     * Whether value matching is case sensitive.
+     */
+    valueCaseSensitive: boolean;
+    /**
+     * Whether to use wildcard matching for values.
+     */
+    valueWildcard: boolean;
+    /**
+     * List of values to match.
+     */
+    values: string[];
+}
+
+export interface GetAppsecBehavioralDdosProfileException {
+    /**
+     * List of hostnames to exclude.
+     */
+    hosts: string[];
+    /**
+     * List of paths to exclude.
+     */
+    paths: string[];
+}
+
+export interface GetAppsecBehavioralDdosProfileSensitivityOverride {
+    /**
+     * Hostname for the sensitivity override.
+     */
+    host: string;
+    /**
+     * Path for the sensitivity override.
+     */
+    path: string;
+    /**
+     * Sensitivity level override.
+     */
+    sensitivity: string;
+}
+
+export interface GetAppsecBehavioralDdosProfileSuspend {
+    /**
+     * Start of the suspension window (ISO-8601 string).
+     */
+    fromDate: string;
+    /**
+     * Hostnames to suspend.
+     */
+    hostnames: string[];
+    /**
+     * End of the suspension window (ISO-8601 string).
+     */
+    toDate: string;
+}
+
+export interface GetAppsecBehavioralDdosProfilesBehavioralDdosProfile {
+    /**
+     * Unique identifier of the Behavioral DDoS profile.
+     */
+    behavioralDdosProfileId: number;
+    /**
+     * List of bypass conditions for the profile.
+     */
+    bypassConditions: outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileBypassCondition[];
+    /**
+     * Unique identifier of the security configuration.
+     */
+    configId: number;
+    /**
+     * Timestamp when the profile was created.
+     */
+    createDate: string;
+    /**
+     * User who created the profile.
+     */
+    createdBy: string;
+    /**
+     * Description of the Behavioral DDoS profile.
+     */
+    description: string;
+    /**
+     * List of host/path exceptions.
+     */
+    exceptions: outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileException[];
+    /**
+     * List of hostnames the profile applies to.
+     */
+    hostnames: string[];
+    /**
+     * Name of the Behavioral DDoS profile.
+     */
+    name: string;
+    /**
+     * Sensitivity level of the Behavioral DDoS profile.
+     */
+    sensitivity: string;
+    /**
+     * List of per-host sensitivity overrides.
+     */
+    sensitivityOverrides: outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSensitivityOverride[];
+    /**
+     * Scheduled suspension window.
+     */
+    suspend: outputs.GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSuspend;
+    /**
+     * Timestamp when the profile was last updated.
+     */
+    updateDate: string;
+    /**
+     * User who last updated the profile.
+     */
+    updatedBy: string;
+    /**
+     * Whether the profile is in use.
+     */
+    used: boolean;
+}
+
+export interface GetAppsecBehavioralDdosProfilesBehavioralDdosProfileBypassCondition {
+    /**
+     * Which IP to check for NetworkListCondition (e.g., connecting, xff).
+     */
+    checkIps: string;
+    /**
+     * Position of this condition in the list.
+     */
+    index: number;
+    /**
+     * Whether to use wildcard matching for names.
+     */
+    nameWildcard: boolean;
+    /**
+     * List of names to match.
+     */
+    names: string[];
+    /**
+     * Whether this is a positive match (true) or negative match (false).
+     */
+    positiveMatch: boolean;
+    /**
+     * Type of condition (e.g., RequestHeaderCondition, NetworkListCondition).
+     */
+    type: string;
+    /**
+     * Whether value matching is case sensitive.
+     */
+    valueCaseSensitive: boolean;
+    /**
+     * Whether to use wildcard matching for values.
+     */
+    valueWildcard: boolean;
+    /**
+     * List of values to match.
+     */
+    values: string[];
+}
+
+export interface GetAppsecBehavioralDdosProfilesBehavioralDdosProfileException {
+    /**
+     * List of hostnames to exclude.
+     */
+    hosts: string[];
+    /**
+     * List of paths to exclude.
+     */
+    paths: string[];
+}
+
+export interface GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSensitivityOverride {
+    /**
+     * Hostname for the sensitivity override.
+     */
+    host: string;
+    /**
+     * Path for the sensitivity override.
+     */
+    path: string;
+    /**
+     * Sensitivity level override.
+     */
+    sensitivity: string;
+}
+
+export interface GetAppsecBehavioralDdosProfilesBehavioralDdosProfileSuspend {
+    /**
+     * Start of the suspension window (ISO-8601 string).
+     */
+    fromDate: string;
+    /**
+     * Hostnames to suspend.
+     */
+    hostnames: string[];
+    /**
+     * End of the suspension window (ISO-8601 string).
+     */
+    toDate: string;
+}
+
+export interface GetAppsecClientsideProtectionConfigurationEdgeInjection {
+    /**
+     * Whether to load the protection script asynchronously.
+     */
+    loadScriptAsync: boolean;
+}
+
+export interface GetAppsecClientsideProtectionConfigurationEdgeTestParameters {
+    /**
+     * Query string key used to disable script injection.
+     */
+    disableInjectionKey: string;
+    /**
+     * Query string value used to disable script injection.
+     */
+    disableInjectionValue: string;
+    /**
+     * Query string key used to force script injection.
+     */
+    forceInjectionKey: string;
+    /**
+     * Query string value used to force script injection.
+     */
+    forceInjectionValue: string;
+}
+
+export interface GetAppsecClientsideProtectionConfigurationInjectionCriteria {
+    /**
+     * Paths where script injection is disabled.
+     */
+    injectionPathExcludes: string;
+    /**
+     * Paths where script injection is enabled.
+     */
+    injectionPathIncludes: string;
+    /**
+     * Percentage of requests that receive script injection (0-100).
+     */
+    injectionPercent: number;
+    /**
+     * Controls where in the page the script is injected.
+     */
+    injectionPolicy: string;
+    /**
+     * Custom HTML attributes to add to the injected script tag.
+     */
+    scriptTagAttributes: string[];
+}
+
 export interface GetAppsecCustomRulesUsageRule {
     /**
      * A set of security policies in which a custom rule is used.
@@ -2553,6 +3670,57 @@ export interface GetAppsecRapidRulesRapidRule {
      * The rapid rule name.
      */
     name: string;
+}
+
+export interface GetAppsecScriptBehaviorRulesRule {
+    /**
+     * Action taken when the rule conditions are matched.
+     */
+    action: string;
+    /**
+     * Type of activity the rule controls.
+     */
+    activityType: string;
+    /**
+     * List of activity type values to match.
+     */
+    activityValues: string[];
+    /**
+     * Condition type for matching activity type values.
+     */
+    activityValuesCondition: string;
+    /**
+     * Condition type for matching page URLs.
+     */
+    pageCondition: string;
+    /**
+     * List of page URL patterns to match.
+     */
+    pageValues: string[];
+    /**
+     * Description of the script behavior rule.
+     */
+    ruleDescription: string;
+    /**
+     * Unique identifier of the script behavior rule.
+     */
+    ruleId: number;
+    /**
+     * Name of the script behavior rule.
+     */
+    ruleName: string;
+    /**
+     * Condition type for matching scripts.
+     */
+    scriptCondition: string;
+    /**
+     * Type of script to match.
+     */
+    scriptType: string;
+    /**
+     * List of script patterns to match.
+     */
+    scriptValues: string[];
 }
 
 export interface GetAppsecUrlProtectionPoliciesActionsUrlProtectionPoliciesAction {
@@ -2978,12 +4146,6 @@ export interface GetCPSEnrollmentNetworkConfiguration {
      */
     clientMutualAuthentications: outputs.GetCPSEnrollmentNetworkConfigurationClientMutualAuthentication[];
     /**
-     * Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
-     *
-     * @deprecated Use enableForAllSans instead.
-     */
-    cloneDnsNames: boolean;
-    /**
      * TLS versions which are disallowed
      */
     disallowedTlsVersions: string[];
@@ -3288,12 +4450,6 @@ export interface GetCPSEnrollmentsEnrollmentNetworkConfiguration {
      * The trust chain configuration used for client mutual authentication
      */
     clientMutualAuthentications: outputs.GetCPSEnrollmentsEnrollmentNetworkConfigurationClientMutualAuthentication[];
-    /**
-     * Enable CPS to direct traffic using all the SANs listed in the SANs parameter when enrollment is created
-     *
-     * @deprecated Use enableForAllSans instead.
-     */
-    cloneDnsNames: boolean;
     /**
      * TLS versions which are disallowed
      */
@@ -3683,6 +4839,63 @@ export interface GetCloudaccessKeyPropertiesProperty {
     stagingVersion: number;
 }
 
+export interface GetCloudaccessKeyVersionAssociationsAssociation {
+    /**
+     * Delivery Manager environment lookup results, one per environment.
+     */
+    environments: outputs.GetCloudaccessKeyVersionAssociationsAssociationEnvironment[];
+    /**
+     * Property Manager properties using this access key version.
+     */
+    properties: outputs.GetCloudaccessKeyVersionAssociationsAssociationProperty[];
+}
+
+export interface GetCloudaccessKeyVersionAssociationsAssociationEnvironment {
+    /**
+     * The human-readable environment name.
+     */
+    environmentDisplayName: string;
+    /**
+     * The environment name.
+     */
+    environmentName: string;
+    /**
+     * Identifies the specific environment version whose production status is either active or activating.
+     */
+    productionVersion: number;
+    /**
+     * Identifies the specific environment version whose staging status is either active or activating.
+     */
+    stagingVersion: number;
+    /**
+     * The human-readable workspace name.
+     */
+    workspaceDisplayName: string;
+    /**
+     * The workspace name.
+     */
+    workspaceName: string;
+}
+
+export interface GetCloudaccessKeyVersionAssociationsAssociationProperty {
+    /**
+     * Identifies the specific property version whose production status is either active or activating.
+     */
+    productionVersion: number;
+    /**
+     * The unique identifier Akamai assigned to the matching property.
+     */
+    propertyId: string;
+    /**
+     * Identifies the specific property name whose Origin Characteristics behavior uses the access key version.
+     */
+    propertyName: string;
+    /**
+     * Identifies the specific property version whose staging status is either active or activating.
+     */
+    stagingVersion: number;
+}
+
 export interface GetCloudaccessKeyVersionsAccessKeyVersion {
     /**
      * The unique identifier assigned to the access key assigned from AWS or GCS.
@@ -3771,6 +4984,17 @@ export interface GetCloudaccessKeysAccessKeyNetworkConfiguration {
     securityNetwork: string;
 }
 
+export interface GetCloudcertificatesActivationStatusError {
+    /**
+     * Error message information when the activation failed.
+     */
+    message: string;
+    /**
+     * Error type information when the activation failed.
+     */
+    type: string;
+}
+
 export interface GetCloudcertificatesActivationsActivation {
     /**
      * The time the activation request was created.
@@ -3785,7 +5009,7 @@ export interface GetCloudcertificatesActivationsActivation {
      */
     activationModifiedTime: string;
     /**
-     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, or `ABORTED`.
+     * The status of the activation request: `INIT`, `PENDING`, `IN_PROGRESS`, `DELAYED`, `COMPLETE`, `PARTIAL_SUCCESS`, `FAILED`, `ABORTED`, or `PRE_EMPTED`.
      */
     activationStatus: string;
     /**
@@ -3797,17 +5021,13 @@ export interface GetCloudcertificatesActivationsActivation {
      */
     createdBy: string;
     /**
-     * Error type information when the activation failed, or null otherwise.
+     * Errors recorded while processing the activation. Empty when there are none.
      */
-    errorTypes: string;
+    errors: outputs.GetCloudcertificatesActivationsActivationError[];
     /**
      * The unique identifier of the generation being activated.
      */
     generationId: number;
-    /**
-     * The number of hostnames still in progress for this activation, or null if not yet known.
-     */
-    inProgressHostnameCount: number;
     /**
      * The unique identifier of the certificate lineage associated with the activation.
      */
@@ -3824,10 +5044,17 @@ export interface GetCloudcertificatesActivationsActivation {
      * The target network for the generation activation: `STAGING` or `PRODUCTION`.
      */
     targetEnvironment: string;
+}
+
+export interface GetCloudcertificatesActivationsActivationError {
     /**
-     * The total number of hostnames being deployed as part of this activation, or null if not yet known.
+     * Error message information when the activation failed.
      */
-    totalHostnameCount: number;
+    message: string;
+    /**
+     * Error type information when the activation failed.
+     */
+    type: string;
 }
 
 export interface GetCloudcertificatesActivityActivity {
@@ -7082,6 +8309,10 @@ export interface GetDatastreamDatasetFieldsDatasetField {
      * A name of the data set field
      */
     datasetFieldName: string;
+    /**
+     * The type of the data set field: `General`, `WebSocket`, or empty if the API omits it. Populated only when `deliveryManagerSupport = true`. A field is a WebSocket field when its type matches `WebSocket` case-insensitively, and a general field otherwise. List a `WebSocket` field in `websocketDatasetFields` of the `akamai.Datastream` resource. A field ID that general and WebSocket logs share is listed once for each type.
+     */
+    datasetFieldType: string;
 }
 
 export interface GetDatastreamsStreamsDetail {
@@ -7101,6 +8332,10 @@ export interface GetDatastreamsStreamsDetail {
      * The date and time when the stream was created.
      */
     createdDate: string;
+    /**
+     * List of environments associated with the stream. Populated only when `deliveryManagerSupport = true`.
+     */
+    environments: outputs.GetDatastreamsStreamsDetailEnvironment[];
     /**
      * Identifies the group where the stream is created.
      */
@@ -7153,6 +8388,10 @@ export interface GetDatastreamsStreamsDetail {
      * Identifies the current version of the stream.
      */
     streamVersion: number;
+    /**
+     * Edge DNS zones associated with an EDNS stream.
+     */
+    zones: outputs.GetDatastreamsStreamsDetailZone[];
 }
 
 export interface GetDatastreamsStreamsDetailAppSecConfig {
@@ -7164,6 +8403,33 @@ export interface GetDatastreamsStreamsDetailAppSecConfig {
      * The descriptive label for the AppSec config.
      */
     appSecName: string;
+}
+
+export interface GetDatastreamsStreamsDetailEnvironment {
+    /**
+     * The identifier of the environment.
+     */
+    environmentId: number;
+    /**
+     * The descriptive label for the environment.
+     */
+    environmentName: string;
+    /**
+     * The hostnames associated with the environment.
+     */
+    hostnameLists: string[];
+    /**
+     * The integration mode for the environment in datastream (e.g., DS_MANAGED).
+     */
+    integrationType: string;
+    /**
+     * The identifier of the workspace of the environment.
+     */
+    workspaceId: number;
+    /**
+     * The name of the workspace of the environment.
+     */
+    workspaceName: string;
 }
 
 export interface GetDatastreamsStreamsDetailProperty {
@@ -7196,7 +8462,202 @@ export interface GetDatastreamsStreamsDetailServiceId {
     product: string;
 }
 
+export interface GetDatastreamsStreamsDetailZone {
+    /**
+     * The identifier of the zone.
+     */
+    zoneId: number;
+    /**
+     * The name of the zone.
+     */
+    zoneName: string;
+}
+
+export interface GetEaaAppCategoriesAppcategory {
+    /**
+     * The name of the application category.
+     */
+    name: string;
+    /**
+     * The UUID URL of the application category.
+     */
+    uuidUrl: string;
+}
+
+export interface GetEaaApplicationsApp {
+    /**
+     * The name of the application.
+     */
+    name: string;
+    /**
+     * The application's URL-safe identifier, used to reference it from other EAA resources.
+     */
+    uuidUrl: string;
+}
+
+export interface GetEaaConnectorsConnector {
+    /**
+     * The name of the connector.
+     */
+    name: string;
+    /**
+     * The operating system version of the connector.
+     */
+    osVersion: string;
+    /**
+     * The private IP address of the connector.
+     */
+    privateIp: string;
+    /**
+     * The public IP address of the connector.
+     */
+    publicIp: string;
+    /**
+     * The connector's reachability, either `0` for unreachable or `1` for reachable.
+     */
+    reach: number;
+    /**
+     * The region where the connector is located.
+     */
+    region: string;
+    /**
+     * The connector's provisioning state. Possible values are: `0` not created, `1` created, `2` not installed, `3` not verified, `4` verified, `5` unenrolled, `6` enrolled, `7` not configured, or `8` configured.
+     */
+    state: number;
+    /**
+     * The connector's deployment type, returned by the API as `agentType`. Possible values are: `1` for a virtual machine, `2` for IPsec, or `3` for GRE.
+     */
+    type: number;
+    /**
+     * The UUID of the connector.
+     */
+    uuid: string;
+    /**
+     * The connector's URL-safe identifier, used to reference it from other EAA resources.
+     */
+    uuidUrl: string;
+}
+
+export interface GetEaaIdpsIdp {
+    /**
+     * List of directories associated with this identity provider.
+     */
+    directories: outputs.GetEaaIdpsIdpDirectory[];
+    /**
+     * The name of the identity provider.
+     */
+    name: string;
+    /**
+     * The UUID URL of the identity provider.
+     */
+    uuidUrl: string;
+}
+
+export interface GetEaaIdpsIdpDirectory {
+    /**
+     * List of groups within this directory.
+     */
+    groups: outputs.GetEaaIdpsIdpDirectoryGroup[];
+    /**
+     * The name of the directory.
+     */
+    name: string;
+    /**
+     * The UUID of the directory.
+     */
+    uuid: string;
+}
+
+export interface GetEaaIdpsIdpDirectoryGroup {
+    /**
+     * The name of the group.
+     */
+    name: string;
+    /**
+     * The UUID URL of the group.
+     */
+    uuidUrl: string;
+}
+
+export interface GetEaaPopsPop {
+    /**
+     * The time the POP was created.
+     */
+    createdAt: string;
+    /**
+     * The description of the POP.
+     */
+    description: string;
+    /**
+     * The facility of the POP.
+     */
+    facility: string;
+    /**
+     * The time the POP was last modified.
+     */
+    modifiedAt: string;
+    /**
+     * The name of the POP.
+     */
+    name: string;
+    /**
+     * List of POP categories.
+     */
+    popCategories: string[];
+    /**
+     * The type of the POP.
+     */
+    popType: string;
+    /**
+     * The region of the POP.
+     */
+    region: string;
+    /**
+     * The name of the related failover POP.
+     */
+    relatedFailoverName: string;
+    /**
+     * The related failover POP.
+     */
+    relatedFailoverPop: string;
+    /**
+     * The UUID URL of the POP.
+     */
+    uuidUrl: string;
+}
+
+export interface GetEaaTlsCipherSuitesCipherSuite {
+    /**
+     * Whether this is the default cipher suite.
+     */
+    default: boolean;
+    /**
+     * The name of the cipher suite.
+     */
+    name: string;
+    /**
+     * Whether this cipher suite is currently selected.
+     */
+    selected: boolean;
+    /**
+     * The cipher algorithm name.
+     */
+    sslCipher: string;
+    /**
+     * The supported SSL/TLS protocol versions, as a single API-formatted string, for example `TLSv1.3 TLSv1.2;`.
+     */
+    sslProtocols: string;
+    /**
+     * Whether this cipher is considered weak.
+     */
+    weakCipher: boolean;
+}
+
 export interface GetEdgeHostnameEdgeHostname {
+    /**
+     * Delivery policy of the edge hostname.
+     */
+    deliveryPolicy: outputs.GetEdgeHostnameEdgeHostnameDeliveryPolicy;
     /**
      * The origin domain portion of the edge hostname.
      */
@@ -7222,6 +8683,18 @@ export interface GetEdgeHostnameEdgeHostname {
      */
     ipVersionBehaviour: string;
     /**
+     * Map domain of the map details.
+     */
+    mapDetailsMapDomain: string;
+    /**
+     * Serial number of the map details.
+     */
+    mapDetailsSerialNumber: number;
+    /**
+     * Slot number of the map details.
+     */
+    mapDetailsSlotNumber: number;
+    /**
      * The product you created the edge hostname for.
      */
     productId: string;
@@ -7237,6 +8710,32 @@ export interface GetEdgeHostnameEdgeHostname {
      * Available use cases for edge hostnames assigned to the product.
      */
     useCases: outputs.GetEdgeHostnameEdgeHostnameUseCase[];
+}
+
+export interface GetEdgeHostnameEdgeHostnameDeliveryPolicy {
+    /**
+     * Attributes of the delivery policy.
+     */
+    policyAttributes: outputs.GetEdgeHostnameEdgeHostnameDeliveryPolicyPolicyAttribute[];
+    /**
+     * Type of the delivery policy.
+     */
+    policyType: string;
+}
+
+export interface GetEdgeHostnameEdgeHostnameDeliveryPolicyPolicyAttribute {
+    /**
+     * Type of the policy attribute.
+     */
+    attributeType: string;
+    /**
+     * The code of the geographical region
+     */
+    code: string;
+    /**
+     * Name of the policy attribute.
+     */
+    name: string;
 }
 
 export interface GetEdgeHostnameEdgeHostnameUseCase {
@@ -7256,6 +8755,10 @@ export interface GetEdgeHostnameEdgeHostnameUseCase {
 
 export interface GetEdgeHostnamesEdgeHostname {
     /**
+     * Delivery policy of the edge hostname.
+     */
+    deliveryPolicy: outputs.GetEdgeHostnamesEdgeHostnameDeliveryPolicy;
+    /**
      * The origin domain portion of the edge hostname.
      */
     domainPrefix: string;
@@ -7280,6 +8783,18 @@ export interface GetEdgeHostnamesEdgeHostname {
      */
     ipVersionBehaviour: string;
     /**
+     * Map domain of the map details.
+     */
+    mapDetailsMapDomain: string;
+    /**
+     * Serial number of the map details.
+     */
+    mapDetailsSerialNumber: number;
+    /**
+     * Slot number of the map details.
+     */
+    mapDetailsSlotNumber: number;
+    /**
      * The product you created the edge hostname for.
      */
     productId: string;
@@ -7297,6 +8812,32 @@ export interface GetEdgeHostnamesEdgeHostname {
     useCases: outputs.GetEdgeHostnamesEdgeHostnameUseCase[];
 }
 
+export interface GetEdgeHostnamesEdgeHostnameDeliveryPolicy {
+    /**
+     * Attributes of the delivery policy.
+     */
+    policyAttributes: outputs.GetEdgeHostnamesEdgeHostnameDeliveryPolicyPolicyAttribute[];
+    /**
+     * Type of the delivery policy.
+     */
+    policyType: string;
+}
+
+export interface GetEdgeHostnamesEdgeHostnameDeliveryPolicyPolicyAttribute {
+    /**
+     * Type of the policy attribute.
+     */
+    attributeType: string;
+    /**
+     * The code of the geographical region
+     */
+    code: string;
+    /**
+     * Name of the policy attribute.
+     */
+    name: string;
+}
+
 export interface GetEdgeHostnamesEdgeHostnameUseCase {
     /**
      * Specifies one of the available options available in the response object.
@@ -7310,6 +8851,68 @@ export interface GetEdgeHostnamesEdgeHostnameUseCase {
      * Identifies each use case.
      */
     useCase: string;
+}
+
+export interface GetEdgeworkersEnvironmentEdgeworkerLocationsLocation {
+    /**
+     * Indicates whether the EdgeWorker behavior has continue-on-error enabled.
+     */
+    continueOnError: boolean;
+    /**
+     * JSON pointer path within the ruleset where the EdgeWorker behavior appears.
+     */
+    location: string;
+}
+
+export interface GetEdgeworkersEnvironmentsEnvironment {
+    /**
+     * Version currently active on the dev-test network. Null if no version is active on dev-test.
+     */
+    devTestVersion: number;
+    /**
+     * Link to the generated rule tree for the dev-test version. Null if no version is active on dev-test.
+     */
+    devTestVersionLink: string;
+    /**
+     * Human-readable display name of the environment.
+     */
+    environmentDisplayName: string;
+    /**
+     * Unique internal name of the environment.
+     */
+    environmentName: string;
+    /**
+     * Most recently created version of the environment.
+     */
+    latestVersion: number;
+    /**
+     * Version currently active on the production network. Null if no version is active on production.
+     */
+    productionVersion: number;
+    /**
+     * Link to the generated rule tree for the production version. Null if no version is active on production.
+     */
+    productionVersionLink: string;
+    /**
+     * Type of the environment profile (e.g. Production, Dev-test, Load-test).
+     */
+    profileType: string;
+    /**
+     * Version currently active on the staging network. Null if no version is active on staging.
+     */
+    stagingVersion: number;
+    /**
+     * Link to the generated rule tree for the staging version. Null if no version is active on staging.
+     */
+    stagingVersionLink: string;
+    /**
+     * Human-readable display name of the workspace.
+     */
+    workspaceDisplayName: string;
+    /**
+     * Unique internal name of the workspace in Edge Studio.
+     */
+    workspaceName: string;
 }
 
 export interface GetGroupsGroup {
@@ -11628,6 +13231,10 @@ export interface GetMtlskeystoreAccountCaCertificatesCertificate {
 
 export interface GetMtlskeystoreClientCertificateCurrent {
     /**
+     * Property Manager properties and Delivery Manager environments associated with the client certificate version.
+     */
+    associations: outputs.GetMtlskeystoreClientCertificateCurrentAssociations;
+    /**
      * Details of the certificate block for the client certificate version.
      */
     certificateBlock: outputs.GetMtlskeystoreClientCertificateCurrentCertificateBlock;
@@ -11711,6 +13318,59 @@ export interface GetMtlskeystoreClientCertificateCurrent {
      * Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
      */
     versionGuid: string;
+}
+
+export interface GetMtlskeystoreClientCertificateCurrentAssociations {
+    /**
+     * Delivery Manager environments associated with the client certificate version.
+     */
+    environments: outputs.GetMtlskeystoreClientCertificateCurrentAssociationsEnvironment[];
+    /**
+     * Property Manager properties associated with the client certificate version.
+     */
+    properties: outputs.GetMtlskeystoreClientCertificateCurrentAssociationsProperty[];
+}
+
+export interface GetMtlskeystoreClientCertificateCurrentAssociationsEnvironment {
+    /**
+     * The display name of the Delivery Manager environment.
+     */
+    environmentDisplayName: string;
+    /**
+     * The name of the Delivery Manager environment.
+     */
+    environmentName: string;
+    /**
+     * The version of the Delivery Manager environment.
+     */
+    environmentVersion: number;
+    /**
+     * The display name of the Delivery Manager workspace.
+     */
+    workspaceDisplayName: string;
+    /**
+     * The name of the Delivery Manager workspace.
+     */
+    workspaceName: string;
+}
+
+export interface GetMtlskeystoreClientCertificateCurrentAssociationsProperty {
+    /**
+     * The unique identifier of the asset.
+     */
+    assetId: number;
+    /**
+     * The unique identifier of the group.
+     */
+    groupId: number;
+    /**
+     * The name of the property.
+     */
+    propertyName: string;
+    /**
+     * The version of the property.
+     */
+    propertyVersion: number;
 }
 
 export interface GetMtlskeystoreClientCertificateCurrentCertificateBlock {
@@ -11801,6 +13461,10 @@ export interface GetMtlskeystoreClientCertificateCurrentValidationWarning {
 
 export interface GetMtlskeystoreClientCertificatePrevious {
     /**
+     * Property Manager properties and Delivery Manager environments associated with the client certificate version.
+     */
+    associations: outputs.GetMtlskeystoreClientCertificatePreviousAssociations;
+    /**
      * Details of the certificate block for the client certificate version.
      */
     certificateBlock: outputs.GetMtlskeystoreClientCertificatePreviousCertificateBlock;
@@ -11884,6 +13548,59 @@ export interface GetMtlskeystoreClientCertificatePrevious {
      * Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
      */
     versionGuid: string;
+}
+
+export interface GetMtlskeystoreClientCertificatePreviousAssociations {
+    /**
+     * Delivery Manager environments associated with the client certificate version.
+     */
+    environments: outputs.GetMtlskeystoreClientCertificatePreviousAssociationsEnvironment[];
+    /**
+     * Property Manager properties associated with the client certificate version.
+     */
+    properties: outputs.GetMtlskeystoreClientCertificatePreviousAssociationsProperty[];
+}
+
+export interface GetMtlskeystoreClientCertificatePreviousAssociationsEnvironment {
+    /**
+     * The display name of the Delivery Manager environment.
+     */
+    environmentDisplayName: string;
+    /**
+     * The name of the Delivery Manager environment.
+     */
+    environmentName: string;
+    /**
+     * The version of the Delivery Manager environment.
+     */
+    environmentVersion: number;
+    /**
+     * The display name of the Delivery Manager workspace.
+     */
+    workspaceDisplayName: string;
+    /**
+     * The name of the Delivery Manager workspace.
+     */
+    workspaceName: string;
+}
+
+export interface GetMtlskeystoreClientCertificatePreviousAssociationsProperty {
+    /**
+     * The unique identifier of the asset.
+     */
+    assetId: number;
+    /**
+     * The unique identifier of the group.
+     */
+    groupId: number;
+    /**
+     * The name of the property.
+     */
+    propertyName: string;
+    /**
+     * The version of the property.
+     */
+    propertyVersion: number;
 }
 
 export interface GetMtlskeystoreClientCertificatePreviousCertificateBlock {
@@ -11974,6 +13691,10 @@ export interface GetMtlskeystoreClientCertificatePreviousValidationWarning {
 
 export interface GetMtlskeystoreClientCertificateVersion {
     /**
+     * Property Manager properties and Delivery Manager environments associated with the client certificate version.
+     */
+    associations: outputs.GetMtlskeystoreClientCertificateVersionAssociations;
+    /**
      * Details of the certificate block for the client certificate version.
      */
     certificateBlock: outputs.GetMtlskeystoreClientCertificateVersionCertificateBlock;
@@ -12057,6 +13778,59 @@ export interface GetMtlskeystoreClientCertificateVersion {
      * Unique identifier for the client certificate version. Use it to configure mutual authentication (mTLS) sessions between the origin and edge servers in Property Manager's Mutual TLS Origin Keystore behavior.
      */
     versionGuid: string;
+}
+
+export interface GetMtlskeystoreClientCertificateVersionAssociations {
+    /**
+     * Delivery Manager environments associated with the client certificate version.
+     */
+    environments: outputs.GetMtlskeystoreClientCertificateVersionAssociationsEnvironment[];
+    /**
+     * Property Manager properties associated with the client certificate version.
+     */
+    properties: outputs.GetMtlskeystoreClientCertificateVersionAssociationsProperty[];
+}
+
+export interface GetMtlskeystoreClientCertificateVersionAssociationsEnvironment {
+    /**
+     * The display name of the Delivery Manager environment.
+     */
+    environmentDisplayName: string;
+    /**
+     * The name of the Delivery Manager environment.
+     */
+    environmentName: string;
+    /**
+     * The version of the Delivery Manager environment.
+     */
+    environmentVersion: number;
+    /**
+     * The display name of the Delivery Manager workspace.
+     */
+    workspaceDisplayName: string;
+    /**
+     * The name of the Delivery Manager workspace.
+     */
+    workspaceName: string;
+}
+
+export interface GetMtlskeystoreClientCertificateVersionAssociationsProperty {
+    /**
+     * The unique identifier of the asset.
+     */
+    assetId: number;
+    /**
+     * The unique identifier of the group.
+     */
+    groupId: number;
+    /**
+     * The name of the property.
+     */
+    propertyName: string;
+    /**
+     * The version of the property.
+     */
+    propertyVersion: number;
 }
 
 export interface GetMtlskeystoreClientCertificateVersionCertificateBlock {
@@ -12147,6 +13921,10 @@ export interface GetMtlskeystoreClientCertificateVersionValidationWarning {
 
 export interface GetMtlskeystoreClientCertificatesCertificate {
     /**
+     * The number of Property Manager and Delivery Manager associations using the client certificate.
+     */
+    associationsCount: number;
+    /**
      * The unique identifier of the client certificate.
      */
     certificateId: number;
@@ -12175,6 +13953,10 @@ export interface GetMtlskeystoreClientCertificatesCertificate {
      */
     notificationEmails: string[];
     /**
+     * The number of Property Manager properties using the client certificate.
+     */
+    propertiesCount: number;
+    /**
      * Identifies the network deployment type. Possible values: `STANDARD_TLS` or `ENHANCED_TLS`.
      */
     secureNetwork: string;
@@ -12186,6 +13968,29 @@ export interface GetMtlskeystoreClientCertificatesCertificate {
      * The CA certificate’s key value details.
      */
     subject: string;
+    /**
+     * A list of client certificate version summaries.
+     */
+    versions: outputs.GetMtlskeystoreClientCertificatesCertificateVersion[];
+}
+
+export interface GetMtlskeystoreClientCertificatesCertificateVersion {
+    /**
+     * The number of Property Manager and Delivery Manager associations using this certificate version.
+     */
+    associationsCount: number;
+    /**
+     * An ISO 8601 timestamp indicating when this certificate version expires.
+     */
+    expiryDate: string;
+    /**
+     * The number of Property Manager properties using this certificate version.
+     */
+    propertiesCount: number;
+    /**
+     * The client certificate version number.
+     */
+    version: number;
 }
 
 export interface GetMtlstruststoreCaSetActivationsActivation {
@@ -14008,9 +15813,9 @@ export interface GtmPropertyStateChangeNotificationWebhook {
 }
 
 export interface GtmPropertyStaticRrSet {
-    rdatas?: string[];
-    ttl?: number;
-    type?: string;
+    rdatas: string[];
+    ttl: number;
+    type: string;
 }
 
 export interface GtmPropertyTrafficTarget {
@@ -14327,6 +16132,36 @@ export interface IamUserUserNotifications {
      * Products for which the user receives notifications for upgrades.
      */
     upgrades: string[];
+}
+
+export interface ImagingPolicySetEnvironment {
+    /**
+     * The activations for Delivery Manager environments using this policy set.
+     */
+    activations: outputs.ImagingPolicySetEnvironmentActivation[];
+    /**
+     * Name of the Delivery Manager environment that uniquely identifies it within a workspace.
+     */
+    environmentName: string;
+    /**
+     * Name of the Delivery Manager workspace that unifies all resources for your application or service.
+     */
+    workspaceName: string;
+}
+
+export interface ImagingPolicySetEnvironmentActivation {
+    /**
+     * The Delivery Manager activation's unique identifier.
+     */
+    activationId: number;
+    /**
+     * The network you activate on, either `AKAMAI_STAGING` for an isolated test network that mirrors the final deployment, or `AKAMAI_PRODUCTION` for the public-facing network, handling live traffic for your application or service.
+     */
+    network: string;
+    /**
+     * Name of the Delivery Manager workspace that unifies all resources for your application or service.
+     */
+    workspaceName: string;
 }
 
 export interface MtlskeystoreClientCertificateAkamaiTimeouts {

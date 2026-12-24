@@ -60,14 +60,12 @@ namespace Pulumi.Akamai
         public readonly string ActivationStatus;
         public readonly string ActivationType;
         public readonly string CreatedBy;
-        public readonly string ErrorTypes;
+        public readonly ImmutableArray<Outputs.GetCloudcertificatesActivationStatusErrorResult> Errors;
         public readonly int GenerationId;
-        public readonly int InProgressHostnameCount;
         public readonly int LineageId;
         public readonly string ModifiedBy;
         public readonly int PreEmptedBy;
         public readonly string TargetEnvironment;
-        public readonly int TotalHostnameCount;
 
         [OutputConstructor]
         private GetCloudcertificatesActivationStatusResult(
@@ -83,11 +81,9 @@ namespace Pulumi.Akamai
 
             string createdBy,
 
-            string errorTypes,
+            ImmutableArray<Outputs.GetCloudcertificatesActivationStatusErrorResult> errors,
 
             int generationId,
-
-            int inProgressHostnameCount,
 
             int lineageId,
 
@@ -95,9 +91,7 @@ namespace Pulumi.Akamai
 
             int preEmptedBy,
 
-            string targetEnvironment,
-
-            int totalHostnameCount)
+            string targetEnvironment)
         {
             ActivationCreatedTime = activationCreatedTime;
             ActivationId = activationId;
@@ -105,14 +99,12 @@ namespace Pulumi.Akamai
             ActivationStatus = activationStatus;
             ActivationType = activationType;
             CreatedBy = createdBy;
-            ErrorTypes = errorTypes;
+            Errors = errors;
             GenerationId = generationId;
-            InProgressHostnameCount = inProgressHostnameCount;
             LineageId = lineageId;
             ModifiedBy = modifiedBy;
             PreEmptedBy = preEmptedBy;
             TargetEnvironment = targetEnvironment;
-            TotalHostnameCount = totalHostnameCount;
         }
     }
 }

@@ -19,6 +19,12 @@ namespace Pulumi.Akamai
         public Output<string> ContractId { get; private set; } = null!;
 
         /// <summary>
+        /// The Delivery Manager environments where this policy set is deployed.
+        /// </summary>
+        [Output("environments")]
+        public Output<ImmutableArray<Outputs.ImagingPolicySetEnvironment>> Environments { get; private set; } = null!;
+
+        /// <summary>
         /// A friendly name for the Policy Set
         /// </summary>
         [Output("name")]
@@ -119,6 +125,18 @@ namespace Pulumi.Akamai
         /// </summary>
         [Input("contractId")]
         public Input<string>? ContractId { get; set; }
+
+        [Input("environments")]
+        private InputList<Inputs.ImagingPolicySetEnvironmentGetArgs>? _environments;
+
+        /// <summary>
+        /// The Delivery Manager environments where this policy set is deployed.
+        /// </summary>
+        public InputList<Inputs.ImagingPolicySetEnvironmentGetArgs> Environments
+        {
+            get => _environments ?? (_environments = new InputList<Inputs.ImagingPolicySetEnvironmentGetArgs>());
+            set => _environments = value;
+        }
 
         /// <summary>
         /// A friendly name for the Policy Set

@@ -25,6 +25,21 @@ public final class CpsDvEnrollmentArgs extends com.pulumi.resources.ResourceArgs
     public static final CpsDvEnrollmentArgs Empty = new CpsDvEnrollmentArgs();
 
     /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     * 
+     */
+    @Import(name="acknowledgeDeletionWarnings")
+    private @Nullable Output<Boolean> acknowledgeDeletionWarnings;
+
+    /**
+     * @return Whether to acknowledge warnings during enrollment deletion. Default is false.
+     * 
+     */
+    public Optional<Output<Boolean>> acknowledgeDeletionWarnings() {
+        return Optional.ofNullable(this.acknowledgeDeletionWarnings);
+    }
+
+    /**
      * Whether acknowledge warnings before certificate verification. Default is false
      * 
      */
@@ -252,6 +267,7 @@ public final class CpsDvEnrollmentArgs extends com.pulumi.resources.ResourceArgs
     private CpsDvEnrollmentArgs() {}
 
     private CpsDvEnrollmentArgs(CpsDvEnrollmentArgs $) {
+        this.acknowledgeDeletionWarnings = $.acknowledgeDeletionWarnings;
         this.acknowledgePreVerificationWarnings = $.acknowledgePreVerificationWarnings;
         this.adminContact = $.adminContact;
         this.allowDuplicateCommonName = $.allowDuplicateCommonName;
@@ -285,6 +301,27 @@ public final class CpsDvEnrollmentArgs extends com.pulumi.resources.ResourceArgs
 
         public Builder(CpsDvEnrollmentArgs defaults) {
             $ = new CpsDvEnrollmentArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param acknowledgeDeletionWarnings Whether to acknowledge warnings during enrollment deletion. Default is false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder acknowledgeDeletionWarnings(@Nullable Output<Boolean> acknowledgeDeletionWarnings) {
+            $.acknowledgeDeletionWarnings = acknowledgeDeletionWarnings;
+            return this;
+        }
+
+        /**
+         * @param acknowledgeDeletionWarnings Whether to acknowledge warnings during enrollment deletion. Default is false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder acknowledgeDeletionWarnings(Boolean acknowledgeDeletionWarnings) {
+            return acknowledgeDeletionWarnings(Output.of(acknowledgeDeletionWarnings));
         }
 
         /**

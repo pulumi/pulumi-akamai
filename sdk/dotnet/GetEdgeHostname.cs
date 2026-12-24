@@ -34,12 +34,7 @@ namespace Pulumi.Akamai
         public string Id { get; set; } = null!;
 
         [Input("options")]
-        private List<string>? _options;
-        public List<string> Options
-        {
-            get => _options ?? (_options = new List<string>());
-            set => _options = value;
-        }
+        public string? Options { get; set; }
 
         public GetEdgeHostnameArgs()
         {
@@ -59,12 +54,7 @@ namespace Pulumi.Akamai
         public Input<string> Id { get; set; } = null!;
 
         [Input("options")]
-        private InputList<string>? _options;
-        public InputList<string> Options
-        {
-            get => _options ?? (_options = new InputList<string>());
-            set => _options = value;
-        }
+        public Input<string>? Options { get; set; }
 
         public GetEdgeHostnameInvokeArgs()
         {
@@ -81,7 +71,7 @@ namespace Pulumi.Akamai
         public readonly Outputs.GetEdgeHostnameEdgeHostnameResult EdgeHostname;
         public readonly string GroupId;
         public readonly string Id;
-        public readonly ImmutableArray<string> Options;
+        public readonly string? Options;
 
         [OutputConstructor]
         private GetEdgeHostnameResult(
@@ -95,7 +85,7 @@ namespace Pulumi.Akamai
 
             string id,
 
-            ImmutableArray<string> options)
+            string? options)
         {
             AccountId = accountId;
             ContractId = contractId;

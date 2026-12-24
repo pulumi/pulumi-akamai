@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-akamai/sdk/v12/go/akamai/internal"
+	"github.com/pulumi/pulumi-akamai/sdk/v13/go/akamai/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -29,20 +29,18 @@ type GetCloudcertificatesActivationStatusArgs struct {
 
 // A collection of values returned by getCloudcertificatesActivationStatus.
 type GetCloudcertificatesActivationStatusResult struct {
-	ActivationCreatedTime   string `pulumi:"activationCreatedTime"`
-	ActivationId            int    `pulumi:"activationId"`
-	ActivationModifiedTime  string `pulumi:"activationModifiedTime"`
-	ActivationStatus        string `pulumi:"activationStatus"`
-	ActivationType          string `pulumi:"activationType"`
-	CreatedBy               string `pulumi:"createdBy"`
-	ErrorTypes              string `pulumi:"errorTypes"`
-	GenerationId            int    `pulumi:"generationId"`
-	InProgressHostnameCount int    `pulumi:"inProgressHostnameCount"`
-	LineageId               int    `pulumi:"lineageId"`
-	ModifiedBy              string `pulumi:"modifiedBy"`
-	PreEmptedBy             int    `pulumi:"preEmptedBy"`
-	TargetEnvironment       string `pulumi:"targetEnvironment"`
-	TotalHostnameCount      int    `pulumi:"totalHostnameCount"`
+	ActivationCreatedTime  string                                      `pulumi:"activationCreatedTime"`
+	ActivationId           int                                         `pulumi:"activationId"`
+	ActivationModifiedTime string                                      `pulumi:"activationModifiedTime"`
+	ActivationStatus       string                                      `pulumi:"activationStatus"`
+	ActivationType         string                                      `pulumi:"activationType"`
+	CreatedBy              string                                      `pulumi:"createdBy"`
+	Errors                 []GetCloudcertificatesActivationStatusError `pulumi:"errors"`
+	GenerationId           int                                         `pulumi:"generationId"`
+	LineageId              int                                         `pulumi:"lineageId"`
+	ModifiedBy             string                                      `pulumi:"modifiedBy"`
+	PreEmptedBy            int                                         `pulumi:"preEmptedBy"`
+	TargetEnvironment      string                                      `pulumi:"targetEnvironment"`
 }
 
 func GetCloudcertificatesActivationStatusOutput(ctx *pulumi.Context, args GetCloudcertificatesActivationStatusOutputArgs, opts ...pulumi.InvokeOption) GetCloudcertificatesActivationStatusResultOutput {
@@ -99,16 +97,14 @@ func (o GetCloudcertificatesActivationStatusResultOutput) CreatedBy() pulumi.Str
 	return o.ApplyT(func(v GetCloudcertificatesActivationStatusResult) string { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-func (o GetCloudcertificatesActivationStatusResultOutput) ErrorTypes() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCloudcertificatesActivationStatusResult) string { return v.ErrorTypes }).(pulumi.StringOutput)
+func (o GetCloudcertificatesActivationStatusResultOutput) Errors() GetCloudcertificatesActivationStatusErrorArrayOutput {
+	return o.ApplyT(func(v GetCloudcertificatesActivationStatusResult) []GetCloudcertificatesActivationStatusError {
+		return v.Errors
+	}).(GetCloudcertificatesActivationStatusErrorArrayOutput)
 }
 
 func (o GetCloudcertificatesActivationStatusResultOutput) GenerationId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCloudcertificatesActivationStatusResult) int { return v.GenerationId }).(pulumi.IntOutput)
-}
-
-func (o GetCloudcertificatesActivationStatusResultOutput) InProgressHostnameCount() pulumi.IntOutput {
-	return o.ApplyT(func(v GetCloudcertificatesActivationStatusResult) int { return v.InProgressHostnameCount }).(pulumi.IntOutput)
 }
 
 func (o GetCloudcertificatesActivationStatusResultOutput) LineageId() pulumi.IntOutput {
@@ -125,10 +121,6 @@ func (o GetCloudcertificatesActivationStatusResultOutput) PreEmptedBy() pulumi.I
 
 func (o GetCloudcertificatesActivationStatusResultOutput) TargetEnvironment() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCloudcertificatesActivationStatusResult) string { return v.TargetEnvironment }).(pulumi.StringOutput)
-}
-
-func (o GetCloudcertificatesActivationStatusResultOutput) TotalHostnameCount() pulumi.IntOutput {
-	return o.ApplyT(func(v GetCloudcertificatesActivationStatusResult) int { return v.TotalHostnameCount }).(pulumi.IntOutput)
 }
 
 func init() {

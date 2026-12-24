@@ -3,16 +3,23 @@
 
 package com.pulumi.akamai.outputs;
 
+import com.pulumi.akamai.outputs.GetEdgeHostnameEdgeHostnameDeliveryPolicy;
 import com.pulumi.akamai.outputs.GetEdgeHostnameEdgeHostnameUseCase;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetEdgeHostnameEdgeHostname {
+    /**
+     * @return Delivery policy of the edge hostname.
+     * 
+     */
+    private GetEdgeHostnameEdgeHostnameDeliveryPolicy deliveryPolicy;
     /**
      * @return The origin domain portion of the edge hostname.
      * 
@@ -44,6 +51,21 @@ public final class GetEdgeHostnameEdgeHostname {
      */
     private String ipVersionBehaviour;
     /**
+     * @return Map domain of the map details.
+     * 
+     */
+    private String mapDetailsMapDomain;
+    /**
+     * @return Serial number of the map details.
+     * 
+     */
+    private Integer mapDetailsSerialNumber;
+    /**
+     * @return Slot number of the map details.
+     * 
+     */
+    private Integer mapDetailsSlotNumber;
+    /**
      * @return The product you created the edge hostname for.
      * 
      */
@@ -65,6 +87,13 @@ public final class GetEdgeHostnameEdgeHostname {
     private List<GetEdgeHostnameEdgeHostnameUseCase> useCases;
 
     private GetEdgeHostnameEdgeHostname() {}
+    /**
+     * @return Delivery policy of the edge hostname.
+     * 
+     */
+    public GetEdgeHostnameEdgeHostnameDeliveryPolicy deliveryPolicy() {
+        return this.deliveryPolicy;
+    }
     /**
      * @return The origin domain portion of the edge hostname.
      * 
@@ -108,6 +137,27 @@ public final class GetEdgeHostnameEdgeHostname {
         return this.ipVersionBehaviour;
     }
     /**
+     * @return Map domain of the map details.
+     * 
+     */
+    public String mapDetailsMapDomain() {
+        return this.mapDetailsMapDomain;
+    }
+    /**
+     * @return Serial number of the map details.
+     * 
+     */
+    public Integer mapDetailsSerialNumber() {
+        return this.mapDetailsSerialNumber;
+    }
+    /**
+     * @return Slot number of the map details.
+     * 
+     */
+    public Integer mapDetailsSlotNumber() {
+        return this.mapDetailsSlotNumber;
+    }
+    /**
      * @return The product you created the edge hostname for.
      * 
      */
@@ -145,12 +195,16 @@ public final class GetEdgeHostnameEdgeHostname {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetEdgeHostnameEdgeHostnameDeliveryPolicy deliveryPolicy;
         private String domainPrefix;
         private String domainSuffix;
         private String edgeHostnameDomain;
         private String edgeHostnameId;
         private String httpsServiceBinding;
         private String ipVersionBehaviour;
+        private String mapDetailsMapDomain;
+        private Integer mapDetailsSerialNumber;
+        private Integer mapDetailsSlotNumber;
         private String productId;
         private Boolean secure;
         private String status;
@@ -158,18 +212,30 @@ public final class GetEdgeHostnameEdgeHostname {
         public Builder() {}
         public Builder(GetEdgeHostnameEdgeHostname defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.deliveryPolicy = defaults.deliveryPolicy;
     	      this.domainPrefix = defaults.domainPrefix;
     	      this.domainSuffix = defaults.domainSuffix;
     	      this.edgeHostnameDomain = defaults.edgeHostnameDomain;
     	      this.edgeHostnameId = defaults.edgeHostnameId;
     	      this.httpsServiceBinding = defaults.httpsServiceBinding;
     	      this.ipVersionBehaviour = defaults.ipVersionBehaviour;
+    	      this.mapDetailsMapDomain = defaults.mapDetailsMapDomain;
+    	      this.mapDetailsSerialNumber = defaults.mapDetailsSerialNumber;
+    	      this.mapDetailsSlotNumber = defaults.mapDetailsSlotNumber;
     	      this.productId = defaults.productId;
     	      this.secure = defaults.secure;
     	      this.status = defaults.status;
     	      this.useCases = defaults.useCases;
         }
 
+        @CustomType.Setter
+        public Builder deliveryPolicy(GetEdgeHostnameEdgeHostnameDeliveryPolicy deliveryPolicy) {
+            if (deliveryPolicy == null) {
+              throw new MissingRequiredPropertyException("GetEdgeHostnameEdgeHostname", "deliveryPolicy");
+            }
+            this.deliveryPolicy = deliveryPolicy;
+            return this;
+        }
         @CustomType.Setter
         public Builder domainPrefix(String domainPrefix) {
             if (domainPrefix == null) {
@@ -219,6 +285,30 @@ public final class GetEdgeHostnameEdgeHostname {
             return this;
         }
         @CustomType.Setter
+        public Builder mapDetailsMapDomain(String mapDetailsMapDomain) {
+            if (mapDetailsMapDomain == null) {
+              throw new MissingRequiredPropertyException("GetEdgeHostnameEdgeHostname", "mapDetailsMapDomain");
+            }
+            this.mapDetailsMapDomain = mapDetailsMapDomain;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder mapDetailsSerialNumber(Integer mapDetailsSerialNumber) {
+            if (mapDetailsSerialNumber == null) {
+              throw new MissingRequiredPropertyException("GetEdgeHostnameEdgeHostname", "mapDetailsSerialNumber");
+            }
+            this.mapDetailsSerialNumber = mapDetailsSerialNumber;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder mapDetailsSlotNumber(Integer mapDetailsSlotNumber) {
+            if (mapDetailsSlotNumber == null) {
+              throw new MissingRequiredPropertyException("GetEdgeHostnameEdgeHostname", "mapDetailsSlotNumber");
+            }
+            this.mapDetailsSlotNumber = mapDetailsSlotNumber;
+            return this;
+        }
+        @CustomType.Setter
         public Builder productId(String productId) {
             if (productId == null) {
               throw new MissingRequiredPropertyException("GetEdgeHostnameEdgeHostname", "productId");
@@ -255,12 +345,16 @@ public final class GetEdgeHostnameEdgeHostname {
         }
         public GetEdgeHostnameEdgeHostname build() {
             final var _resultValue = new GetEdgeHostnameEdgeHostname();
+            _resultValue.deliveryPolicy = deliveryPolicy;
             _resultValue.domainPrefix = domainPrefix;
             _resultValue.domainSuffix = domainSuffix;
             _resultValue.edgeHostnameDomain = edgeHostnameDomain;
             _resultValue.edgeHostnameId = edgeHostnameId;
             _resultValue.httpsServiceBinding = httpsServiceBinding;
             _resultValue.ipVersionBehaviour = ipVersionBehaviour;
+            _resultValue.mapDetailsMapDomain = mapDetailsMapDomain;
+            _resultValue.mapDetailsSerialNumber = mapDetailsSerialNumber;
+            _resultValue.mapDetailsSlotNumber = mapDetailsSlotNumber;
             _resultValue.productId = productId;
             _resultValue.secure = secure;
             _resultValue.status = status;

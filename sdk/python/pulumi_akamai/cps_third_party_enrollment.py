@@ -29,6 +29,7 @@ class CpsThirdPartyEnrollmentArgs:
                  secure_network: pulumi.Input[_builtins.str],
                  sni_only: pulumi.Input[_builtins.bool],
                  tech_contact: pulumi.Input['CpsThirdPartyEnrollmentTechContactArgs'],
+                 acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_approve_warnings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -50,6 +51,7 @@ class CpsThirdPartyEnrollmentArgs:
         :param pulumi.Input[_builtins.str] secure_network: Type of TLS deployment network
         :param pulumi.Input[_builtins.bool] sni_only: Whether Server Name Indication is used for enrollment
         :param pulumi.Input['CpsThirdPartyEnrollmentTechContactArgs'] tech_contact: Contact information for an administrator at Akamai
+        :param pulumi.Input[_builtins.bool] acknowledge_deletion_warnings: Whether to acknowledge warnings during enrollment deletion. Default is false.
         :param pulumi.Input[_builtins.bool] acknowledge_pre_verification_warnings: Whether acknowledge warnings before certificate verification. Default is false
         :param pulumi.Input[_builtins.bool] allow_duplicate_common_name: Allow to duplicate common name. Default is false
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] auto_approve_warnings: List of warnings to be automatically approved
@@ -69,6 +71,8 @@ class CpsThirdPartyEnrollmentArgs:
         pulumi.set(__self__, "secure_network", secure_network)
         pulumi.set(__self__, "sni_only", sni_only)
         pulumi.set(__self__, "tech_contact", tech_contact)
+        if acknowledge_deletion_warnings is not None:
+            pulumi.set(__self__, "acknowledge_deletion_warnings", acknowledge_deletion_warnings)
         if acknowledge_pre_verification_warnings is not None:
             pulumi.set(__self__, "acknowledge_pre_verification_warnings", acknowledge_pre_verification_warnings)
         if allow_duplicate_common_name is not None:
@@ -185,6 +189,18 @@ class CpsThirdPartyEnrollmentArgs:
     @tech_contact.setter
     def tech_contact(self, value: pulumi.Input['CpsThirdPartyEnrollmentTechContactArgs']):
         pulumi.set(self, "tech_contact", value)
+
+    @_builtins.property
+    @pulumi.getter(name="acknowledgeDeletionWarnings")
+    def acknowledge_deletion_warnings(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to acknowledge warnings during enrollment deletion. Default is false.
+        """
+        return pulumi.get(self, "acknowledge_deletion_warnings")
+
+    @acknowledge_deletion_warnings.setter
+    def acknowledge_deletion_warnings(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "acknowledge_deletion_warnings", value)
 
     @_builtins.property
     @pulumi.getter(name="acknowledgePreVerificationWarnings")
@@ -310,6 +326,7 @@ class CpsThirdPartyEnrollmentArgs:
 @pulumi.input_type
 class _CpsThirdPartyEnrollmentState:
     def __init__(__self__, *,
+                 acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  admin_contact: pulumi.Input[Optional['CpsThirdPartyEnrollmentAdminContactArgs']] = None,
                  allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -331,6 +348,7 @@ class _CpsThirdPartyEnrollmentState:
         """
         Input properties used for looking up and filtering CpsThirdPartyEnrollment resources.
 
+        :param pulumi.Input[_builtins.bool] acknowledge_deletion_warnings: Whether to acknowledge warnings during enrollment deletion. Default is false.
         :param pulumi.Input[_builtins.bool] acknowledge_pre_verification_warnings: Whether acknowledge warnings before certificate verification. Default is false
         :param pulumi.Input['CpsThirdPartyEnrollmentAdminContactArgs'] admin_contact: Contact information for the certificate administrator to use at organization
         :param pulumi.Input[_builtins.bool] allow_duplicate_common_name: Allow to duplicate common name. Default is false
@@ -350,6 +368,8 @@ class _CpsThirdPartyEnrollmentState:
         :param pulumi.Input['CpsThirdPartyEnrollmentTechContactArgs'] tech_contact: Contact information for an administrator at Akamai
         :param pulumi.Input['CpsThirdPartyEnrollmentTimeoutsArgs'] timeouts: Enables to set timeout for processing
         """
+        if acknowledge_deletion_warnings is not None:
+            pulumi.set(__self__, "acknowledge_deletion_warnings", acknowledge_deletion_warnings)
         if acknowledge_pre_verification_warnings is not None:
             pulumi.set(__self__, "acknowledge_pre_verification_warnings", acknowledge_pre_verification_warnings)
         if admin_contact is not None:
@@ -386,6 +406,18 @@ class _CpsThirdPartyEnrollmentState:
             pulumi.set(__self__, "tech_contact", tech_contact)
         if timeouts is not None:
             pulumi.set(__self__, "timeouts", timeouts)
+
+    @_builtins.property
+    @pulumi.getter(name="acknowledgeDeletionWarnings")
+    def acknowledge_deletion_warnings(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to acknowledge warnings during enrollment deletion. Default is false.
+        """
+        return pulumi.get(self, "acknowledge_deletion_warnings")
+
+    @acknowledge_deletion_warnings.setter
+    def acknowledge_deletion_warnings(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "acknowledge_deletion_warnings", value)
 
     @_builtins.property
     @pulumi.getter(name="acknowledgePreVerificationWarnings")
@@ -610,6 +642,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  admin_contact: pulumi.Input[Optional[Union['CpsThirdPartyEnrollmentAdminContactArgs', 'CpsThirdPartyEnrollmentAdminContactArgsDict', 'outputs.CpsThirdPartyEnrollmentAdminContact']]] = None,
                  allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -634,6 +667,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] acknowledge_deletion_warnings: Whether to acknowledge warnings during enrollment deletion. Default is false.
         :param pulumi.Input[_builtins.bool] acknowledge_pre_verification_warnings: Whether acknowledge warnings before certificate verification. Default is false
         :param pulumi.Input[Union['CpsThirdPartyEnrollmentAdminContactArgs', 'CpsThirdPartyEnrollmentAdminContactArgsDict', 'outputs.CpsThirdPartyEnrollmentAdminContact']] admin_contact: Contact information for the certificate administrator to use at organization
         :param pulumi.Input[_builtins.bool] allow_duplicate_common_name: Allow to duplicate common name. Default is false
@@ -677,6 +711,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
                  admin_contact: pulumi.Input[Optional[Union['CpsThirdPartyEnrollmentAdminContactArgs', 'CpsThirdPartyEnrollmentAdminContactArgsDict', 'outputs.CpsThirdPartyEnrollmentAdminContact']]] = None,
                  allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -704,6 +739,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = CpsThirdPartyEnrollmentArgs.__new__(CpsThirdPartyEnrollmentArgs)
 
+            __props__.__dict__["acknowledge_deletion_warnings"] = acknowledge_deletion_warnings
             __props__.__dict__["acknowledge_pre_verification_warnings"] = acknowledge_pre_verification_warnings
             if admin_contact is None and not opts.urn:
                 raise TypeError("Missing required property 'admin_contact'")
@@ -748,6 +784,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
             acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
             admin_contact: pulumi.Input[Optional[Union['CpsThirdPartyEnrollmentAdminContactArgs', 'CpsThirdPartyEnrollmentAdminContactArgsDict', 'outputs.CpsThirdPartyEnrollmentAdminContact']]] = None,
             allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -773,6 +810,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] acknowledge_deletion_warnings: Whether to acknowledge warnings during enrollment deletion. Default is false.
         :param pulumi.Input[_builtins.bool] acknowledge_pre_verification_warnings: Whether acknowledge warnings before certificate verification. Default is false
         :param pulumi.Input[Union['CpsThirdPartyEnrollmentAdminContactArgs', 'CpsThirdPartyEnrollmentAdminContactArgsDict', 'outputs.CpsThirdPartyEnrollmentAdminContact']] admin_contact: Contact information for the certificate administrator to use at organization
         :param pulumi.Input[_builtins.bool] allow_duplicate_common_name: Allow to duplicate common name. Default is false
@@ -796,6 +834,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
 
         __props__ = _CpsThirdPartyEnrollmentState.__new__(_CpsThirdPartyEnrollmentState)
 
+        __props__.__dict__["acknowledge_deletion_warnings"] = acknowledge_deletion_warnings
         __props__.__dict__["acknowledge_pre_verification_warnings"] = acknowledge_pre_verification_warnings
         __props__.__dict__["admin_contact"] = admin_contact
         __props__.__dict__["allow_duplicate_common_name"] = allow_duplicate_common_name
@@ -819,6 +858,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            acknowledge_deletion_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
             acknowledge_pre_verification_warnings: pulumi.Input[Optional[_builtins.bool]] = None,
             admin_contact: pulumi.Input[Optional[Union['CpsThirdPartyEnrollmentAdminContactArgs', 'CpsThirdPartyEnrollmentAdminContactArgsDict', 'outputs.CpsThirdPartyEnrollmentAdminContact']]] = None,
             allow_duplicate_common_name: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -838,6 +878,7 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
             tech_contact: pulumi.Input[Optional[Union['CpsThirdPartyEnrollmentTechContactArgs', 'CpsThirdPartyEnrollmentTechContactArgsDict', 'outputs.CpsThirdPartyEnrollmentTechContact']]] = None,
             timeouts: pulumi.Input[Optional[Union['CpsThirdPartyEnrollmentTimeoutsArgs', 'CpsThirdPartyEnrollmentTimeoutsArgsDict', 'outputs.CpsThirdPartyEnrollmentTimeouts']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["acknowledgeDeletionWarnings"] = acknowledge_deletion_warnings
         __props__["acknowledgePreVerificationWarnings"] = acknowledge_pre_verification_warnings
         __props__["adminContact"] = admin_contact
         __props__["allowDuplicateCommonName"] = allow_duplicate_common_name
@@ -857,6 +898,14 @@ class CpsThirdPartyEnrollment(pulumi.CustomResource):
         __props__["techContact"] = tech_contact
         __props__["timeouts"] = timeouts
         return pulumi.runtime.exists_resource(None, 'akamai:index/cpsThirdPartyEnrollment:CpsThirdPartyEnrollment', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="acknowledgeDeletionWarnings")
+    def acknowledge_deletion_warnings(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to acknowledge warnings during enrollment deletion. Default is false.
+        """
+        return pulumi.get(self, "acknowledge_deletion_warnings")
 
     @_builtins.property
     @pulumi.getter(name="acknowledgePreVerificationWarnings")

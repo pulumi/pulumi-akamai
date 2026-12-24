@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export function getCloudcertificatesActivationStatus(args: GetCloudcertificatesActivationStatusArgs, opts?: pulumi.InvokeOptions): Promise<GetCloudcertificatesActivationStatusResult> {
@@ -30,14 +32,12 @@ export interface GetCloudcertificatesActivationStatusResult {
     readonly activationStatus: string;
     readonly activationType: string;
     readonly createdBy: string;
-    readonly errorTypes: string;
+    readonly errors: outputs.GetCloudcertificatesActivationStatusError[];
     readonly generationId: number;
-    readonly inProgressHostnameCount: number;
     readonly lineageId: number;
     readonly modifiedBy: string;
     readonly preEmptedBy: number;
     readonly targetEnvironment: string;
-    readonly totalHostnameCount: number;
 }
 export function getCloudcertificatesActivationStatusOutput(args: GetCloudcertificatesActivationStatusOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCloudcertificatesActivationStatusResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

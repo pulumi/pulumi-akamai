@@ -10,6 +10,7 @@ export function getDatastreams(args?: GetDatastreamsArgs, opts?: pulumi.InvokeOp
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("akamai:index/getDatastreams:getDatastreams", {
+        "deliveryManagerSupport": args.deliveryManagerSupport,
         "groupId": args.groupId,
         "logType": args.logType,
     }, opts);
@@ -19,6 +20,7 @@ export function getDatastreams(args?: GetDatastreamsArgs, opts?: pulumi.InvokeOp
  * A collection of arguments for invoking getDatastreams.
  */
 export interface GetDatastreamsArgs {
+    deliveryManagerSupport?: boolean;
     groupId?: number;
     logType?: string;
 }
@@ -27,6 +29,7 @@ export interface GetDatastreamsArgs {
  * A collection of values returned by getDatastreams.
  */
 export interface GetDatastreamsResult {
+    readonly deliveryManagerSupport?: boolean;
     readonly groupId?: number;
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -39,6 +42,7 @@ export function getDatastreamsOutput(args?: GetDatastreamsOutputArgs, opts?: pul
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("akamai:index/getDatastreams:getDatastreams", {
+        "deliveryManagerSupport": args.deliveryManagerSupport,
         "groupId": args.groupId,
         "logType": args.logType,
     }, opts);
@@ -48,6 +52,7 @@ export function getDatastreamsOutput(args?: GetDatastreamsOutputArgs, opts?: pul
  * A collection of arguments for invoking getDatastreams.
  */
 export interface GetDatastreamsOutputArgs {
+    deliveryManagerSupport?: pulumi.Input<boolean | undefined>;
     groupId?: pulumi.Input<number | undefined>;
     logType?: pulumi.Input<string | undefined>;
 }

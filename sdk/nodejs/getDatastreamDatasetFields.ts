@@ -10,6 +10,7 @@ export function getDatastreamDatasetFields(args?: GetDatastreamDatasetFieldsArgs
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("akamai:index/getDatastreamDatasetFields:getDatastreamDatasetFields", {
+        "deliveryManagerSupport": args.deliveryManagerSupport,
         "logType": args.logType,
         "productId": args.productId,
     }, opts);
@@ -19,6 +20,7 @@ export function getDatastreamDatasetFields(args?: GetDatastreamDatasetFieldsArgs
  * A collection of arguments for invoking getDatastreamDatasetFields.
  */
 export interface GetDatastreamDatasetFieldsArgs {
+    deliveryManagerSupport?: boolean;
     logType?: string;
     productId?: string;
 }
@@ -28,6 +30,7 @@ export interface GetDatastreamDatasetFieldsArgs {
  */
 export interface GetDatastreamDatasetFieldsResult {
     readonly datasetFields: outputs.GetDatastreamDatasetFieldsDatasetField[];
+    readonly deliveryManagerSupport?: boolean;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
@@ -39,6 +42,7 @@ export function getDatastreamDatasetFieldsOutput(args?: GetDatastreamDatasetFiel
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("akamai:index/getDatastreamDatasetFields:getDatastreamDatasetFields", {
+        "deliveryManagerSupport": args.deliveryManagerSupport,
         "logType": args.logType,
         "productId": args.productId,
     }, opts);
@@ -48,6 +52,7 @@ export function getDatastreamDatasetFieldsOutput(args?: GetDatastreamDatasetFiel
  * A collection of arguments for invoking getDatastreamDatasetFields.
  */
 export interface GetDatastreamDatasetFieldsOutputArgs {
+    deliveryManagerSupport?: pulumi.Input<boolean | undefined>;
     logType?: pulumi.Input<string | undefined>;
     productId?: pulumi.Input<string | undefined>;
 }

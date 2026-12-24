@@ -25,6 +25,7 @@ public final class GetMtlskeystoreClientCertificateResult {
     private GetMtlskeystoreClientCertificateCurrent current;
     private String geography;
     private @Nullable Boolean includeAssociatedProperties;
+    private @Nullable Boolean includeAssociations;
     private String keyAlgorithm;
     private List<String> notificationEmails;
     private GetMtlskeystoreClientCertificatePrevious previous;
@@ -54,6 +55,9 @@ public final class GetMtlskeystoreClientCertificateResult {
     }
     public Optional<Boolean> includeAssociatedProperties() {
         return Optional.ofNullable(this.includeAssociatedProperties);
+    }
+    public Optional<Boolean> includeAssociations() {
+        return Optional.ofNullable(this.includeAssociations);
     }
     public String keyAlgorithm() {
         return this.keyAlgorithm;
@@ -93,6 +97,7 @@ public final class GetMtlskeystoreClientCertificateResult {
         private GetMtlskeystoreClientCertificateCurrent current;
         private String geography;
         private @Nullable Boolean includeAssociatedProperties;
+        private @Nullable Boolean includeAssociations;
         private String keyAlgorithm;
         private List<String> notificationEmails;
         private GetMtlskeystoreClientCertificatePrevious previous;
@@ -110,6 +115,7 @@ public final class GetMtlskeystoreClientCertificateResult {
     	      this.current = defaults.current;
     	      this.geography = defaults.geography;
     	      this.includeAssociatedProperties = defaults.includeAssociatedProperties;
+    	      this.includeAssociations = defaults.includeAssociations;
     	      this.keyAlgorithm = defaults.keyAlgorithm;
     	      this.notificationEmails = defaults.notificationEmails;
     	      this.previous = defaults.previous;
@@ -171,6 +177,12 @@ public final class GetMtlskeystoreClientCertificateResult {
         public Builder includeAssociatedProperties(@Nullable Boolean includeAssociatedProperties) {
 
             this.includeAssociatedProperties = includeAssociatedProperties;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder includeAssociations(@Nullable Boolean includeAssociations) {
+
+            this.includeAssociations = includeAssociations;
             return this;
         }
         @CustomType.Setter
@@ -244,6 +256,7 @@ public final class GetMtlskeystoreClientCertificateResult {
             _resultValue.current = current;
             _resultValue.geography = geography;
             _resultValue.includeAssociatedProperties = includeAssociatedProperties;
+            _resultValue.includeAssociations = includeAssociations;
             _resultValue.keyAlgorithm = keyAlgorithm;
             _resultValue.notificationEmails = notificationEmails;
             _resultValue.previous = previous;

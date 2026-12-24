@@ -33,6 +33,10 @@ namespace Pulumi.Akamai.Outputs
         /// A name of the data set field
         /// </summary>
         public readonly string DatasetFieldName;
+        /// <summary>
+        /// The type of the data set field: `General`, `WebSocket`, or empty if the API omits it. Populated only when `DeliveryManagerSupport = true`. A field is a WebSocket field when its type matches `WebSocket` case-insensitively, and a general field otherwise. List a `WebSocket` field in `WebsocketDatasetFields` of the `akamai.Datastream` resource. A field ID that general and WebSocket logs share is listed once for each type.
+        /// </summary>
+        public readonly string DatasetFieldType;
 
         [OutputConstructor]
         private GetDatastreamDatasetFieldsDatasetFieldResult(
@@ -44,13 +48,16 @@ namespace Pulumi.Akamai.Outputs
 
             string datasetFieldJsonKey,
 
-            string datasetFieldName)
+            string datasetFieldName,
+
+            string datasetFieldType)
         {
             DatasetFieldDescription = datasetFieldDescription;
             DatasetFieldGroup = datasetFieldGroup;
             DatasetFieldId = datasetFieldId;
             DatasetFieldJsonKey = datasetFieldJsonKey;
             DatasetFieldName = datasetFieldName;
+            DatasetFieldType = datasetFieldType;
         }
     }
 }

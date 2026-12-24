@@ -38,7 +38,7 @@ class CloudcertificatesLineageArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] key_specs: Algorithm slots for each generation, mapping key_type (`RSA` and/or `ECDSA`) to key_size. Provide one entry for a single-stack lineage, or two (one `RSA`, one `ECDSA`) for a multiple-stack lineage.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sans: Subject Alternative Name domains for the certificate. Allows wildcards such as `*.example.com`. The API does not preserve input order and lowercases every value, so this is a set rather than a list.
         :param pulumi.Input[_builtins.str] secure_network: Secure network deployment tier. Allowed values are `STANDARD_TLS` and `ENHANCED_TLS`.
-        :param pulumi.Input[_builtins.str] geo_class: Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        :param pulumi.Input[_builtins.str] geo_class: Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secure_network is `ENHANCED_TLS`.
         :param pulumi.Input[_builtins.str] lineage_name: Human-readable name of the lineage. If not set, the API generates one.
         :param pulumi.Input[_builtins.str] lineage_type: Controls future renewals. Allowed values are `MULTIPLE_GENERATION` and `SINGLE_GENERATION`. Defaults to `MULTIPLE_GENERATION`.
         :param pulumi.Input['CloudcertificatesLineageSubjectArgs'] subject: Optional X.509 subject fields of the certificate.
@@ -121,7 +121,7 @@ class CloudcertificatesLineageArgs:
     @pulumi.getter(name="geoClass")
     def geo_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secure_network is `ENHANCED_TLS`.
         """
         return pulumi.get(self, "geo_class")
 
@@ -197,7 +197,7 @@ class _CloudcertificatesLineageState:
         :param pulumi.Input[_builtins.str] contract_id: Akamai contract ID to associate with this lineage.
         :param pulumi.Input['CloudcertificatesLineageCurrentProductionArgs'] current_production: Generation currently deployed to the production network. Null if none has been promoted yet.
         :param pulumi.Input['CloudcertificatesLineageCurrentStagingArgs'] current_staging: Generation currently deployed to the staging network. Null if none has been promoted yet.
-        :param pulumi.Input[_builtins.str] geo_class: Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        :param pulumi.Input[_builtins.str] geo_class: Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secure_network is `ENHANCED_TLS`.
         :param pulumi.Input[_builtins.int] group_id: Akamai group ID under the contract.
         :param pulumi.Input['CloudcertificatesLineageHeadArgs'] head: Head generation of the lineage: the generation currently being prepared (CSR generation, certificate upload) ahead of activation. Null if none exists (e.g. once fully promoted to production with no renewal in progress).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] key_specs: Algorithm slots for each generation, mapping key_type (`RSA` and/or `ECDSA`) to key_size. Provide one entry for a single-stack lineage, or two (one `RSA`, one `ECDSA`) for a multiple-stack lineage.
@@ -310,7 +310,7 @@ class _CloudcertificatesLineageState:
     @pulumi.getter(name="geoClass")
     def geo_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secure_network is `ENHANCED_TLS`.
         """
         return pulumi.get(self, "geo_class")
 
@@ -533,7 +533,7 @@ class CloudcertificatesLineage(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] contract_id: Akamai contract ID to associate with this lineage.
-        :param pulumi.Input[_builtins.str] geo_class: Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        :param pulumi.Input[_builtins.str] geo_class: Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secure_network is `ENHANCED_TLS`.
         :param pulumi.Input[_builtins.int] group_id: Akamai group ID under the contract.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] key_specs: Algorithm slots for each generation, mapping key_type (`RSA` and/or `ECDSA`) to key_size. Provide one entry for a single-stack lineage, or two (one `RSA`, one `ECDSA`) for a multiple-stack lineage.
         :param pulumi.Input[_builtins.str] lineage_name: Human-readable name of the lineage. If not set, the API generates one.
@@ -657,7 +657,7 @@ class CloudcertificatesLineage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] contract_id: Akamai contract ID to associate with this lineage.
         :param pulumi.Input[Union['CloudcertificatesLineageCurrentProductionArgs', 'CloudcertificatesLineageCurrentProductionArgsDict', 'outputs.CloudcertificatesLineageCurrentProduction']] current_production: Generation currently deployed to the production network. Null if none has been promoted yet.
         :param pulumi.Input[Union['CloudcertificatesLineageCurrentStagingArgs', 'CloudcertificatesLineageCurrentStagingArgsDict', 'outputs.CloudcertificatesLineageCurrentStaging']] current_staging: Generation currently deployed to the staging network. Null if none has been promoted yet.
-        :param pulumi.Input[_builtins.str] geo_class: Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        :param pulumi.Input[_builtins.str] geo_class: Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secure_network is `ENHANCED_TLS`.
         :param pulumi.Input[_builtins.int] group_id: Akamai group ID under the contract.
         :param pulumi.Input[Union['CloudcertificatesLineageHeadArgs', 'CloudcertificatesLineageHeadArgsDict', 'outputs.CloudcertificatesLineageHead']] head: Head generation of the lineage: the generation currently being prepared (CSR generation, certificate upload) ahead of activation. Null if none exists (e.g. once fully promoted to production with no renewal in progress).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] key_specs: Algorithm slots for each generation, mapping key_type (`RSA` and/or `ECDSA`) to key_size. Provide one entry for a single-stack lineage, or two (one `RSA`, one `ECDSA`) for a multiple-stack lineage.
@@ -786,7 +786,7 @@ class CloudcertificatesLineage(pulumi.CustomResource):
     @pulumi.getter(name="geoClass")
     def geo_class(self) -> pulumi.Output[_builtins.str]:
         """
-        Geographic traffic class. Defaults to STANDARD_WORLDWIDE if not set.
+        Geographic traffic class. Defaults to `STANDARD_WORLDWIDE` if not set. `CONTIGUOUS_US` and `RESERVED_GLOBAL` are only valid when secure_network is `ENHANCED_TLS`.
         """
         return pulumi.get(self, "geo_class")
 

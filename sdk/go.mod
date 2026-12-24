@@ -1,4 +1,4 @@
-module github.com/pulumi/pulumi-akamai/sdk/v12
+module github.com/pulumi/pulumi-akamai/sdk/v13
 
 go 1.26.6
 

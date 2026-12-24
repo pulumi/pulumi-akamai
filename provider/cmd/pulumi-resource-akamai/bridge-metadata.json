@@ -3,7 +3,7 @@
         "resources": {
             "akamai_apidefinitions_activation": {
                 "current": "akamai:index/apidefinitionsActivation:ApidefinitionsActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "notification_recipients": {
                         "maxItemsOne": false
@@ -12,15 +12,15 @@
             },
             "akamai_apidefinitions_api": {
                 "current": "akamai:index/apidefinitionsApi:ApidefinitionsApi",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apidefinitions_resource_operations": {
                 "current": "akamai:index/apidefinitionsResourceOperations:ApidefinitionsResourceOperations",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_aap_selected_hostnames": {
                 "current": "akamai:index/appsecAapSelectedHostnames:AppsecAapSelectedHostnames",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "evaluated_hosts": {
                         "maxItemsOne": false
@@ -32,7 +32,7 @@
             },
             "akamai_appsec_activations": {
                 "current": "akamai:index/appSecActivations:AppSecActivations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "notification_emails": {
                         "maxItemsOne": false
@@ -41,7 +41,7 @@
             },
             "akamai_appsec_advanced_settings_ase_penalty_box": {
                 "current": "akamai:index/appsecAdvancedSettingsAsePenaltyBox:AppsecAdvancedSettingsAsePenaltyBox",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "qualification_exclusions": {
                         "maxItemsOne": true,
@@ -60,15 +60,15 @@
             },
             "akamai_appsec_advanced_settings_attack_payload_logging": {
                 "current": "akamai:index/appsecAdvancedSettingsAttackPayloadLogging:AppsecAdvancedSettingsAttackPayloadLogging",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_evasive_path_match": {
                 "current": "akamai:index/appSecAdvancedSettingsEvasivePathMatch:AppSecAdvancedSettingsEvasivePathMatch",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_ja4_fingerprint": {
                 "current": "akamai:index/appsecAdvancedSettingsJa4Fingerprint:AppsecAdvancedSettingsJa4Fingerprint",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "header_names": {
                         "maxItemsOne": false
@@ -77,19 +77,19 @@
             },
             "akamai_appsec_advanced_settings_logging": {
                 "current": "akamai:index/appSecAdvancedSettingsLogging:AppSecAdvancedSettingsLogging",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_pii_learning": {
                 "current": "akamai:index/appsecAdvancedSettingsPiiLearning:AppsecAdvancedSettingsPiiLearning",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_pragma_header": {
                 "current": "akamai:index/appSecAdvancedSettingsPragmaHeader:AppSecAdvancedSettingsPragmaHeader",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_prefetch": {
                 "current": "akamai:index/appSecAdvancedSettingsPrefetch:AppSecAdvancedSettingsPrefetch",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "extensions": {
                         "maxItemsOne": false
@@ -98,11 +98,11 @@
             },
             "akamai_appsec_advanced_settings_request_body": {
                 "current": "akamai:index/appsecAdvancedSettingsRequestBody:AppsecAdvancedSettingsRequestBody",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_url_evasion_defense": {
                 "current": "akamai:index/appsecAdvancedSettingsUrlEvasionDefense:AppsecAdvancedSettingsUrlEvasionDefense",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "bypass_lists": {
                         "maxItemsOne": false
@@ -146,28 +146,90 @@
             },
             "akamai_appsec_api_constraints_protection": {
                 "current": "akamai:index/appSecApiConstraintsProtection:AppSecApiConstraintsProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_api_request_constraints": {
                 "current": "akamai:index/appSecApiRequestConstraints:AppSecApiRequestConstraints",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_attack_group": {
                 "current": "akamai:index/appSecAttackGroup:AppSecAttackGroup",
-                "majorVersion": 12
+                "majorVersion": 13
+            },
+            "akamai_appsec_behavioral_ddos_action": {
+                "current": "akamai:index/appsecBehavioralDdosAction:AppsecBehavioralDdosAction",
+                "majorVersion": 13
+            },
+            "akamai_appsec_behavioral_ddos_profile": {
+                "current": "akamai:index/appsecBehavioralDdosProfile:AppsecBehavioralDdosProfile",
+                "majorVersion": 13,
+                "fields": {
+                    "bypass_conditions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "names": {
+                                    "maxItemsOne": false
+                                },
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "exceptions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "hosts": {
+                                    "maxItemsOne": false
+                                },
+                                "paths": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "hostnames": {
+                        "maxItemsOne": false
+                    },
+                    "sensitivity_overrides": {
+                        "maxItemsOne": false
+                    },
+                    "suspend": {
+                        "fields": {
+                            "hostnames": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
             },
             "akamai_appsec_bypass_network_lists": {
                 "current": "akamai:index/appSecByPassNetworkList:AppSecByPassNetworkList",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "bypass_network_list": {
                         "maxItemsOne": false
                     }
                 }
             },
+            "akamai_appsec_clientside_protection_configuration": {
+                "current": "akamai:index/appsecClientsideProtectionConfiguration:AppsecClientsideProtectionConfiguration",
+                "majorVersion": 13,
+                "fields": {
+                    "injection_criteria": {
+                        "fields": {
+                            "script_tag_attributes": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
             "akamai_appsec_configuration": {
                 "current": "akamai:index/appSecConfiguration:AppSecConfiguration",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "host_names": {
                         "maxItemsOne": false
@@ -176,43 +238,43 @@
             },
             "akamai_appsec_configuration_rename": {
                 "current": "akamai:index/appSecConfigurationRename:AppSecConfigurationRename",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_custom_deny": {
                 "current": "akamai:index/appSecCustomDeny:AppSecCustomDeny",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_custom_rule": {
                 "current": "akamai:index/appSecCustomRule:AppSecCustomRule",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_custom_rule_action": {
                 "current": "akamai:index/appSecCustomRuleAction:AppSecCustomRuleAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval": {
                 "current": "akamai:index/appSecEval:AppSecEval",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval_group": {
                 "current": "akamai:index/appSecEvalGroup:AppSecEvalGroup",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval_penalty_box": {
                 "current": "akamai:index/appSecEvalPenaltyBox:AppSecEvalPenaltyBox",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval_penalty_box_conditions": {
                 "current": "akamai:index/appsecEvalPenaltyBoxConditions:AppsecEvalPenaltyBoxConditions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval_rule": {
                 "current": "akamai:index/appSecEvalRule:AppSecEvalRule",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_ip_geo": {
                 "current": "akamai:index/appSecIPGeo:AppSecIPGeo",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "asn_controls": {
                         "maxItemsOne": true,
@@ -251,99 +313,114 @@
             },
             "akamai_appsec_ip_geo_protection": {
                 "current": "akamai:index/appSecIPGeoProtection:AppSecIPGeoProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_malware_policy": {
                 "current": "akamai:index/appSecMalwarePolicy:AppSecMalwarePolicy",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_malware_policy_action": {
                 "current": "akamai:index/appSecMalwarePolicyAction:AppSecMalwarePolicyAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_malware_policy_actions": {
                 "current": "akamai:index/appSecMalwarePolicyActions:AppSecMalwarePolicyActions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_malware_protection": {
                 "current": "akamai:index/appSecMalwareProtection:AppSecMalwareProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_match_target": {
                 "current": "akamai:index/appSecMatchTarget:AppSecMatchTarget",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_match_target_sequence": {
                 "current": "akamai:index/appSecMatchTargetSequence:AppSecMatchTargetSequence",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_penalty_box": {
                 "current": "akamai:index/appSecPenaltyBox:AppSecPenaltyBox",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_penalty_box_conditions": {
                 "current": "akamai:index/appsecPenaltyBoxConditions:AppsecPenaltyBoxConditions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rapid_rules": {
                 "current": "akamai:index/appsecRapidRules:AppsecRapidRules",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rate_policy": {
                 "current": "akamai:index/appSecRatePolicy:AppSecRatePolicy",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rate_policy_action": {
                 "current": "akamai:index/appSecRatePolicyAction:AppSecRatePolicyAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rate_protection": {
                 "current": "akamai:index/appSecRateProtection:AppSecRateProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_reputation_profile": {
                 "current": "akamai:index/appSecReputationProfile:AppSecReputationProfile",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_reputation_profile_action": {
                 "current": "akamai:index/appSecReputationProfileAction:AppSecReputationProfileAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_reputation_profile_analysis": {
                 "current": "akamai:index/appSecReputationProfileAnalysis:AppSecReputationProfileAnalysis",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_reputation_protection": {
                 "current": "akamai:index/appSecReputationProtection:AppSecReputationProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rule": {
                 "current": "akamai:index/appSecRule:AppSecRule",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rule_upgrade": {
                 "current": "akamai:index/appSecRuleUpgrade:AppSecRuleUpgrade",
-                "majorVersion": 12
+                "majorVersion": 13
+            },
+            "akamai_appsec_script_behavior_rule": {
+                "current": "akamai:index/appsecScriptBehaviorRule:AppsecScriptBehaviorRule",
+                "majorVersion": 13,
+                "fields": {
+                    "activity_values": {
+                        "maxItemsOne": false
+                    },
+                    "page_values": {
+                        "maxItemsOne": false
+                    },
+                    "script_values": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "akamai_appsec_security_policy": {
                 "current": "akamai:index/appSecSecurityPolicy:AppSecSecurityPolicy",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_security_policy_default_protections": {
                 "current": "akamai:index/appsecSecurityPolicyDefaultProtections:AppsecSecurityPolicyDefaultProtections",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_security_policy_protections": {
                 "current": "akamai:index/appsecSecurityPolicyProtections:AppsecSecurityPolicyProtections",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_security_policy_rename": {
                 "current": "akamai:index/appSecSecurityPolicyRename:AppSecSecurityPolicyRename",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_siem_settings": {
                 "current": "akamai:index/appSecSiemSettings:AppSecSiemSettings",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "exceptions": {
                         "maxItemsOne": true,
@@ -392,23 +469,23 @@
             },
             "akamai_appsec_slow_post": {
                 "current": "akamai:index/appSecSlowPost:AppSecSlowPost",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_slowpost_protection": {
                 "current": "akamai:index/appSecSlowPostProtection:AppSecSlowPostProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_threat_intel": {
                 "current": "akamai:index/appSecThreatIntel:AppSecThreatIntel",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_url_protection_action": {
                 "current": "akamai:index/appsecUrlProtectionAction:AppsecUrlProtectionAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_url_protection_policy": {
                 "current": "akamai:index/appsecUrlProtectionPolicy:AppsecUrlProtectionPolicy",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "api_definitions": {
                         "maxItemsOne": false,
@@ -464,23 +541,23 @@
             },
             "akamai_appsec_version_notes": {
                 "current": "akamai:index/appSecVersionNodes:AppSecVersionNodes",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_waf_ai_rules": {
                 "current": "akamai:index/appsecWafAiRules:AppsecWafAiRules",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_waf_mode": {
                 "current": "akamai:index/appSecWafMode:AppSecWafMode",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_waf_protection": {
                 "current": "akamai:index/appSecWafProtection:AppSecWafProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_waf_ruleset": {
                 "current": "akamai:index/appsecWafRuleset:AppsecWafRuleset",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "attack_groups": {
                         "maxItemsOne": false
@@ -492,71 +569,71 @@
             },
             "akamai_apr_general_settings": {
                 "current": "akamai:index/aprGeneralSettings:AprGeneralSettings",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apr_protected_operations": {
                 "current": "akamai:index/aprProtectedOperations:AprProtectedOperations",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apr_user_allow_list": {
                 "current": "akamai:index/aprUserAllowList:AprUserAllowList",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apr_user_risk_response_strategy": {
                 "current": "akamai:index/aprUserRiskResponseStrategy:AprUserRiskResponseStrategy",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_akamai_bot_category_action": {
                 "current": "akamai:index/botmanAkamaiBotCategoryAction:BotmanAkamaiBotCategoryAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_analytics_cookie": {
                 "current": "akamai:index/botmanBotAnalyticsCookie:BotmanBotAnalyticsCookie",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_analytics_settings": {
                 "current": "akamai:index/botmanBotAnalyticsSettings:BotmanBotAnalyticsSettings",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_category_exception": {
                 "current": "akamai:index/botmanBotCategoryException:BotmanBotCategoryException",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_detection_action": {
                 "current": "akamai:index/botmanBotDetectionAction:BotmanBotDetectionAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_management_settings": {
                 "current": "akamai:index/botmanBotManagementSettings:BotmanBotManagementSettings",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_challenge_action": {
                 "current": "akamai:index/botmanChallengeAction:BotmanChallengeAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_challenge_injection_rules": {
                 "current": "akamai:index/botmanChallengeInjectionRules:BotmanChallengeInjectionRules",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_client_side_security": {
                 "current": "akamai:index/botmanClientSideSecurity:BotmanClientSideSecurity",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_conditional_action": {
                 "current": "akamai:index/botmanConditionalAction:BotmanConditionalAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_content_protection_javascript_injection_rule": {
                 "current": "akamai:index/botmanContentProtectionJavascriptInjectionRule:BotmanContentProtectionJavascriptInjectionRule",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_content_protection_rule": {
                 "current": "akamai:index/botmanContentProtectionRule:BotmanContentProtectionRule",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_content_protection_rule_sequence": {
                 "current": "akamai:index/botmanContentProtectionRuleSequence:BotmanContentProtectionRuleSequence",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "content_protection_rule_ids": {
                         "maxItemsOne": false
@@ -565,15 +642,15 @@
             },
             "akamai_botman_custom_bot_category": {
                 "current": "akamai:index/botmanCustomBotCategory:BotmanCustomBotCategory",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_bot_category_action": {
                 "current": "akamai:index/botmanCustomBotCategoryAction:BotmanCustomBotCategoryAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_bot_category_item_sequence": {
                 "current": "akamai:index/botmanCustomBotCategoryItemSequence:BotmanCustomBotCategoryItemSequence",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "bot_ids": {
                         "maxItemsOne": false
@@ -582,7 +659,7 @@
             },
             "akamai_botman_custom_bot_category_sequence": {
                 "current": "akamai:index/botmanCustomBotCategorySequence:BotmanCustomBotCategorySequence",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "category_ids": {
                         "maxItemsOne": false
@@ -591,11 +668,11 @@
             },
             "akamai_botman_custom_client": {
                 "current": "akamai:index/botmanCustomClient:BotmanCustomClient",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_client_sequence": {
                 "current": "akamai:index/botmanCustomClientSequence:BotmanCustomClientSequence",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "custom_client_ids": {
                         "maxItemsOne": false
@@ -604,39 +681,39 @@
             },
             "akamai_botman_custom_code": {
                 "current": "akamai:index/botmanCustomCode:BotmanCustomCode",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_defined_bot": {
                 "current": "akamai:index/botmanCustomDefinedBot:BotmanCustomDefinedBot",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_deny_action": {
                 "current": "akamai:index/botmanCustomDenyAction:BotmanCustomDenyAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_javascript_injection": {
                 "current": "akamai:index/botmanJavascriptInjection:BotmanJavascriptInjection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_recategorized_akamai_defined_bot": {
                 "current": "akamai:index/botmanRecategorizedAkamaiDefinedBot:BotmanRecategorizedAkamaiDefinedBot",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_serve_alternate_action": {
                 "current": "akamai:index/botmanServeAlternateAction:BotmanServeAlternateAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_transactional_endpoint": {
                 "current": "akamai:index/botmanTransactionalEndpoint:BotmanTransactionalEndpoint",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_transactional_endpoint_protection": {
                 "current": "akamai:index/botmanTransactionalEndpointProtection:BotmanTransactionalEndpointProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_clientlist_activation": {
                 "current": "akamai:index/clientlistActivation:ClientlistActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "notification_recipients": {
                         "maxItemsOne": false
@@ -645,7 +722,7 @@
             },
             "akamai_clientlist_list": {
                 "current": "akamai:index/clientlistList:ClientlistList",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "items": {
                         "maxItemsOne": false,
@@ -667,15 +744,31 @@
             },
             "akamai_cloudaccess_key": {
                 "current": "akamai:index/cloudAccessKey:CloudAccessKey",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_cloudcertificates_activation": {
                 "current": "akamai:index/cloudcertificatesActivation:CloudcertificatesActivation",
-                "majorVersion": 12
+                "majorVersion": 13,
+                "fields": {
+                    "production": {
+                        "fields": {
+                            "errors": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "staging": {
+                        "fields": {
+                            "errors": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
             },
             "akamai_cloudcertificates_lineage": {
                 "current": "akamai:index/cloudcertificatesLineage:CloudcertificatesLineage",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "sans": {
                         "maxItemsOne": false
@@ -684,11 +777,11 @@
             },
             "akamai_cloudcertificates_upload": {
                 "current": "akamai:index/cloudcertificatesUpload:CloudcertificatesUpload",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_cloudlets_application_load_balancer": {
                 "current": "akamai:index/cloudletsApplicationLoadBalancer:CloudletsApplicationLoadBalancer",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "data_centers": {
                         "maxItemsOne": false,
@@ -707,7 +800,7 @@
             },
             "akamai_cloudlets_application_load_balancer_activation": {
                 "current": "akamai:index/cloudletsApplicationLoadBalancerActivation:CloudletsApplicationLoadBalancerActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "timeouts": {
                         "maxItemsOne": true
@@ -716,7 +809,7 @@
             },
             "akamai_cloudlets_policy": {
                 "current": "akamai:index/cloudletsPolicy:CloudletsPolicy",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "timeouts": {
                         "maxItemsOne": true
@@ -725,7 +818,7 @@
             },
             "akamai_cloudlets_policy_activation": {
                 "current": "akamai:index/cloudletsPolicyActivation:CloudletsPolicyActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "associated_properties": {
                         "maxItemsOne": false
@@ -737,11 +830,11 @@
             },
             "akamai_cloudwrapper_activation": {
                 "current": "akamai:index/cloudwrapperActivation:CloudwrapperActivation",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_cloudwrapper_configuration": {
                 "current": "akamai:index/cloudwrapperConfiguration:CloudwrapperConfiguration",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "location": {
                         "maxItemsOne": false
@@ -763,7 +856,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "timeouts": {
                         "maxItemsOne": true
@@ -772,7 +865,7 @@
             },
             "akamai_cps_dv_enrollment": {
                 "current": "akamai:index/cpsDvEnrollment:CpsDvEnrollment",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "admin_contact": {
                         "maxItemsOne": true
@@ -818,7 +911,7 @@
             },
             "akamai_cps_dv_validation": {
                 "current": "akamai:index/cpsDvValidation:CpsDvValidation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "sans": {
                         "maxItemsOne": false
@@ -830,7 +923,7 @@
             },
             "akamai_cps_third_party_enrollment": {
                 "current": "akamai:index/cpsThirdPartyEnrollment:CpsThirdPartyEnrollment",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "admin_contact": {
                         "maxItemsOne": true
@@ -873,7 +966,7 @@
             },
             "akamai_cps_upload_certificate": {
                 "current": "akamai:index/cpsUploadCertificate:CpsUploadCertificate",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "auto_approve_warnings": {
                         "maxItemsOne": false
@@ -885,7 +978,7 @@
             },
             "akamai_datastream": {
                 "current": "akamai:index/datastream:Datastream",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "app_sec_configs": {
                         "maxItemsOne": false
@@ -915,8 +1008,14 @@
                     "elasticsearch_connector": {
                         "maxItemsOne": true
                     },
+                    "environments": {
+                        "maxItemsOne": false
+                    },
                     "gcs_connector": {
                         "maxItemsOne": true
+                    },
+                    "gtm_properties": {
+                        "maxItemsOne": false
                     },
                     "https_connector": {
                         "maxItemsOne": true
@@ -953,6 +1052,12 @@
                     },
                     "trafficpeak_connector": {
                         "maxItemsOne": true
+                    },
+                    "websocket_dataset_fields": {
+                        "maxItemsOne": false
+                    },
+                    "zones": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -965,7 +1070,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "target": {
                         "maxItemsOne": false
@@ -981,7 +1086,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "masters": {
                         "maxItemsOne": false
@@ -1010,6 +1115,192 @@
                     }
                 }
             },
+            "akamai_eaa_application": {
+                "current": "akamai:index/eaaApplication:EaaApplication",
+                "majorVersion": 13,
+                "fields": {
+                    "agents": {
+                        "maxItemsOne": false
+                    },
+                    "app_authentication": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "app_directories": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "app_groups": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "oidc_settings": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "oidc_clients": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "claims": {
+                                                "maxItemsOne": false
+                                            },
+                                            "javascript_origins": {
+                                                "maxItemsOne": false
+                                            },
+                                            "post_logout_redirect_uri": {
+                                                "maxItemsOne": false
+                                            },
+                                            "redirect_uris": {
+                                                "maxItemsOne": false
+                                            },
+                                            "response_type": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "oidcclients": {
+                        "maxItemsOne": false
+                    },
+                    "saml_settings": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "attrmap": {
+                                    "maxItemsOne": false
+                                },
+                                "idp": {
+                                    "maxItemsOne": true
+                                },
+                                "sp": {
+                                    "maxItemsOne": true
+                                },
+                                "subject": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "servers": {
+                        "maxItemsOne": false
+                    },
+                    "service": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "access_rule": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "rule": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tunnel_internal_hosts": {
+                        "maxItemsOne": false
+                    },
+                    "wsfed_settings": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "attrmap": {
+                                    "maxItemsOne": false
+                                },
+                                "idp": {
+                                    "maxItemsOne": true
+                                },
+                                "sp": {
+                                    "maxItemsOne": true
+                                },
+                                "subject": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "akamai_eaa_ca_certificate": {
+                "current": "akamai:index/eaaCaCertificate:EaaCaCertificate",
+                "majorVersion": 13,
+                "fields": {
+                    "apps": {
+                        "maxItemsOne": false
+                    },
+                    "cert_idps": {
+                        "maxItemsOne": false
+                    },
+                    "client_cert_idps": {
+                        "maxItemsOne": false
+                    },
+                    "idps": {
+                        "maxItemsOne": false
+                    },
+                    "saml_cert_idps": {
+                        "maxItemsOne": false
+                    },
+                    "saml_custom_sign_cert_idps": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "akamai_eaa_connector": {
+                "current": "akamai:index/eaaConnector:EaaConnector",
+                "majorVersion": 13,
+                "fields": {
+                    "advanced_settings": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "network_info": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "akamai_eaa_custom_app_certificate": {
+                "current": "akamai:index/eaaCustomAppCertificate:EaaCustomAppCertificate",
+                "majorVersion": 13,
+                "fields": {
+                    "apps": {
+                        "maxItemsOne": false
+                    },
+                    "cert_idps": {
+                        "maxItemsOne": false
+                    },
+                    "client_cert_idps": {
+                        "maxItemsOne": false
+                    },
+                    "deploy_status": {
+                        "maxItemsOne": false
+                    },
+                    "idps": {
+                        "maxItemsOne": false
+                    },
+                    "saml_cert_idps": {
+                        "maxItemsOne": false
+                    },
+                    "saml_custom_sign_cert_idps": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "akamai_edge_hostname": {
                 "current": "akamai:index/edgeHostName:EdgeHostName",
                 "past": [
@@ -1019,7 +1310,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "status_update_email": {
                         "maxItemsOne": false
@@ -1031,11 +1322,11 @@
             },
             "akamai_edgekv": {
                 "current": "akamai:index/edgeKv:EdgeKv",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_edgekv_group_items": {
                 "current": "akamai:index/edgekvGroupItems:EdgekvGroupItems",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "timeouts": {
                         "maxItemsOne": true
@@ -1044,7 +1335,7 @@
             },
             "akamai_edgeworker": {
                 "current": "akamai:index/edgeWorker:EdgeWorker",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "timeouts": {
                         "maxItemsOne": true
@@ -1056,7 +1347,7 @@
             },
             "akamai_edgeworkers_activation": {
                 "current": "akamai:index/edgeWorkersActivation:EdgeWorkersActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "timeouts": {
                         "maxItemsOne": true
@@ -1072,7 +1363,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "assignment": {
                         "maxItemsOne": false,
@@ -1098,7 +1389,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "assignment": {
                         "maxItemsOne": false,
@@ -1124,7 +1415,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "default_load_object": {
                         "maxItemsOne": true,
@@ -1147,7 +1438,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "email_notification_list": {
                         "maxItemsOne": false
@@ -1163,7 +1454,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "assignment": {
                         "maxItemsOne": false,
@@ -1189,7 +1480,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "liveness_test": {
                         "maxItemsOne": false,
@@ -1238,7 +1529,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "resource_instance": {
                         "maxItemsOne": false,
@@ -1254,7 +1545,7 @@
             },
             "akamai_iam_api_client": {
                 "current": "akamai:index/iamApiClient:IamApiClient",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "api_access": {
                         "fields": {
@@ -1648,7 +1939,7 @@
             },
             "akamai_iam_blocked_user_properties": {
                 "current": "akamai:index/iamBlockedUserProperties:IamBlockedUserProperties",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "blocked_properties": {
                         "maxItemsOne": false
@@ -1657,11 +1948,11 @@
             },
             "akamai_iam_cidr_block": {
                 "current": "akamai:index/iamCidrBlock:IamCidrBlock",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_iam_group": {
                 "current": "akamai:index/iamGroup:IamGroup",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "sub_groups": {
                         "maxItemsOne": false
@@ -1670,11 +1961,11 @@
             },
             "akamai_iam_ip_allowlist": {
                 "current": "akamai:index/iamIpAllowlist:IamIpAllowlist",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_iam_role": {
                 "current": "akamai:index/iamRole:IamRole",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "granted_roles": {
                         "maxItemsOne": false
@@ -1683,7 +1974,7 @@
             },
             "akamai_iam_user": {
                 "current": "akamai:index/iamUser:IamUser",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "user_notifications": {
                         "maxItemsOne": true,
@@ -1702,19 +1993,31 @@
             },
             "akamai_imaging_policy_image": {
                 "current": "akamai:index/imagingPolicyImage:ImagingPolicyImage",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_imaging_policy_set": {
                 "current": "akamai:index/imagingPolicySet:ImagingPolicySet",
-                "majorVersion": 12
+                "majorVersion": 13,
+                "fields": {
+                    "environments": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "activations": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "akamai_imaging_policy_video": {
                 "current": "akamai:index/imagingPolicyVideo:ImagingPolicyVideo",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_mtlskeystore_client_certificate_akamai": {
                 "current": "akamai:index/mtlskeystoreClientCertificateAkamai:MtlskeystoreClientCertificateAkamai",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "notification_emails": {
                         "maxItemsOne": false
@@ -1729,7 +2032,7 @@
             },
             "akamai_mtlskeystore_client_certificate_third_party": {
                 "current": "akamai:index/mtlskeystoreClientCertificateThirdParty:MtlskeystoreClientCertificateThirdParty",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "notification_emails": {
                         "maxItemsOne": false
@@ -1738,11 +2041,11 @@
             },
             "akamai_mtlskeystore_client_certificate_upload": {
                 "current": "akamai:index/mtlskeystoreClientCertificateUpload:MtlskeystoreClientCertificateUpload",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_mtlstruststore_ca_set": {
                 "current": "akamai:index/mtlstruststoreCaSet:MtlstruststoreCaSet",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "certificates": {
                         "maxItemsOne": false
@@ -1751,11 +2054,11 @@
             },
             "akamai_mtlstruststore_ca_set_activation": {
                 "current": "akamai:index/mtlstruststoreCaSetActivation:MtlstruststoreCaSetActivation",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_networklist_activations": {
                 "current": "akamai:index/networkListActivations:NetworkListActivations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "notification_emails": {
                         "maxItemsOne": false
@@ -1764,11 +2067,11 @@
             },
             "akamai_networklist_description": {
                 "current": "akamai:index/networkListDescription:NetworkListDescription",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_networklist_network_list": {
                 "current": "akamai:index/networkList:NetworkList",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "list": {
                         "maxItemsOne": false
@@ -1777,7 +2080,7 @@
             },
             "akamai_networklist_subscription": {
                 "current": "akamai:index/networkListSubscription:NetworkListSubscription",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "network_list": {
                         "maxItemsOne": false
@@ -1796,7 +2099,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "hostnames": {
                         "maxItemsOne": false,
@@ -1878,7 +2181,7 @@
                         "majorVersion": 4
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "compliance_record": {
                         "maxItemsOne": true,
@@ -1912,11 +2215,11 @@
             },
             "akamai_property_bootstrap": {
                 "current": "akamai:index/propertyBootstrap:PropertyBootstrap",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_property_domainownership_domains": {
                 "current": "akamai:index/propertyDomainownershipDomains:PropertyDomainownershipDomains",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "domains": {
                         "maxItemsOne": false
@@ -1925,11 +2228,11 @@
             },
             "akamai_property_domainownership_late_validation": {
                 "current": "akamai:index/propertyDomainownershipLateValidation:PropertyDomainownershipLateValidation",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_property_domainownership_validation": {
                 "current": "akamai:index/propertyDomainownershipValidation:PropertyDomainownershipValidation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "domains": {
                         "maxItemsOne": false
@@ -1938,7 +2241,7 @@
             },
             "akamai_property_hostname_bucket": {
                 "current": "akamai:index/propertyHostnameBucket:PropertyHostnameBucket",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "notify_emails": {
                         "maxItemsOne": false
@@ -1947,11 +2250,11 @@
             },
             "akamai_property_include": {
                 "current": "akamai:index/propertyInclude:PropertyInclude",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_property_include_activation": {
                 "current": "akamai:index/propertyIncludeActivation:PropertyIncludeActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "compliance_record": {
                         "maxItemsOne": true,
@@ -1982,7 +2285,7 @@
             },
             "akamai_reportinggroups_group": {
                 "current": "akamai:index/reportinggroupsGroup:ReportinggroupsGroup",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "contract": {
                         "fields": {
@@ -1997,19 +2300,19 @@
         "datasources": {
             "akamai_apidefinitions_api": {
                 "current": "akamai:index/getApidefinitionsApi:getApidefinitionsApi",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apidefinitions_openapi": {
                 "current": "akamai:index/getApidefinitionsOpenapi:getApidefinitionsOpenapi",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apidefinitions_resource_operations": {
                 "current": "akamai:index/getApidefinitionsResourceOperations:getApidefinitionsResourceOperations",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_aap_selected_hostnames": {
                 "current": "akamai:index/getAppsecAapSelectedHostnames:getAppsecAapSelectedHostnames",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "evaluated_hosts": {
                         "maxItemsOne": false
@@ -2024,43 +2327,43 @@
             },
             "akamai_appsec_advanced_settings_ase_penalty_box": {
                 "current": "akamai:index/getAppsecAdvancedSettingsAsePenaltyBox:getAppsecAdvancedSettingsAsePenaltyBox",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_attack_payload_logging": {
                 "current": "akamai:index/getAppsecAdvancedSettingsAttackPayloadLogging:getAppsecAdvancedSettingsAttackPayloadLogging",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_evasive_path_match": {
                 "current": "akamai:index/getAppSecAdvancedSettingsEvasivePathMatch:getAppSecAdvancedSettingsEvasivePathMatch",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_ja4_fingerprint": {
                 "current": "akamai:index/getAppsecAdvancedSettingsJa4Fingerprint:getAppsecAdvancedSettingsJa4Fingerprint",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_logging": {
                 "current": "akamai:index/getAppSecAdvancedSettingsLogging:getAppSecAdvancedSettingsLogging",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_pii_learning": {
                 "current": "akamai:index/getAppsecAdvancedSettingsPiiLearning:getAppsecAdvancedSettingsPiiLearning",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_pragma_header": {
                 "current": "akamai:index/getAppSecAdvancedSettingsPragmaHeader:getAppSecAdvancedSettingsPragmaHeader",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_prefetch": {
                 "current": "akamai:index/getAppSecAdvancedSettingsPrefetch:getAppSecAdvancedSettingsPrefetch",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_request_body": {
                 "current": "akamai:index/getAppsecAdvancedSettingsRequestBody:getAppsecAdvancedSettingsRequestBody",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_advanced_settings_url_evasion_defense": {
                 "current": "akamai:index/getAppsecAdvancedSettingsUrlEvasionDefense:getAppsecAdvancedSettingsUrlEvasionDefense",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "bypass_lists": {
                         "maxItemsOne": false
@@ -2104,7 +2407,7 @@
             },
             "akamai_appsec_api_endpoints": {
                 "current": "akamai:index/getAppSecApiEndpoints:getAppSecApiEndpoints",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "id_list": {
                         "maxItemsOne": false
@@ -2113,24 +2416,147 @@
             },
             "akamai_appsec_api_request_constraints": {
                 "current": "akamai:index/getAppSecApiRequestConstraints:getAppSecApiRequestConstraints",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_attack_groups": {
                 "current": "akamai:index/getAppSecAttackGroups:getAppSecAttackGroups",
-                "majorVersion": 12
+                "majorVersion": 13
+            },
+            "akamai_appsec_behavioral_ddos_action": {
+                "current": "akamai:index/getAppsecBehavioralDdosAction:getAppsecBehavioralDdosAction",
+                "majorVersion": 13
+            },
+            "akamai_appsec_behavioral_ddos_actions": {
+                "current": "akamai:index/getAppsecBehavioralDdosActions:getAppsecBehavioralDdosActions",
+                "majorVersion": 13,
+                "fields": {
+                    "behavioral_ddos_actions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "akamai_appsec_behavioral_ddos_profile": {
+                "current": "akamai:index/getAppsecBehavioralDdosProfile:getAppsecBehavioralDdosProfile",
+                "majorVersion": 13,
+                "fields": {
+                    "bypass_conditions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "names": {
+                                    "maxItemsOne": false
+                                },
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "exceptions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "hosts": {
+                                    "maxItemsOne": false
+                                },
+                                "paths": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "hostnames": {
+                        "maxItemsOne": false
+                    },
+                    "sensitivity_overrides": {
+                        "maxItemsOne": false
+                    },
+                    "suspend": {
+                        "fields": {
+                            "hostnames": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "akamai_appsec_behavioral_ddos_profiles": {
+                "current": "akamai:index/getAppsecBehavioralDdosProfiles:getAppsecBehavioralDdosProfiles",
+                "majorVersion": 13,
+                "fields": {
+                    "behavioral_ddos_profiles": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "bypass_conditions": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "names": {
+                                                "maxItemsOne": false
+                                            },
+                                            "values": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "exceptions": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "hosts": {
+                                                "maxItemsOne": false
+                                            },
+                                            "paths": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "hostnames": {
+                                    "maxItemsOne": false
+                                },
+                                "sensitivity_overrides": {
+                                    "maxItemsOne": false
+                                },
+                                "suspend": {
+                                    "fields": {
+                                        "hostnames": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "akamai_appsec_bypass_network_lists": {
                 "current": "akamai:index/getAppSecBypassNetworkLists:getAppSecBypassNetworkLists",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "bypass_network_list": {
                         "maxItemsOne": false
                     }
                 }
             },
+            "akamai_appsec_clientside_protection_configuration": {
+                "current": "akamai:index/getAppsecClientsideProtectionConfiguration:getAppsecClientsideProtectionConfiguration",
+                "majorVersion": 13,
+                "fields": {
+                    "injection_criteria": {
+                        "fields": {
+                            "script_tag_attributes": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
             "akamai_appsec_configuration": {
                 "current": "akamai:index/getAppSecConfiguration:getAppSecConfiguration",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "host_names": {
                         "maxItemsOne": false
@@ -2139,27 +2565,27 @@
             },
             "akamai_appsec_configuration_version": {
                 "current": "akamai:index/getAppSecConfigurationVersion:getAppSecConfigurationVersion",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_contracts_groups": {
                 "current": "akamai:index/getAppSecContractsGroups:getAppSecContractsGroups",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_custom_deny": {
                 "current": "akamai:index/getAppSecCustomDeny:getAppSecCustomDeny",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_custom_rule_actions": {
                 "current": "akamai:index/getAppSecCustomRuleActions:getAppSecCustomRuleActions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_custom_rules": {
                 "current": "akamai:index/getAppSecCustomRules:getAppSecCustomRules",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_custom_rules_usage": {
                 "current": "akamai:index/getAppsecCustomRulesUsage:getAppsecCustomRulesUsage",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "rule_ids": {
                         "maxItemsOne": false
@@ -2178,27 +2604,27 @@
             },
             "akamai_appsec_eval": {
                 "current": "akamai:index/getAppSecEval:getAppSecEval",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval_groups": {
                 "current": "akamai:index/getAppSecEvalGroups:getAppSecEvalGroups",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval_penalty_box": {
                 "current": "akamai:index/getAppSecEvalPenaltyBox:getAppSecEvalPenaltyBox",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval_penalty_box_conditions": {
                 "current": "akamai:index/getAppsecEvalPenaltyBoxConditions:getAppsecEvalPenaltyBoxConditions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_eval_rules": {
                 "current": "akamai:index/getAppSecEvalRules:getAppSecEvalRules",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_export_configuration": {
                 "current": "akamai:index/getAppSecExportConfiguration:getAppSecExportConfiguration",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "search": {
                         "maxItemsOne": false
@@ -2207,7 +2633,7 @@
             },
             "akamai_appsec_failover_hostnames": {
                 "current": "akamai:index/getAppSecFailoverHostnames:getAppSecFailoverHostnames",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "hostnames": {
                         "maxItemsOne": false
@@ -2216,19 +2642,19 @@
             },
             "akamai_appsec_hostname_coverage": {
                 "current": "akamai:index/getAppSecHostnameCoverage:getAppSecHostnameCoverage",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_hostname_coverage_match_targets": {
                 "current": "akamai:index/getAppSecHostnameCoverageMatchTargets:getAppSecHostnameCoverageMatchTargets",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_hostname_coverage_overlapping": {
                 "current": "akamai:index/getAppSecHostnameCoverageOverlapping:getAppSecHostnameCoverageOverlapping",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_ip_geo": {
                 "current": "akamai:index/getAppSecIPGeo:getAppSecIPGeo",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "asn_controls": {
                         "maxItemsOne": false,
@@ -2267,31 +2693,31 @@
             },
             "akamai_appsec_malware_content_types": {
                 "current": "akamai:index/getAppSecMalwareContentTypes:getAppSecMalwareContentTypes",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_malware_policies": {
                 "current": "akamai:index/getAppSecMalwarePolicies:getAppSecMalwarePolicies",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_malware_policy_actions": {
                 "current": "akamai:index/getAppSecMalwarePolicyActions:getAppSecMalwarePolicyActions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_match_targets": {
                 "current": "akamai:index/getAppSecMatchTargets:getAppSecMatchTargets",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_penalty_box": {
                 "current": "akamai:index/getAppSecPenaltyBox:getAppSecPenaltyBox",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_penalty_box_conditions": {
                 "current": "akamai:index/getAppsecPenaltyBoxConditions:getAppsecPenaltyBoxConditions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rapid_rules": {
                 "current": "akamai:index/getAppsecRapidRules:getAppsecRapidRules",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "rapid_rules": {
                         "maxItemsOne": false
@@ -2300,35 +2726,72 @@
             },
             "akamai_appsec_rate_policies": {
                 "current": "akamai:index/getAppSecRatePolicies:getAppSecRatePolicies",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rate_policy_actions": {
                 "current": "akamai:index/getAppSecRatePolicyActions:getAppSecRatePolicyActions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_reputation_profile_actions": {
                 "current": "akamai:index/getAppSecReputationProfileActions:getAppSecReputationProfileActions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_reputation_profile_analysis": {
                 "current": "akamai:index/getAppSecReputationProfileAnalysis:getAppSecReputationProfileAnalysis",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_reputation_profiles": {
                 "current": "akamai:index/getAppSecReputationProfiles:getAppSecReputationProfiles",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rule_upgrade_details": {
                 "current": "akamai:index/getAppSecRuleUpgradeDetails:getAppSecRuleUpgradeDetails",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_rules": {
                 "current": "akamai:index/getAppSecRules:getAppSecRules",
-                "majorVersion": 12
+                "majorVersion": 13
+            },
+            "akamai_appsec_script_behavior_rule": {
+                "current": "akamai:index/getAppsecScriptBehaviorRule:getAppsecScriptBehaviorRule",
+                "majorVersion": 13,
+                "fields": {
+                    "activity_values": {
+                        "maxItemsOne": false
+                    },
+                    "page_values": {
+                        "maxItemsOne": false
+                    },
+                    "script_values": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "akamai_appsec_script_behavior_rules": {
+                "current": "akamai:index/getAppsecScriptBehaviorRules:getAppsecScriptBehaviorRules",
+                "majorVersion": 13,
+                "fields": {
+                    "rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "activity_values": {
+                                    "maxItemsOne": false
+                                },
+                                "page_values": {
+                                    "maxItemsOne": false
+                                },
+                                "script_values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "akamai_appsec_security_policy": {
                 "current": "akamai:index/getAppSecSecurityPolicy:getAppSecSecurityPolicy",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "security_policy_id_list": {
                         "maxItemsOne": false
@@ -2337,11 +2800,11 @@
             },
             "akamai_appsec_security_policy_protections": {
                 "current": "akamai:index/getAppSecSecurityPolicyProtections:getAppSecSecurityPolicyProtections",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_selectable_hostnames": {
                 "current": "akamai:index/getAppSecSelectableHostnames:getAppSecSelectableHostnames",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "hostnames": {
                         "maxItemsOne": false
@@ -2350,27 +2813,27 @@
             },
             "akamai_appsec_siem_definitions": {
                 "current": "akamai:index/getAppSecSiemDefinitions:getAppSecSiemDefinitions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_siem_settings": {
                 "current": "akamai:index/getAppSecSiemSettings:getAppSecSiemSettings",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_slow_post": {
                 "current": "akamai:index/getAppSecSlowPost:getAppSecSlowPost",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_threat_intel": {
                 "current": "akamai:index/getAppSecThreatIntel:getAppSecThreatIntel",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_tuning_recommendations": {
                 "current": "akamai:index/getAppSecTuningRecommendations:getAppSecTuningRecommendations",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_url_protection_policies": {
                 "current": "akamai:index/getAppsecUrlProtectionPolicies:getAppsecUrlProtectionPolicies",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "url_protection_policies": {
                         "maxItemsOne": false,
@@ -2433,7 +2896,7 @@
             },
             "akamai_appsec_url_protection_policies_actions": {
                 "current": "akamai:index/getAppsecUrlProtectionPoliciesActions:getAppsecUrlProtectionPoliciesActions",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "url_protection_policies_actions": {
                         "maxItemsOne": false
@@ -2442,7 +2905,7 @@
             },
             "akamai_appsec_url_protection_policy": {
                 "current": "akamai:index/getAppsecUrlProtectionPolicy:getAppsecUrlProtectionPolicy",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "api_definitions": {
                         "maxItemsOne": false,
@@ -2498,15 +2961,15 @@
             },
             "akamai_appsec_url_protection_policy_actions": {
                 "current": "akamai:index/getAppsecUrlProtectionPolicyActions:getAppsecUrlProtectionPolicyActions",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_version_notes": {
                 "current": "akamai:index/getAppSecVersionNotes:getAppSecVersionNotes",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_waf_ai_rules": {
                 "current": "akamai:index/getAppsecWafAiRules:getAppsecWafAiRules",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "ai_rules": {
                         "maxItemsOne": false
@@ -2515,11 +2978,11 @@
             },
             "akamai_appsec_waf_mode": {
                 "current": "akamai:index/getAppSecWafMode:getAppSecWafMode",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_appsec_waf_ruleset": {
                 "current": "akamai:index/getAppsecWafRuleset:getAppsecWafRuleset",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "attack_groups": {
                         "maxItemsOne": false
@@ -2531,19 +2994,19 @@
             },
             "akamai_apr_general_settings": {
                 "current": "akamai:index/getAprGeneralSettings:getAprGeneralSettings",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apr_protected_operations": {
                 "current": "akamai:index/getAprProtectedOperations:getAprProtectedOperations",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apr_user_allow_list": {
                 "current": "akamai:index/getAprUserAllowList:getAprUserAllowList",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_apr_user_risk_response_strategy": {
                 "current": "akamai:index/getAprUserRiskResponseStrategy:getAprUserRiskResponseStrategy",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_authorities_set": {
                 "current": "akamai:index/getAuthoritiesSet:getAuthoritiesSet",
@@ -2554,7 +3017,7 @@
                         "majorVersion": 6
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "authorities": {
                         "maxItemsOne": false
@@ -2563,79 +3026,79 @@
             },
             "akamai_botman_akamai_bot_category": {
                 "current": "akamai:index/getBotmanAkamaiBotCategory:getBotmanAkamaiBotCategory",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_akamai_bot_category_action": {
                 "current": "akamai:index/getBotmanAkamaiBotCategoryAction:getBotmanAkamaiBotCategoryAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_akamai_defined_bot": {
                 "current": "akamai:index/getBotmanAkamaiDefinedBot:getBotmanAkamaiDefinedBot",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_analytics_cookie": {
                 "current": "akamai:index/getBotmanBotAnalyticsCookie:getBotmanBotAnalyticsCookie",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_analytics_cookie_values": {
                 "current": "akamai:index/getBotmanBotAnalyticsCookieValues:getBotmanBotAnalyticsCookieValues",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_analytics_settings": {
                 "current": "akamai:index/getBotmanBotAnalyticsSettings:getBotmanBotAnalyticsSettings",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_analytics_settings_values": {
                 "current": "akamai:index/getBotmanBotAnalyticsSettingsValues:getBotmanBotAnalyticsSettingsValues",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_category_exception": {
                 "current": "akamai:index/getBotmanBotCategoryException:getBotmanBotCategoryException",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_detection": {
                 "current": "akamai:index/getBotmanBotDetection:getBotmanBotDetection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_detection_action": {
                 "current": "akamai:index/getBotmanBotDetectionAction:getBotmanBotDetectionAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_endpoint_coverage_report": {
                 "current": "akamai:index/getBotmanBotEndpointCoverageReport:getBotmanBotEndpointCoverageReport",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_bot_management_settings": {
                 "current": "akamai:index/getBotmanBotManagementSettings:getBotmanBotManagementSettings",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_challenge_action": {
                 "current": "akamai:index/getBotmanChallengeAction:getBotmanChallengeAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_challenge_injection_rules": {
                 "current": "akamai:index/getBotmanChallengeInjectionRules:getBotmanChallengeInjectionRules",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_client_side_security": {
                 "current": "akamai:index/getBotmanClientSideSecurity:getBotmanClientSideSecurity",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_conditional_action": {
                 "current": "akamai:index/getBotmanConditionalAction:getBotmanConditionalAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_content_protection_javascript_injection_rule": {
                 "current": "akamai:index/getBotmanContentProtectionJavascriptInjectionRule:getBotmanContentProtectionJavascriptInjectionRule",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_content_protection_rule": {
                 "current": "akamai:index/getBotmanContentProtectionRule:getBotmanContentProtectionRule",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_content_protection_rule_sequence": {
                 "current": "akamai:index/getBotmanContentProtectionRuleSequence:getBotmanContentProtectionRuleSequence",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "content_protection_rule_ids": {
                         "maxItemsOne": false
@@ -2644,15 +3107,15 @@
             },
             "akamai_botman_custom_bot_category": {
                 "current": "akamai:index/getBotmanCustomBotCategory:getBotmanCustomBotCategory",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_bot_category_action": {
                 "current": "akamai:index/getBotmanCustomBotCategoryAction:getBotmanCustomBotCategoryAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_bot_category_item_sequence": {
                 "current": "akamai:index/getBotmanCustomBotCategoryItemSequence:getBotmanCustomBotCategoryItemSequence",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "bot_ids": {
                         "maxItemsOne": false
@@ -2661,7 +3124,7 @@
             },
             "akamai_botman_custom_bot_category_sequence": {
                 "current": "akamai:index/getBotmanCustomBotCategorySequence:getBotmanCustomBotCategorySequence",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "category_ids": {
                         "maxItemsOne": false
@@ -2670,11 +3133,11 @@
             },
             "akamai_botman_custom_client": {
                 "current": "akamai:index/getBotmanCustomClient:getBotmanCustomClient",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_client_sequence": {
                 "current": "akamai:index/getBotmanCustomClientSequence:getBotmanCustomClientSequence",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "custom_client_ids": {
                         "maxItemsOne": false
@@ -2683,43 +3146,43 @@
             },
             "akamai_botman_custom_code": {
                 "current": "akamai:index/getBotmanCustomCode:getBotmanCustomCode",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_defined_bot": {
                 "current": "akamai:index/getBotmanCustomDefinedBot:getBotmanCustomDefinedBot",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_custom_deny_action": {
                 "current": "akamai:index/getBotmanCustomDenyAction:getBotmanCustomDenyAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_javascript_injection": {
                 "current": "akamai:index/getBotmanJavascriptInjection:getBotmanJavascriptInjection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_recategorized_akamai_defined_bot": {
                 "current": "akamai:index/getBotmanRecategorizedAkamaiDefinedBot:getBotmanRecategorizedAkamaiDefinedBot",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_response_action": {
                 "current": "akamai:index/getBotmanResponseAction:getBotmanResponseAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_serve_alternate_action": {
                 "current": "akamai:index/getBotmanServeAlternateAction:getBotmanServeAlternateAction",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_transactional_endpoint": {
                 "current": "akamai:index/getBotmanTransactionalEndpoint:getBotmanTransactionalEndpoint",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_botman_transactional_endpoint_protection": {
                 "current": "akamai:index/getBotmanTransactionalEndpointProtection:getBotmanTransactionalEndpointProtection",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_clientlist_list": {
                 "current": "akamai:index/getClientlistList:getClientlistList",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "list": {
                         "fields": {
@@ -2745,7 +3208,7 @@
             },
             "akamai_clientlist_lists": {
                 "current": "akamai:index/getClientlistLists:getClientlistLists",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "list_ids": {
                         "maxItemsOne": false
@@ -2767,7 +3230,7 @@
             },
             "akamai_cloudaccess_key": {
                 "current": "akamai:index/getCloudaccessKey:getCloudaccessKey",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "groups": {
                         "maxItemsOne": false,
@@ -2783,16 +3246,35 @@
             },
             "akamai_cloudaccess_key_properties": {
                 "current": "akamai:index/getCloudaccessKeyProperties:getCloudaccessKeyProperties",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "properties": {
                         "maxItemsOne": false
                     }
                 }
             },
+            "akamai_cloudaccess_key_version_associations": {
+                "current": "akamai:index/getCloudaccessKeyVersionAssociations:getCloudaccessKeyVersionAssociations",
+                "majorVersion": 13,
+                "fields": {
+                    "associations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "environments": {
+                                    "maxItemsOne": false
+                                },
+                                "properties": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "akamai_cloudaccess_key_versions": {
                 "current": "akamai:index/getCloudaccessKeyVersions:getCloudaccessKeyVersions",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "access_key_versions": {
                         "maxItemsOne": false
@@ -2801,7 +3283,7 @@
             },
             "akamai_cloudaccess_keys": {
                 "current": "akamai:index/getCloudaccessKeys:getCloudaccessKeys",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "access_keys": {
                         "maxItemsOne": false,
@@ -2824,20 +3306,32 @@
             },
             "akamai_cloudcertificates_activation_status": {
                 "current": "akamai:index/getCloudcertificatesActivationStatus:getCloudcertificatesActivationStatus",
-                "majorVersion": 12
+                "majorVersion": 13,
+                "fields": {
+                    "errors": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "akamai_cloudcertificates_activations": {
                 "current": "akamai:index/getCloudcertificatesActivations:getCloudcertificatesActivations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "activations": {
-                        "maxItemsOne": false
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "errors": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
             "akamai_cloudcertificates_activity": {
                 "current": "akamai:index/getCloudcertificatesActivity:getCloudcertificatesActivity",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "activities": {
                         "maxItemsOne": false
@@ -2846,7 +3340,7 @@
             },
             "akamai_cloudcertificates_archived_generations": {
                 "current": "akamai:index/getCloudcertificatesArchivedGenerations:getCloudcertificatesArchivedGenerations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "generations": {
                         "maxItemsOne": false
@@ -2855,7 +3349,7 @@
             },
             "akamai_cloudcertificates_bindings": {
                 "current": "akamai:index/getCloudcertificatesBindings:getCloudcertificatesBindings",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "bindings": {
                         "maxItemsOne": false,
@@ -2871,11 +3365,11 @@
             },
             "akamai_cloudcertificates_generation": {
                 "current": "akamai:index/getCloudcertificatesGeneration:getCloudcertificatesGeneration",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_cloudcertificates_lineage": {
                 "current": "akamai:index/getCloudcertificatesLineage:getCloudcertificatesLineage",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "sans": {
                         "maxItemsOne": false
@@ -2884,7 +3378,7 @@
             },
             "akamai_cloudcertificates_lineages": {
                 "current": "akamai:index/getCloudcertificatesLineages:getCloudcertificatesLineages",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "generation_status": {
                         "maxItemsOne": false
@@ -2906,7 +3400,7 @@
             },
             "akamai_cloudlets_api_prioritization_match_rule": {
                 "current": "akamai:index/getCloudletsApiPrioritizationMatchRule:getCloudletsApiPrioritizationMatchRule",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "match_rules": {
                         "maxItemsOne": false,
@@ -2946,7 +3440,7 @@
             },
             "akamai_cloudlets_application_load_balancer": {
                 "current": "akamai:index/getCloudletsApplicationLoadBalancer:getCloudletsApplicationLoadBalancer",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "data_centers": {
                         "maxItemsOne": false,
@@ -2965,7 +3459,7 @@
             },
             "akamai_cloudlets_application_load_balancer_match_rule": {
                 "current": "akamai:index/getCloudletsApplicationLoadBalancerMatchRule:getCloudletsApplicationLoadBalancerMatchRule",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "match_rules": {
                         "maxItemsOne": false,
@@ -3008,7 +3502,7 @@
             },
             "akamai_cloudlets_audience_segmentation_match_rule": {
                 "current": "akamai:index/getCloudletsAudienceSegmentationMatchRule:getCloudletsAudienceSegmentationMatchRule",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "match_rules": {
                         "maxItemsOne": false,
@@ -3051,7 +3545,7 @@
             },
             "akamai_cloudlets_edge_redirector_match_rule": {
                 "current": "akamai:index/getCloudletsEdgeRedirectorMatchRule:getCloudletsEdgeRedirectorMatchRule",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "match_rules": {
                         "maxItemsOne": false,
@@ -3091,7 +3585,7 @@
             },
             "akamai_cloudlets_forward_rewrite_match_rule": {
                 "current": "akamai:index/getCloudletsForwardRewriteMatchRule:getCloudletsForwardRewriteMatchRule",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "match_rules": {
                         "maxItemsOne": false,
@@ -3134,7 +3628,7 @@
             },
             "akamai_cloudlets_phased_release_match_rule": {
                 "current": "akamai:index/getCloudletsPhasedReleaseMatchRule:getCloudletsPhasedReleaseMatchRule",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "match_rules": {
                         "maxItemsOne": false,
@@ -3177,7 +3671,7 @@
             },
             "akamai_cloudlets_policy": {
                 "current": "akamai:index/getCloudletsPolicy:getCloudletsPolicy",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "activations": {
                         "maxItemsOne": false,
@@ -3196,7 +3690,7 @@
             },
             "akamai_cloudlets_policy_activation": {
                 "current": "akamai:index/getCloudletsPolicyActivation:getCloudletsPolicyActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "associated_properties": {
                         "maxItemsOne": false
@@ -3205,7 +3699,7 @@
             },
             "akamai_cloudlets_request_control_match_rule": {
                 "current": "akamai:index/getCloudletsRequestControlMatchRule:getCloudletsRequestControlMatchRule",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "match_rules": {
                         "maxItemsOne": false,
@@ -3245,11 +3739,11 @@
             },
             "akamai_cloudlets_shared_policy": {
                 "current": "akamai:index/getCloudletsSharedPolicy:getCloudletsSharedPolicy",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_cloudlets_visitor_prioritization_match_rule": {
                 "current": "akamai:index/getCloudletsVisitorPrioritizationMatchRule:getCloudletsVisitorPrioritizationMatchRule",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "match_rules": {
                         "maxItemsOne": false,
@@ -3289,7 +3783,7 @@
             },
             "akamai_cloudwrapper_capacities": {
                 "current": "akamai:index/getCloudwrapperCapacities:getCloudwrapperCapacities",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "capacities": {
                         "maxItemsOne": false
@@ -3301,7 +3795,7 @@
             },
             "akamai_cloudwrapper_configuration": {
                 "current": "akamai:index/getCloudwrapperConfiguration:getCloudwrapperConfiguration",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "locations": {
                         "maxItemsOne": false
@@ -3343,7 +3837,7 @@
             },
             "akamai_cloudwrapper_configurations": {
                 "current": "akamai:index/getCloudwrapperConfigurations:getCloudwrapperConfigurations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "configurations": {
                         "maxItemsOne": false,
@@ -3392,11 +3886,11 @@
             },
             "akamai_cloudwrapper_location": {
                 "current": "akamai:index/getCloudwrapperLocation:getCloudwrapperLocation",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_cloudwrapper_locations": {
                 "current": "akamai:index/getCloudwrapperLocations:getCloudwrapperLocations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "locations": {
                         "maxItemsOne": false,
@@ -3412,7 +3906,7 @@
             },
             "akamai_cloudwrapper_properties": {
                 "current": "akamai:index/getCloudwrapperProperties:getCloudwrapperProperties",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "contract_ids": {
                         "maxItemsOne": false
@@ -3424,11 +3918,11 @@
             },
             "akamai_contract": {
                 "current": "akamai:index/getContract:getContract",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_contracts": {
                 "current": "akamai:index/getContracts:getContracts",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "contracts": {
                         "maxItemsOne": false
@@ -3444,7 +3938,7 @@
                         "majorVersion": 6
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "product_ids": {
                         "maxItemsOne": false
@@ -3453,7 +3947,7 @@
             },
             "akamai_cp_codes": {
                 "current": "akamai:index/getCpCodes:getCpCodes",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "cp_codes": {
                         "maxItemsOne": false,
@@ -3469,15 +3963,15 @@
             },
             "akamai_cps_csr": {
                 "current": "akamai:index/getCpsCsr:getCpsCsr",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_cps_deployments": {
                 "current": "akamai:index/getCpsDeployments:getCpsDeployments",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_cps_enrollment": {
                 "current": "akamai:index/getCPSEnrollment:getCPSEnrollment",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "admin_contact": {
                         "maxItemsOne": false
@@ -3529,7 +4023,7 @@
             },
             "akamai_cps_enrollments": {
                 "current": "akamai:index/getCPSEnrollments:getCPSEnrollments",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "enrollments": {
                         "maxItemsOne": false,
@@ -3582,11 +4076,11 @@
             },
             "akamai_cps_warnings": {
                 "current": "akamai:index/getCpsWarnings:getCpsWarnings",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_datastream_activation_history": {
                 "current": "akamai:index/getDatastreamActivationHistory:getDatastreamActivationHistory",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "activations": {
                         "maxItemsOne": false
@@ -3595,7 +4089,7 @@
             },
             "akamai_datastream_answerx_service_ids": {
                 "current": "akamai:index/getDatastreamAnswerxServiceIds:getDatastreamAnswerxServiceIds",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "service_ids": {
                         "maxItemsOne": false
@@ -3604,7 +4098,7 @@
             },
             "akamai_datastream_appsec_configs": {
                 "current": "akamai:index/getDatastreamAppsecConfigs:getDatastreamAppsecConfigs",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "app_sec_configs": {
                         "maxItemsOne": false
@@ -3613,7 +4107,7 @@
             },
             "akamai_datastream_dataset_fields": {
                 "current": "akamai:index/getDatastreamDatasetFields:getDatastreamDatasetFields",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "dataset_fields": {
                         "maxItemsOne": false
@@ -3622,7 +4116,7 @@
             },
             "akamai_datastreams": {
                 "current": "akamai:index/getDatastreams:getDatastreams",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "streams_details": {
                         "maxItemsOne": false,
@@ -3631,10 +4125,23 @@
                                 "app_sec_configs": {
                                     "maxItemsOne": false
                                 },
+                                "environments": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "hostname_list": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
                                 "properties": {
                                     "maxItemsOne": false
                                 },
                                 "service_ids": {
+                                    "maxItemsOne": false
+                                },
+                                "zones": {
                                     "maxItemsOne": false
                                 }
                             }
@@ -3651,55 +4158,141 @@
                         "majorVersion": 6
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "rdata": {
                         "maxItemsOne": false
                     }
                 }
             },
+            "akamai_eaa_app_categories": {
+                "current": "akamai:index/getEaaAppCategories:getEaaAppCategories",
+                "majorVersion": 13,
+                "fields": {
+                    "appcategories": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "akamai_eaa_applications": {
+                "current": "akamai:index/getEaaApplications:getEaaApplications",
+                "majorVersion": 13,
+                "fields": {
+                    "apps": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "akamai_eaa_connectors": {
+                "current": "akamai:index/getEaaConnectors:getEaaConnectors",
+                "majorVersion": 13,
+                "fields": {
+                    "connectors": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "akamai_eaa_idps": {
+                "current": "akamai:index/getEaaIdps:getEaaIdps",
+                "majorVersion": 13,
+                "fields": {
+                    "idps": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "directories": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "groups": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "akamai_eaa_pops": {
+                "current": "akamai:index/getEaaPops:getEaaPops",
+                "majorVersion": 13,
+                "fields": {
+                    "pops": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "pop_category": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "akamai_eaa_tls_cipher_suites": {
+                "current": "akamai:index/getEaaTlsCipherSuites:getEaaTlsCipherSuites",
+                "majorVersion": 13,
+                "fields": {
+                    "cipher_suite_names": {
+                        "maxItemsOne": false
+                    },
+                    "cipher_suites": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "akamai_edge_hostname": {
                 "current": "akamai:index/getEdgeHostname:getEdgeHostname",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "edge_hostname": {
                         "fields": {
+                            "delivery_policy": {
+                                "fields": {
+                                    "policy_attributes": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
                             "use_cases": {
                                 "maxItemsOne": false
                             }
                         }
-                    },
-                    "options": {
-                        "maxItemsOne": false
                     }
                 }
             },
             "akamai_edge_hostnames": {
                 "current": "akamai:index/getEdgeHostnames:getEdgeHostnames",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "edge_hostnames": {
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
+                                "delivery_policy": {
+                                    "fields": {
+                                        "policy_attributes": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
                                 "use_cases": {
                                     "maxItemsOne": false
                                 }
                             }
                         }
-                    },
-                    "options": {
-                        "maxItemsOne": false
                     }
                 }
             },
             "akamai_edgekv_group_items": {
                 "current": "akamai:index/getEdgekvGroupItems:getEdgekvGroupItems",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_edgekv_groups": {
                 "current": "akamai:index/getEdgekvGroups:getEdgekvGroups",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "groups": {
                         "maxItemsOne": false
@@ -3708,7 +4301,7 @@
             },
             "akamai_edgeworker": {
                 "current": "akamai:index/getEdgeWorker:getEdgeWorker",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "warnings": {
                         "maxItemsOne": false
@@ -3717,23 +4310,41 @@
             },
             "akamai_edgeworker_activation": {
                 "current": "akamai:index/getEdgeWorkerActivation:getEdgeWorkerActivation",
-                "majorVersion": 12
+                "majorVersion": 13
+            },
+            "akamai_edgeworkers_environment_edgeworker_locations": {
+                "current": "akamai:index/getEdgeworkersEnvironmentEdgeworkerLocations:getEdgeworkersEnvironmentEdgeworkerLocations",
+                "majorVersion": 13,
+                "fields": {
+                    "locations": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "akamai_edgeworkers_environments": {
+                "current": "akamai:index/getEdgeworkersEnvironments:getEdgeworkersEnvironments",
+                "majorVersion": 13,
+                "fields": {
+                    "environments": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "akamai_edgeworkers_property_rules": {
                 "current": "akamai:index/getEdgeWorkersPropertyRules:getEdgeWorkersPropertyRules",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_edgeworkers_resource_tier": {
                 "current": "akamai:index/getEdgeWorkersResourceTier:getEdgeWorkersResourceTier",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_group": {
                 "current": "akamai:index/getGroup:getGroup",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_groups": {
                 "current": "akamai:index/getGroups:getGroups",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "groups": {
                         "maxItemsOne": false,
@@ -3749,7 +4360,7 @@
             },
             "akamai_gtm_asmap": {
                 "current": "akamai:index/getGtmAsmap:getGtmAsmap",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "assignments": {
                         "maxItemsOne": false,
@@ -3768,7 +4379,7 @@
             },
             "akamai_gtm_cidrmap": {
                 "current": "akamai:index/getGtmCidrmap:getGtmCidrmap",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "assignments": {
                         "maxItemsOne": false,
@@ -3787,7 +4398,7 @@
             },
             "akamai_gtm_datacenter": {
                 "current": "akamai:index/getGtmDatacenter:getGtmDatacenter",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "default_load_object": {
                         "maxItemsOne": false,
@@ -3806,7 +4417,7 @@
             },
             "akamai_gtm_datacenters": {
                 "current": "akamai:index/getGtmDatacenters:getGtmDatacenters",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "datacenters": {
                         "maxItemsOne": false,
@@ -3839,11 +4450,11 @@
                         "majorVersion": 6
                     }
                 ],
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_gtm_domain": {
                 "current": "akamai:index/getGtmDomain:getGtmDomain",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "as_maps": {
                         "maxItemsOne": false,
@@ -4005,7 +4616,7 @@
             },
             "akamai_gtm_domains": {
                 "current": "akamai:index/getGtmDomains:getGtmDomains",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "domains": {
                         "maxItemsOne": false,
@@ -4021,7 +4632,7 @@
             },
             "akamai_gtm_geomap": {
                 "current": "akamai:index/getGtmGeomap:getGtmGeomap",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "assignments": {
                         "maxItemsOne": false,
@@ -4040,7 +4651,7 @@
             },
             "akamai_gtm_geomaps": {
                 "current": "akamai:index/getGtmGeomaps:getGtmGeomaps",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "geo_maps": {
                         "maxItemsOne": false,
@@ -4066,7 +4677,7 @@
             },
             "akamai_gtm_resource": {
                 "current": "akamai:index/getGtmResource:getGtmResource",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "links": {
                         "maxItemsOne": false
@@ -4085,7 +4696,7 @@
             },
             "akamai_gtm_resources": {
                 "current": "akamai:index/getGtmResources:getGtmResources",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "resources": {
                         "maxItemsOne": false,
@@ -4111,7 +4722,7 @@
             },
             "akamai_iam_account_switch_keys": {
                 "current": "akamai:index/getIamAccountSwitchKeys:getIamAccountSwitchKeys",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "account_switch_keys": {
                         "maxItemsOne": false
@@ -4120,7 +4731,7 @@
             },
             "akamai_iam_allowed_apis": {
                 "current": "akamai:index/getIamAllowedApis:getIamAllowedApis",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "allowed_apis": {
                         "maxItemsOne": false,
@@ -4136,7 +4747,7 @@
             },
             "akamai_iam_api_client": {
                 "current": "akamai:index/getIamApiClient:getIamApiClient",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "api_access": {
                         "fields": {
@@ -4533,7 +5144,7 @@
             },
             "akamai_iam_api_clients": {
                 "current": "akamai:index/getIamApiClients:getIamApiClients",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "api_clients": {
                         "maxItemsOne": false,
@@ -4552,7 +5163,7 @@
             },
             "akamai_iam_blocked_properties": {
                 "current": "akamai:index/getIamBlockedProperties:getIamBlockedProperties",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "blocked_properties": {
                         "maxItemsOne": false
@@ -4561,11 +5172,11 @@
             },
             "akamai_iam_cidr_block": {
                 "current": "akamai:index/getIamCidrBlock:getIamCidrBlock",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_iam_cidr_blocks": {
                 "current": "akamai:index/getIamCidrBlocks:getIamCidrBlocks",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "cidr_blocks": {
                         "maxItemsOne": false
@@ -4574,7 +5185,7 @@
             },
             "akamai_iam_contact_types": {
                 "current": "akamai:index/getIamContactTypes:getIamContactTypes",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "contact_types": {
                         "maxItemsOne": false
@@ -4583,7 +5194,7 @@
             },
             "akamai_iam_countries": {
                 "current": "akamai:index/getIamCountries:getIamCountries",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "countries": {
                         "maxItemsOne": false
@@ -4592,7 +5203,7 @@
             },
             "akamai_iam_grantable_roles": {
                 "current": "akamai:index/getIamGrantableRoles:getIamGrantableRoles",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "grantable_roles": {
                         "maxItemsOne": false
@@ -4601,11 +5212,11 @@
             },
             "akamai_iam_password_policy": {
                 "current": "akamai:index/getIamPasswordPolicy:getIamPasswordPolicy",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_iam_property_users": {
                 "current": "akamai:index/getIamPropertyUsers:getIamPropertyUsers",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "users": {
                         "maxItemsOne": false
@@ -4614,7 +5225,7 @@
             },
             "akamai_iam_role": {
                 "current": "akamai:index/getIamRole:getIamRole",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "granted_roles": {
                         "maxItemsOne": false
@@ -4626,7 +5237,7 @@
             },
             "akamai_iam_roles": {
                 "current": "akamai:index/getIamRoles:getIamRoles",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "roles": {
                         "maxItemsOne": false
@@ -4635,7 +5246,7 @@
             },
             "akamai_iam_states": {
                 "current": "akamai:index/getIamStates:getIamStates",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "states": {
                         "maxItemsOne": false
@@ -4644,7 +5255,7 @@
             },
             "akamai_iam_supported_langs": {
                 "current": "akamai:index/getIamSupportedLangs:getIamSupportedLangs",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "languages": {
                         "maxItemsOne": false
@@ -4653,11 +5264,11 @@
             },
             "akamai_iam_timeout_policies": {
                 "current": "akamai:index/getIamTimeoutPolicies:getIamTimeoutPolicies",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_iam_timezones": {
                 "current": "akamai:index/getIamTimezones:getIamTimezones",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "timezones": {
                         "maxItemsOne": false
@@ -4666,7 +5277,7 @@
             },
             "akamai_iam_users_affected_by_moving_group": {
                 "current": "akamai:index/getIamUsersAffectedByMovingGroup:getIamUsersAffectedByMovingGroup",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "users": {
                         "maxItemsOne": false
@@ -4675,7 +5286,7 @@
             },
             "akamai_imaging_policy_image": {
                 "current": "akamai:index/getImagingPolicyImage:getImagingPolicyImage",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "policy": {
                         "maxItemsOne": true,
@@ -37645,7 +38256,7 @@
             },
             "akamai_imaging_policy_video": {
                 "current": "akamai:index/getImagingPolicyVideo:getImagingPolicyVideo",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "policy": {
                         "maxItemsOne": true,
@@ -37684,7 +38295,7 @@
             },
             "akamai_mtlskeystore_account_ca_certificates": {
                 "current": "akamai:index/getMtlskeystoreAccountCaCertificates:getMtlskeystoreAccountCaCertificates",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "certificates": {
                         "maxItemsOne": false
@@ -37696,10 +38307,20 @@
             },
             "akamai_mtlskeystore_client_certificate": {
                 "current": "akamai:index/getMtlskeystoreClientCertificate:getMtlskeystoreClientCertificate",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "current": {
                         "fields": {
+                            "associations": {
+                                "fields": {
+                                    "environments": {
+                                        "maxItemsOne": false
+                                    },
+                                    "properties": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
                             "properties": {
                                 "maxItemsOne": false
                             },
@@ -37720,6 +38341,16 @@
                     },
                     "previous": {
                         "fields": {
+                            "associations": {
+                                "fields": {
+                                    "environments": {
+                                        "maxItemsOne": false
+                                    },
+                                    "properties": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
                             "properties": {
                                 "maxItemsOne": false
                             },
@@ -37739,6 +38370,16 @@
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
+                                "associations": {
+                                    "fields": {
+                                        "environments": {
+                                            "maxItemsOne": false
+                                        },
+                                        "properties": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
                                 "properties": {
                                     "maxItemsOne": false
                                 },
@@ -37759,13 +38400,16 @@
             },
             "akamai_mtlskeystore_client_certificates": {
                 "current": "akamai:index/getMtlskeystoreClientCertificates:getMtlskeystoreClientCertificates",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "certificates": {
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
                                 "notification_emails": {
+                                    "maxItemsOne": false
+                                },
+                                "versions": {
                                     "maxItemsOne": false
                                 }
                             }
@@ -37775,7 +38419,7 @@
             },
             "akamai_mtlstruststore_ca_set": {
                 "current": "akamai:index/getMtlstruststoreCaSet:getMtlstruststoreCaSet",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "certificates": {
                         "maxItemsOne": false
@@ -37784,11 +38428,11 @@
             },
             "akamai_mtlstruststore_ca_set_activation": {
                 "current": "akamai:index/getMtlstruststoreCaSetActivation:getMtlstruststoreCaSetActivation",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_mtlstruststore_ca_set_activations": {
                 "current": "akamai:index/getMtlstruststoreCaSetActivations:getMtlstruststoreCaSetActivations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "activations": {
                         "maxItemsOne": false
@@ -37797,7 +38441,7 @@
             },
             "akamai_mtlstruststore_ca_set_activities": {
                 "current": "akamai:index/getMtlstruststoreCaSetActivities:getMtlstruststoreCaSetActivities",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "activities": {
                         "maxItemsOne": false
@@ -37806,7 +38450,7 @@
             },
             "akamai_mtlstruststore_ca_set_associations": {
                 "current": "akamai:index/getMtlstruststoreCaSetAssociations:getMtlstruststoreCaSetAssociations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "enrollments": {
                         "maxItemsOne": false,
@@ -37835,7 +38479,7 @@
             },
             "akamai_mtlstruststore_ca_set_certificates": {
                 "current": "akamai:index/getMtlstruststoreCaSetCertificates:getMtlstruststoreCaSetCertificates",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "certificates": {
                         "maxItemsOne": false
@@ -37844,7 +38488,7 @@
             },
             "akamai_mtlstruststore_ca_set_versions": {
                 "current": "akamai:index/getMtlstruststoreCaSetVersions:getMtlstruststoreCaSetVersions",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "ca_set_version_statuses": {
                         "maxItemsOne": false
@@ -37863,7 +38507,7 @@
             },
             "akamai_mtlstruststore_ca_sets": {
                 "current": "akamai:index/getMtlstruststoreCaSets:getMtlstruststoreCaSets",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "ca_set_statuses": {
                         "maxItemsOne": false
@@ -37875,7 +38519,7 @@
             },
             "akamai_networklist_network_lists": {
                 "current": "akamai:index/getNetworkLists:getNetworkLists",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "list": {
                         "maxItemsOne": false
@@ -37884,7 +38528,7 @@
             },
             "akamai_properties": {
                 "current": "akamai:index/getProperties:getProperties",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "properties": {
                         "maxItemsOne": false
@@ -37893,7 +38537,7 @@
             },
             "akamai_properties_search": {
                 "current": "akamai:index/getPropertiesSearch:getPropertiesSearch",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "properties": {
                         "maxItemsOne": false
@@ -37909,11 +38553,11 @@
                         "majorVersion": 6
                     }
                 ],
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_property_account_hostnames": {
                 "current": "akamai:index/getPropertyAccountHostnames:getPropertyAccountHostnames",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "available_sort": {
                         "maxItemsOne": false
@@ -37932,7 +38576,7 @@
                         "majorVersion": 6
                     }
                 ],
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "contact": {
                         "maxItemsOne": false
@@ -37941,7 +38585,7 @@
             },
             "akamai_property_domainownership_domain": {
                 "current": "akamai:index/getPropertyDomainownershipDomain:getPropertyDomainownershipDomain",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "domain_status_history": {
                         "maxItemsOne": false
@@ -37950,7 +38594,7 @@
             },
             "akamai_property_domainownership_domains": {
                 "current": "akamai:index/getPropertyDomainownershipDomains:getPropertyDomainownershipDomains",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "domains": {
                         "maxItemsOne": false
@@ -37959,7 +38603,7 @@
             },
             "akamai_property_domainownership_search_domains": {
                 "current": "akamai:index/getPropertyDomainownershipSearchDomains:getPropertyDomainownershipSearchDomains",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "domains": {
                         "maxItemsOne": false
@@ -37968,7 +38612,7 @@
             },
             "akamai_property_hostname_activation": {
                 "current": "akamai:index/getPropertyHostnameActivation:getPropertyHostnameActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "hostnames": {
                         "maxItemsOne": false
@@ -37980,7 +38624,7 @@
             },
             "akamai_property_hostname_activations": {
                 "current": "akamai:index/getPropertyHostnameActivations:getPropertyHostnameActivations",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "hostname_activations": {
                         "maxItemsOne": false,
@@ -37996,7 +38640,7 @@
             },
             "akamai_property_hostname_audit_history": {
                 "current": "akamai:index/getPropertyHostnameAuditHistory:getPropertyHostnameAuditHistory",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "history": {
                         "maxItemsOne": false
@@ -38005,7 +38649,7 @@
             },
             "akamai_property_hostnames": {
                 "current": "akamai:index/getPropertyHostnames:getPropertyHostnames",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "hostname_bucket": {
                         "maxItemsOne": false,
@@ -38141,7 +38785,7 @@
             },
             "akamai_property_hostnames_diff": {
                 "current": "akamai:index/getPropertyHostnamesDiff:getPropertyHostnamesDiff",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "hostnames": {
                         "maxItemsOne": false
@@ -38150,11 +38794,11 @@
             },
             "akamai_property_include": {
                 "current": "akamai:index/getPropertyInclude:getPropertyInclude",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_property_include_activation": {
                 "current": "akamai:index/getPropertyIncludeActivation:getPropertyIncludeActivation",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "notify_emails": {
                         "maxItemsOne": false
@@ -38163,7 +38807,7 @@
             },
             "akamai_property_include_parents": {
                 "current": "akamai:index/getPropertyIncludeParents:getPropertyIncludeParents",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "parents": {
                         "maxItemsOne": false
@@ -38172,11 +38816,11 @@
             },
             "akamai_property_include_rules": {
                 "current": "akamai:index/getPropertyIncludeRules:getPropertyIncludeRules",
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_property_includes": {
                 "current": "akamai:index/getPropertyIncludes:getPropertyIncludes",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "includes": {
                         "maxItemsOne": false
@@ -38188,7 +38832,7 @@
             },
             "akamai_property_products": {
                 "current": "akamai:index/getPropertyProducts:getPropertyProducts",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "products": {
                         "maxItemsOne": false
@@ -38197,7 +38841,7 @@
             },
             "akamai_property_rule_formats": {
                 "current": "akamai:index/getPropertyRuleFormats:getPropertyRuleFormats",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "rule_format": {
                         "maxItemsOne": false
@@ -38213,11 +38857,11 @@
                         "majorVersion": 6
                     }
                 ],
-                "majorVersion": 12
+                "majorVersion": 13
             },
             "akamai_property_rules_template": {
                 "current": "akamai:index/getPropertyRulesTemplate:getPropertyRulesTemplate",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "template": {
                         "maxItemsOne": false
@@ -38229,7 +38873,7 @@
             },
             "akamai_reportinggroups_cp_code": {
                 "current": "akamai:index/getReportinggroupsCpCode:getReportinggroupsCpCode",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "contracts": {
                         "maxItemsOne": false
@@ -38241,7 +38885,7 @@
             },
             "akamai_reportinggroups_cp_codes": {
                 "current": "akamai:index/getReportinggroupsCpCodes:getReportinggroupsCpCodes",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "cp_codes": {
                         "maxItemsOne": false,
@@ -38260,7 +38904,7 @@
             },
             "akamai_reportinggroups_group": {
                 "current": "akamai:index/getReportinggroupsGroup:getReportinggroupsGroup",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "contract": {
                         "fields": {
@@ -38273,7 +38917,7 @@
             },
             "akamai_reportinggroups_groups": {
                 "current": "akamai:index/getReportinggroupsGroups:getReportinggroupsGroups",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "groups": {
                         "maxItemsOne": false,
@@ -38293,7 +38937,7 @@
             },
             "akamai_zone_dnssec_status": {
                 "current": "akamai:index/getZoneDnssecStatus:getZoneDnssecStatus",
-                "majorVersion": 12,
+                "majorVersion": 13,
                 "fields": {
                     "alerts": {
                         "maxItemsOne": false
@@ -38398,7 +39042,27 @@
                     "kind": "missing"
                 }
             },
+            "akamai_appsec_behavioral_ddos_action": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "akamai_appsec_behavioral_ddos_profile": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "akamai_appsec_clientside_protection_configuration": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "akamai_appsec_rapid_rules": {},
+            "akamai_appsec_script_behavior_rule": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
             "akamai_appsec_security_policy_protections": {
                 "computeID": {
                     "kind": "missing"
@@ -38446,6 +39110,26 @@
                     "id": {
                         "type": "string"
                     }
+                }
+            },
+            "akamai_eaa_application": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "akamai_eaa_ca_certificate": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "akamai_eaa_connector": {
+                "computeID": {
+                    "kind": "missing"
+                }
+            },
+            "akamai_eaa_custom_app_certificate": {
+                "computeID": {
+                    "kind": "missing"
                 }
             },
             "akamai_iam_api_client": {},
@@ -38546,9 +39230,13 @@
             "akamai:index/appsecAdvancedSettingsPiiLearning:AppsecAdvancedSettingsPiiLearning": 0,
             "akamai:index/appsecAdvancedSettingsRequestBody:AppsecAdvancedSettingsRequestBody": 0,
             "akamai:index/appsecAdvancedSettingsUrlEvasionDefense:AppsecAdvancedSettingsUrlEvasionDefense": 1,
+            "akamai:index/appsecBehavioralDdosAction:AppsecBehavioralDdosAction": 1,
+            "akamai:index/appsecBehavioralDdosProfile:AppsecBehavioralDdosProfile": 1,
+            "akamai:index/appsecClientsideProtectionConfiguration:AppsecClientsideProtectionConfiguration": 1,
             "akamai:index/appsecEvalPenaltyBoxConditions:AppsecEvalPenaltyBoxConditions": 0,
             "akamai:index/appsecPenaltyBoxConditions:AppsecPenaltyBoxConditions": 0,
             "akamai:index/appsecRapidRules:AppsecRapidRules": 1,
+            "akamai:index/appsecScriptBehaviorRule:AppsecScriptBehaviorRule": 1,
             "akamai:index/appsecSecurityPolicyDefaultProtections:AppsecSecurityPolicyDefaultProtections": 0,
             "akamai:index/appsecSecurityPolicyProtections:AppsecSecurityPolicyProtections": 1,
             "akamai:index/appsecUrlProtectionAction:AppsecUrlProtectionAction": 1,
@@ -38606,6 +39294,10 @@
             "akamai:index/datastream:Datastream": 0,
             "akamai:index/dnsRecord:DnsRecord": 0,
             "akamai:index/dnsZone:DnsZone": 0,
+            "akamai:index/eaaApplication:EaaApplication": 1,
+            "akamai:index/eaaCaCertificate:EaaCaCertificate": 1,
+            "akamai:index/eaaConnector:EaaConnector": 1,
+            "akamai:index/eaaCustomAppCertificate:EaaCustomAppCertificate": 1,
             "akamai:index/edgeHostName:EdgeHostName": 0,
             "akamai:index/edgeKv:EdgeKv": 0,
             "akamai:index/edgeWorker:EdgeWorker": 0,
@@ -38705,10 +39397,17 @@
             "akamai:index/getAppsecAdvancedSettingsPiiLearning:getAppsecAdvancedSettingsPiiLearning": 0,
             "akamai:index/getAppsecAdvancedSettingsRequestBody:getAppsecAdvancedSettingsRequestBody": 0,
             "akamai:index/getAppsecAdvancedSettingsUrlEvasionDefense:getAppsecAdvancedSettingsUrlEvasionDefense": 1,
+            "akamai:index/getAppsecBehavioralDdosAction:getAppsecBehavioralDdosAction": 1,
+            "akamai:index/getAppsecBehavioralDdosActions:getAppsecBehavioralDdosActions": 1,
+            "akamai:index/getAppsecBehavioralDdosProfile:getAppsecBehavioralDdosProfile": 1,
+            "akamai:index/getAppsecBehavioralDdosProfiles:getAppsecBehavioralDdosProfiles": 1,
+            "akamai:index/getAppsecClientsideProtectionConfiguration:getAppsecClientsideProtectionConfiguration": 1,
             "akamai:index/getAppsecCustomRulesUsage:getAppsecCustomRulesUsage": 1,
             "akamai:index/getAppsecEvalPenaltyBoxConditions:getAppsecEvalPenaltyBoxConditions": 0,
             "akamai:index/getAppsecPenaltyBoxConditions:getAppsecPenaltyBoxConditions": 0,
             "akamai:index/getAppsecRapidRules:getAppsecRapidRules": 1,
+            "akamai:index/getAppsecScriptBehaviorRule:getAppsecScriptBehaviorRule": 1,
+            "akamai:index/getAppsecScriptBehaviorRules:getAppsecScriptBehaviorRules": 1,
             "akamai:index/getAppsecUrlProtectionPolicies:getAppsecUrlProtectionPolicies": 1,
             "akamai:index/getAppsecUrlProtectionPoliciesActions:getAppsecUrlProtectionPoliciesActions": 1,
             "akamai:index/getAppsecUrlProtectionPolicy:getAppsecUrlProtectionPolicy": 1,
@@ -38760,6 +39459,7 @@
             "akamai:index/getClientlistLists:getClientlistLists": 1,
             "akamai:index/getCloudaccessKey:getCloudaccessKey": 1,
             "akamai:index/getCloudaccessKeyProperties:getCloudaccessKeyProperties": 1,
+            "akamai:index/getCloudaccessKeyVersionAssociations:getCloudaccessKeyVersionAssociations": 1,
             "akamai:index/getCloudaccessKeyVersions:getCloudaccessKeyVersions": 1,
             "akamai:index/getCloudaccessKeys:getCloudaccessKeys": 1,
             "akamai:index/getCloudcertificatesActivationStatus:getCloudcertificatesActivationStatus": 1,
@@ -38801,6 +39501,12 @@
             "akamai:index/getDatastreamDatasetFields:getDatastreamDatasetFields": 0,
             "akamai:index/getDatastreams:getDatastreams": 0,
             "akamai:index/getDnsRecordSet:getDnsRecordSet": 0,
+            "akamai:index/getEaaAppCategories:getEaaAppCategories": 1,
+            "akamai:index/getEaaApplications:getEaaApplications": 1,
+            "akamai:index/getEaaConnectors:getEaaConnectors": 1,
+            "akamai:index/getEaaIdps:getEaaIdps": 1,
+            "akamai:index/getEaaPops:getEaaPops": 1,
+            "akamai:index/getEaaTlsCipherSuites:getEaaTlsCipherSuites": 1,
             "akamai:index/getEdgeHostname:getEdgeHostname": 1,
             "akamai:index/getEdgeHostnames:getEdgeHostnames": 1,
             "akamai:index/getEdgeWorker:getEdgeWorker": 0,
@@ -38809,6 +39515,8 @@
             "akamai:index/getEdgeWorkersResourceTier:getEdgeWorkersResourceTier": 0,
             "akamai:index/getEdgekvGroupItems:getEdgekvGroupItems": 0,
             "akamai:index/getEdgekvGroups:getEdgekvGroups": 0,
+            "akamai:index/getEdgeworkersEnvironmentEdgeworkerLocations:getEdgeworkersEnvironmentEdgeworkerLocations": 1,
+            "akamai:index/getEdgeworkersEnvironments:getEdgeworkersEnvironments": 1,
             "akamai:index/getGroup:getGroup": 0,
             "akamai:index/getGroups:getGroups": 0,
             "akamai:index/getGtmAsmap:getGtmAsmap": 1,

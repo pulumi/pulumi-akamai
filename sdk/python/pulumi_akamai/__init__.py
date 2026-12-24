@@ -61,9 +61,13 @@ from .appsec_advanced_settings_ja4_fingerprint import *
 from .appsec_advanced_settings_pii_learning import *
 from .appsec_advanced_settings_request_body import *
 from .appsec_advanced_settings_url_evasion_defense import *
+from .appsec_behavioral_ddos_action import *
+from .appsec_behavioral_ddos_profile import *
+from .appsec_clientside_protection_configuration import *
 from .appsec_eval_penalty_box_conditions import *
 from .appsec_penalty_box_conditions import *
 from .appsec_rapid_rules import *
+from .appsec_script_behavior_rule import *
 from .appsec_security_policy_default_protections import *
 from .appsec_security_policy_protections import *
 from .appsec_url_protection_action import *
@@ -121,6 +125,10 @@ from .cps_upload_certificate import *
 from .datastream import *
 from .dns_record import *
 from .dns_zone import *
+from .eaa_application import *
+from .eaa_ca_certificate import *
+from .eaa_connector import *
+from .eaa_custom_app_certificate import *
 from .edge_host_name import *
 from .edge_kv import *
 from .edge_worker import *
@@ -182,10 +190,17 @@ from .get_appsec_advanced_settings_ja4_fingerprint import *
 from .get_appsec_advanced_settings_pii_learning import *
 from .get_appsec_advanced_settings_request_body import *
 from .get_appsec_advanced_settings_url_evasion_defense import *
+from .get_appsec_behavioral_ddos_action import *
+from .get_appsec_behavioral_ddos_actions import *
+from .get_appsec_behavioral_ddos_profile import *
+from .get_appsec_behavioral_ddos_profiles import *
+from .get_appsec_clientside_protection_configuration import *
 from .get_appsec_custom_rules_usage import *
 from .get_appsec_eval_penalty_box_conditions import *
 from .get_appsec_penalty_box_conditions import *
 from .get_appsec_rapid_rules import *
+from .get_appsec_script_behavior_rule import *
+from .get_appsec_script_behavior_rules import *
 from .get_appsec_url_protection_policies import *
 from .get_appsec_url_protection_policies_actions import *
 from .get_appsec_url_protection_policy import *
@@ -235,6 +250,7 @@ from .get_clientlist_list import *
 from .get_clientlist_lists import *
 from .get_cloudaccess_key import *
 from .get_cloudaccess_key_properties import *
+from .get_cloudaccess_key_version_associations import *
 from .get_cloudaccess_key_versions import *
 from .get_cloudaccess_keys import *
 from .get_cloudcertificates_activation_status import *
@@ -278,6 +294,12 @@ from .get_datastream_appsec_configs import *
 from .get_datastream_dataset_fields import *
 from .get_datastreams import *
 from .get_dns_record_set import *
+from .get_eaa_app_categories import *
+from .get_eaa_applications import *
+from .get_eaa_connectors import *
+from .get_eaa_idps import *
+from .get_eaa_pops import *
+from .get_eaa_tls_cipher_suites import *
 from .get_edge_hostname import *
 from .get_edge_hostnames import *
 from .get_edge_worker import *
@@ -286,6 +308,8 @@ from .get_edge_workers_property_rules import *
 from .get_edge_workers_resource_tier import *
 from .get_edgekv_group_items import *
 from .get_edgekv_groups import *
+from .get_edgeworkers_environment_edgeworker_locations import *
+from .get_edgeworkers_environments import *
 from .get_group import *
 from .get_groups import *
 from .get_gtm_asmap import *
@@ -851,6 +875,30 @@ _utilities.register(
  },
  {
   "pkg": "akamai",
+  "mod": "index/appsecBehavioralDdosAction",
+  "fqn": "pulumi_akamai",
+  "classes": {
+   "akamai:index/appsecBehavioralDdosAction:AppsecBehavioralDdosAction": "AppsecBehavioralDdosAction"
+  }
+ },
+ {
+  "pkg": "akamai",
+  "mod": "index/appsecBehavioralDdosProfile",
+  "fqn": "pulumi_akamai",
+  "classes": {
+   "akamai:index/appsecBehavioralDdosProfile:AppsecBehavioralDdosProfile": "AppsecBehavioralDdosProfile"
+  }
+ },
+ {
+  "pkg": "akamai",
+  "mod": "index/appsecClientsideProtectionConfiguration",
+  "fqn": "pulumi_akamai",
+  "classes": {
+   "akamai:index/appsecClientsideProtectionConfiguration:AppsecClientsideProtectionConfiguration": "AppsecClientsideProtectionConfiguration"
+  }
+ },
+ {
+  "pkg": "akamai",
   "mod": "index/appsecEvalPenaltyBoxConditions",
   "fqn": "pulumi_akamai",
   "classes": {
@@ -871,6 +919,14 @@ _utilities.register(
   "fqn": "pulumi_akamai",
   "classes": {
    "akamai:index/appsecRapidRules:AppsecRapidRules": "AppsecRapidRules"
+  }
+ },
+ {
+  "pkg": "akamai",
+  "mod": "index/appsecScriptBehaviorRule",
+  "fqn": "pulumi_akamai",
+  "classes": {
+   "akamai:index/appsecScriptBehaviorRule:AppsecScriptBehaviorRule": "AppsecScriptBehaviorRule"
   }
  },
  {
@@ -1327,6 +1383,38 @@ _utilities.register(
   "fqn": "pulumi_akamai",
   "classes": {
    "akamai:index/dnsZone:DnsZone": "DnsZone"
+  }
+ },
+ {
+  "pkg": "akamai",
+  "mod": "index/eaaApplication",
+  "fqn": "pulumi_akamai",
+  "classes": {
+   "akamai:index/eaaApplication:EaaApplication": "EaaApplication"
+  }
+ },
+ {
+  "pkg": "akamai",
+  "mod": "index/eaaCaCertificate",
+  "fqn": "pulumi_akamai",
+  "classes": {
+   "akamai:index/eaaCaCertificate:EaaCaCertificate": "EaaCaCertificate"
+  }
+ },
+ {
+  "pkg": "akamai",
+  "mod": "index/eaaConnector",
+  "fqn": "pulumi_akamai",
+  "classes": {
+   "akamai:index/eaaConnector:EaaConnector": "EaaConnector"
+  }
+ },
+ {
+  "pkg": "akamai",
+  "mod": "index/eaaCustomAppCertificate",
+  "fqn": "pulumi_akamai",
+  "classes": {
+   "akamai:index/eaaCustomAppCertificate:EaaCustomAppCertificate": "EaaCustomAppCertificate"
   }
  },
  {

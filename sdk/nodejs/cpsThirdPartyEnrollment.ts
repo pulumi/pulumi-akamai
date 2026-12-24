@@ -46,6 +46,10 @@ export class CpsThirdPartyEnrollment extends pulumi.CustomResource {
     }
 
     /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     */
+    declare public readonly acknowledgeDeletionWarnings: pulumi.Output<boolean | undefined>;
+    /**
      * Whether acknowledge warnings before certificate verification. Default is false
      */
     declare public readonly acknowledgePreVerificationWarnings: pulumi.Output<boolean | undefined>;
@@ -131,6 +135,7 @@ export class CpsThirdPartyEnrollment extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CpsThirdPartyEnrollmentState | undefined;
+            resourceInputs["acknowledgeDeletionWarnings"] = state?.acknowledgeDeletionWarnings;
             resourceInputs["acknowledgePreVerificationWarnings"] = state?.acknowledgePreVerificationWarnings;
             resourceInputs["adminContact"] = state?.adminContact;
             resourceInputs["allowDuplicateCommonName"] = state?.allowDuplicateCommonName;
@@ -175,6 +180,7 @@ export class CpsThirdPartyEnrollment extends pulumi.CustomResource {
             if (args?.techContact === undefined && !opts.urn) {
                 throw new Error("Missing required property 'techContact'");
             }
+            resourceInputs["acknowledgeDeletionWarnings"] = args?.acknowledgeDeletionWarnings;
             resourceInputs["acknowledgePreVerificationWarnings"] = args?.acknowledgePreVerificationWarnings;
             resourceInputs["adminContact"] = args?.adminContact;
             resourceInputs["allowDuplicateCommonName"] = args?.allowDuplicateCommonName;
@@ -203,6 +209,10 @@ export class CpsThirdPartyEnrollment extends pulumi.CustomResource {
  * Input properties used for looking up and filtering CpsThirdPartyEnrollment resources.
  */
 export interface CpsThirdPartyEnrollmentState {
+    /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     */
+    acknowledgeDeletionWarnings?: pulumi.Input<boolean | undefined>;
     /**
      * Whether acknowledge warnings before certificate verification. Default is false
      */
@@ -281,6 +291,10 @@ export interface CpsThirdPartyEnrollmentState {
  * The set of arguments for constructing a CpsThirdPartyEnrollment resource.
  */
 export interface CpsThirdPartyEnrollmentArgs {
+    /**
+     * Whether to acknowledge warnings during enrollment deletion. Default is false.
+     */
+    acknowledgeDeletionWarnings?: pulumi.Input<boolean | undefined>;
     /**
      * Whether acknowledge warnings before certificate verification. Default is false
      */

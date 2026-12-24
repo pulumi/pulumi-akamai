@@ -11,6 +11,7 @@ export function getMtlskeystoreClientCertificate(args: GetMtlskeystoreClientCert
     return pulumi.runtime.invoke("akamai:index/getMtlskeystoreClientCertificate:getMtlskeystoreClientCertificate", {
         "certificateId": args.certificateId,
         "includeAssociatedProperties": args.includeAssociatedProperties,
+        "includeAssociations": args.includeAssociations,
     }, opts);
 }
 
@@ -20,6 +21,7 @@ export function getMtlskeystoreClientCertificate(args: GetMtlskeystoreClientCert
 export interface GetMtlskeystoreClientCertificateArgs {
     certificateId: number;
     includeAssociatedProperties?: boolean;
+    includeAssociations?: boolean;
 }
 
 /**
@@ -33,6 +35,7 @@ export interface GetMtlskeystoreClientCertificateResult {
     readonly current: outputs.GetMtlskeystoreClientCertificateCurrent;
     readonly geography: string;
     readonly includeAssociatedProperties?: boolean;
+    readonly includeAssociations?: boolean;
     readonly keyAlgorithm: string;
     readonly notificationEmails: string[];
     readonly previous: outputs.GetMtlskeystoreClientCertificatePrevious;
@@ -46,6 +49,7 @@ export function getMtlskeystoreClientCertificateOutput(args: GetMtlskeystoreClie
     return pulumi.runtime.invokeOutput("akamai:index/getMtlskeystoreClientCertificate:getMtlskeystoreClientCertificate", {
         "certificateId": args.certificateId,
         "includeAssociatedProperties": args.includeAssociatedProperties,
+        "includeAssociations": args.includeAssociations,
     }, opts);
 }
 
@@ -55,4 +59,5 @@ export function getMtlskeystoreClientCertificateOutput(args: GetMtlskeystoreClie
 export interface GetMtlskeystoreClientCertificateOutputArgs {
     certificateId: pulumi.Input<number>;
     includeAssociatedProperties?: pulumi.Input<boolean | undefined>;
+    includeAssociations?: pulumi.Input<boolean | undefined>;
 }

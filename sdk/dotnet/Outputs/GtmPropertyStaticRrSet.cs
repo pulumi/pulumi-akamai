@@ -14,16 +14,16 @@ namespace Pulumi.Akamai.Outputs
     public sealed class GtmPropertyStaticRrSet
     {
         public readonly ImmutableArray<string> Rdatas;
-        public readonly int? Ttl;
-        public readonly string? Type;
+        public readonly int Ttl;
+        public readonly string Type;
 
         [OutputConstructor]
         private GtmPropertyStaticRrSet(
             ImmutableArray<string> rdatas,
 
-            int? ttl,
+            int ttl,
 
-            string? type)
+            string type)
         {
             Rdatas = rdatas;
             Ttl = ttl;
